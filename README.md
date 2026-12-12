@@ -1,2 +1,1 @@
-# GlobalLink
-Quản lý trung tâm tiếng Anh
+# Global Link
