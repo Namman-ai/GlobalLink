@@ -2,14 +2,8 @@
 
 import Link from 'next/link';
 import { LogOut, UserCircle } from 'lucide-react';
+import { ROLE_LABELS } from '@/lib/auth/permissions';
 import type { UserRole } from '@/types/database';
-
-const ROLE_BADGE_LABELS: Record<UserRole, string> = {
-  admin: 'Admin',
-  consultant: 'Consultant',
-  cashier: 'Cashier',
-  teacher: 'Teacher',
-};
 
 interface HeaderProps {
   userName?: string;
@@ -36,7 +30,7 @@ export function Header({
           <UserCircle className="h-5 w-5 text-slate-400" />
           <span className="font-medium">{userName}</span>
           <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
-            {ROLE_BADGE_LABELS[role]}
+            {ROLE_LABELS[role]}
           </span>
         </div>
 

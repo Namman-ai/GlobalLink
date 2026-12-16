@@ -1,105 +1,104 @@
-export type UserRole = 'admin' | 'consultant' | 'cashier' | 'teacher';
+export type UserRole = 'admin' | 'academic' | 'advisor' | 'cashier';
 
-export type CourseLevel =
-  | 'beginner'
-  | 'elementary'
-  | 'intermediate'
-  | 'upper_intermediate'
-  | 'advanced'
-  | 'ielts'
-  | 'toeic';
-
-export type ClassStatus = 'upcoming' | 'ongoing' | 'completed' | 'cancelled';
-
-export type EnrollmentStatus = 'pending' | 'active' | 'completed' | 'dropped';
-
-export type PaymentStatus =
-  | 'pending'
-  | 'paid'
-  | 'partial'
-  | 'refunded'
+export type ClassStatus =
+  | 'preparing'
+  | 'enrolling'
+  | 'in_progress'
+  | 'completed'
   | 'cancelled';
 
-export type PaymentMethod = 'cash' | 'bank_transfer' | 'card' | 'ewallet';
+export type ConsultStatus = 'new' | 'processing' | 'done' | 'closed';
 
-export type ConsultationStatus =
-  | 'new'
-  | 'contacted'
-  | 'scheduled'
-  | 'converted'
-  | 'closed';
+export type PaymentMethod = 'cash' | 'bank_transfer';
 
-export type ConsultationSource =
-  | 'website_chat'
-  | 'phone'
-  | 'walk_in'
-  | 'referral';
+export type ChatSender = 'user' | 'bot';
 
-export interface UserProfile {
+export type ChatOutcome =
+  | 'answered'
+  | 'no_data'
+  | 'out_of_scope'
+  | 'refused'
+  | 'fallback_error';
+
+export interface Profile {
   id: string;
-  email: string;
   full_name: string;
   role: UserRole;
-  phone?: string | null;
-  avatar_url?: string | null;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Program {
+  id: string;
+  name: string;
+  description: string | null;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Course {
+  id: string;
+  program_id: string;
+  code: string;
+  name: string;
+  description: string | null;
+  level: string;
+  duration_weeks: number;
+  list_price: number;
+  is_active: boolean;
   created_at: string;
   updated_at: string;
 }
 
 export interface Teacher {
   id: string;
-  user_id?: string | null;
   full_name: string;
-  email: string;
-  phone?: string | null;
-  specialization?: string | null;
-  bio?: string | null;
-  is_active: boolean;
-  created_at: string;
-}
-
-export interface Course {
-  id: string;
-  code: string;
-  name: string;
-  description?: string | null;
-  level: CourseLevel;
-  duration_weeks: number;
-  total_sessions: number;
-  tuition_fee: number;
+  phone: string | null;
+  email: string | null;
+  expertise: string | null;
   is_active: boolean;
   created_at: string;
   updated_at: string;
 }
 
-export interface Class {
+export interface ClassRecord {
   id: string;
+  code: string;
   course_id: string;
-  teacher_id?: string | null;
-  code: string;
-  name: string;
-  room?: string | null;
-  schedule: string;
+  teacher_id: string | null;
   start_date: string;
-  end_date?: string | null;
   max_students: number;
+  schedule_text: string | null;
   status: ClassStatus;
+  created_by: string | null;
   created_at: string;
   updated_at: string;
 }
+
+export type Class = ClassRecord;
 
 export interface Student {
   id: string;
   student_code: string;
   full_name: string;
-  date_of_birth?: string | null;
+  date_of_birth: string;
+  phone: string | null;
+  email: string | null;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Guardian {
+  id: string;
+  student_id: string;
+  full_name: string;
+  relationship: string;
   phone: string;
-  email?: string | null;
-  parent_name?: string | null;
-  parent_phone?: string | null;
-  address?: string | null;
-  english_level?: string | null;
-  notes?: string | null;
+  email: string | null;
+  is_active: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -108,41 +107,104 @@ export interface Enrollment {
   id: string;
   student_id: string;
   class_id: string;
-  enrolled_by?: string | null;
-  enrolled_at: string;
-  status: EnrollmentStatus;
-  tuition_fee: number;
-  discount_amount: number;
-  final_fee: number;
-  notes?: string | null;
+  applied_fee: number;
+  discount_percent: number;
+  amount_due: number;
+  created_by: string;
   created_at: string;
 }
 
 export interface Payment {
   id: string;
   enrollment_id: string;
-  student_id: string;
-  cashier_id?: string | null;
   amount: number;
   method: PaymentMethod;
-  status: PaymentStatus;
-  receipt_number?: string | null;
-  paid_at?: string | null;
-  notes?: string | null;
+  paid_at: string;
+  note: string | null;
+  created_by: string;
   created_at: string;
 }
 
-export interface Consultation {
+export interface ConsultRequest {
   id: string;
   full_name: string;
-  phone: string;
-  email?: string | null;
-  interested_course_id?: string | null;
-  source: ConsultationSource;
-  status: ConsultationStatus;
-  assigned_to?: string | null;
-  ai_summary?: string | null;
-  notes?: string | null;
+  contact: string;
+  content: string;
+  consent: boolean;
+  status: ConsultStatus;
+  staff_note: string | null;
+  handled_by: string | null;
+  handled_at: string | null;
   created_at: string;
   updated_at: string;
+}
+
+export interface ChatSession {
+  id: string;
+  expires_at: string;
+  created_at: string;
+}
+
+export interface ChatMessage {
+  id: number;
+  session_id: string;
+  sender: ChatSender;
+  content: string;
+  outcome: ChatOutcome | null;
+  created_at: string;
+}
+
+export interface ClassSeat {
+  class_id: string;
+  code: string;
+  course_id: string;
+  teacher_id: string | null;
+  start_date: string;
+  max_students: number;
+  schedule_text: string | null;
+  status: ClassStatus;
+  enrolled_count: number;
+  remaining_seats: number;
+}
+
+export interface EnrollmentBalance {
+  enrollment_id: string;
+  student_id: string;
+  student_code: string;
+  student_name: string;
+  class_id: string;
+  class_code: string;
+  course_name: string;
+  applied_fee: number;
+  discount_percent: number;
+  amount_due: number;
+  total_paid: number;
+  balance: number;
+  created_at: string;
+}
+
+export interface CashierStudent {
+  id: string;
+  student_code: string;
+  full_name: string;
+  phone: string | null;
+}
+
+export interface PublicCourse {
+  code: string;
+  name: string;
+  program_name: string;
+  level: string;
+  duration_weeks: number;
+  description: string | null;
+  list_price: number;
+}
+
+export interface PublicOpenClass {
+  code: string;
+  course_name: string;
+  start_date: string;
+  schedule_text: string | null;
+  remaining_seats: number;
+  list_price: number;
 }
