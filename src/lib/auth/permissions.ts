@@ -1,0 +1,206 @@
+import type { UserRole } from '@/types/database';
+
+export const ROLE_LABELS: Record<UserRole, string> = {
+  admin: 'Quản trị viên',
+  academic: 'Học vụ',
+  advisor: 'Tư vấn',
+  cashier: 'Thu ngân',
+};
+
+export const DEFAULT_ROUTE_BY_ROLE: Record<UserRole, string> = {
+  admin: '/admin/accounts',
+  academic: '/classes',
+  advisor: '/students',
+  cashier: '/payments/new',
+};
+
+export type NavItemKey =
+  | 'accounts'
+  | 'courses'
+  | 'teachers'
+  | 'classes'
+  | 'students'
+  | 'enrollmentsNew'
+  | 'enrollments'
+  | 'paymentsNew'
+  | 'balances'
+  | 'consultations';
+
+export interface NavItemDefinition {
+  key: NavItemKey;
+  href: string;
+  label: string;
+  roles: readonly UserRole[];
+  roleLabels?: Partial<Record<UserRole, string>>;
+}
+
+export const NAV_ITEMS: readonly NavItemDefinition[] = [
+  {
+    key: 'accounts',
+    href: '/admin/accounts',
+    label: 'Tài khoản',
+    roles: ['admin'],
+  },
+  {
+    key: 'students',
+    href: '/students',
+    label: 'Học viên',
+    roles: ['academic', 'advisor', 'cashier'],
+    roleLabels: {
+      academic: 'Học viên (xem)',
+      advisor: 'Học viên',
+      cashier: 'Tra cứu học viên',
+    },
+  },
+  {
+    key: 'enrollmentsNew',
+    href: '/enrollments/new',
+    label: 'Đăng ký lớp',
+    roles: ['advisor'],
+  },
+  {
+    key: 'paymentsNew',
+    href: '/payments/new',
+    label: 'Lập phiếu thu',
+    roles: ['cashier'],
+  },
+  {
+    key: 'balances',
+    href: '/balances',
+    label: 'Công nợ',
+    roles: ['advisor', 'cashier'],
+    roleLabels: {
+      advisor: 'Công nợ (xem)',
+      cashier: 'Công nợ',
+    },
+  },
+  {
+    key: 'consultations',
+    href: '/consultations',
+    label: 'Yêu cầu tư vấn',
+    roles: ['admin', 'advisor'],
+    roleLabels: {
+      admin: 'Yêu cầu tư vấn (xem)',
+      advisor: 'Yêu cầu tư vấn',
+    },
+  },
+  {
+    key: 'courses',
+    href: '/courses',
+    label: 'Khóa học',
+    roles: ['admin', 'academic', 'advisor'],
+    roleLabels: {
+      admin: 'Khóa học (xem)',
+      academic: 'Khóa học',
+      advisor: 'Khóa học (xem)',
+    },
+  },
+  {
+    key: 'teachers',
+    href: '/teachers',
+    label: 'Giáo viên',
+    roles: ['admin', 'academic', 'advisor'],
+    roleLabels: {
+      admin: 'Giáo viên (xem)',
+      academic: 'Giáo viên',
+      advisor: 'Giáo viên (xem)',
+    },
+  },
+  {
+    key: 'classes',
+    href: '/classes',
+    label: 'Lớp học',
+    roles: ['admin', 'academic', 'advisor'],
+    roleLabels: {
+      admin: 'Lớp học (xem)',
+      academic: 'Lớp học',
+      advisor: 'Lớp học (xem)',
+    },
+  },
+  {
+    key: 'enrollments',
+    href: '/enrollments',
+    label: 'Danh sách đăng ký',
+    roles: ['academic', 'advisor', 'cashier'],
+    roleLabels: {
+      academic: 'Đăng ký (xem)',
+      advisor: 'Danh sách đăng ký',
+      cashier: 'Đăng ký (xem)',
+    },
+  },
+];
+
+export interface RouteRule {
+  prefix: string;
+  roles: readonly UserRole[];
+}
+
+/**
+ * Thứ tự ưu tiên prefix dài hơn đứng trước để khớp chính xác các đường dẫn con
+ * như `/enrollments/new` trước `/enrollments`, `/payments/new` trước `/payments`.
+ */
+export const ROUTE_RULES: readonly RouteRule[] = [
+  { prefix: '/forbidden', roles: ['admin', 'academic', 'advisor', 'cashier'] },
+  { prefix: '/admin/accounts', roles: ['admin'] },
+  { prefix: '/courses', roles: ['admin', 'academic', 'advisor'] },
+  { prefix: '/teachers', roles: ['admin', 'academic', 'advisor'] },
+  { prefix: '/classes', roles: ['admin', 'academic', 'advisor'] },
+  { prefix: '/students', roles: ['academic', 'advisor', 'cashier'] },
+  { prefix: '/enrollments/new', roles: ['advisor'] },
+  { prefix: '/enrollments', roles: ['academic', 'advisor', 'cashier'] },
+  { prefix: '/payments/new', roles: ['cashier'] },
+  { prefix: '/payments', roles: ['cashier'] },
+  { prefix: '/balances', roles: ['advisor', 'cashier'] },
+  { prefix: '/consultations', roles: ['admin', 'advisor'] },
+];
+
+export function canAccessRoute(role: UserRole, pathname: string): boolean {
+  const matchedRule = ROUTE_RULES.find(
+    (rule) => pathname === rule.prefix || pathname.startsWith(`${rule.prefix}/`)
+  );
+  if (!matchedRule) {
+    return false;
+  }
+  return matchedRule.roles.includes(role);
+}
+
+const MENU_ORDER_BY_ROLE: Record<UserRole, readonly NavItemKey[]> = {
+  admin: ['accounts', 'courses', 'teachers', 'classes', 'consultations'],
+  academic: ['courses', 'teachers', 'classes', 'students', 'enrollments'],
+  advisor: [
+    'students',
+    'enrollmentsNew',
+    'enrollments',
+    'balances',
+    'consultations',
+    'courses',
+    'teachers',
+    'classes',
+  ],
+  cashier: ['paymentsNew', 'balances', 'students', 'enrollments'],
+};
+
+export interface RoleNavItem {
+  key: NavItemKey;
+  href: string;
+  label: string;
+}
+
+export function getNavItemsForRole(role: UserRole): RoleNavItem[] {
+  const orderedKeys = MENU_ORDER_BY_ROLE[role];
+  const itemByKey = new Map(NAV_ITEMS.map((item) => [item.key, item]));
+
+  return orderedKeys.flatMap((key) => {
+    const item = itemByKey.get(key);
+    if (!item || !item.roles.includes(role)) {
+      return [];
+    }
+    return [
+      {
+        key: item.key,
+        href: item.href,
+        label: item.roleLabels?.[role] ?? item.label,
+      },
+    ];
+  });
+}
