@@ -106,7 +106,7 @@ Các quan hệ dữ liệu chính của hệ thống được xác định như 
 
 Các quan hệ được triển khai bằng khóa chính và khóa ngoại tương ứng trong cơ sở dữ liệu. Trường `profiles.id` liên kết với định danh tài khoản tương ứng trong Supabase Auth. Đối với các trường hợp ghi nhận người thực hiện nghiệp vụ, trường khóa ngoại tham chiếu đến `profiles.id` nhằm xác định tài khoản nội bộ thực hiện thao tác.
 
-Đối với bảng `consult_requests`, trường `processed_by` có thể để trống khi yêu cầu mới được tạo và chưa có nhân viên xử lý; khi nhân viên Tư vấn tiếp nhận hoặc cập nhật xử lý, hệ thống ghi nhận tài khoản tương ứng.
+Đối với bảng `consult_requests`, trường `handled_by` có thể để trống khi yêu cầu mới được tạo và chưa có nhân viên xử lý; khi nhân viên Tư vấn tiếp nhận hoặc cập nhật xử lý, hệ thống ghi nhận tài khoản tương ứng. Ngoài ra, các bảng `classes` và `students` lưu tùy chọn trường `created_by` tham chiếu `profiles.id` nhằm phục vụ truy vết người tạo bản ghi.
 
 Các quan hệ trên là cơ sở để xây dựng sơ đồ ERD, thiết kế khóa ngoại, thiết lập chính sách RLS và kiểm soát tính toàn vẹn dữ liệu.
 
@@ -155,52 +155,54 @@ Lưu ý: Danh sách bảng, view và hàm trên là mô hình thiết kế theo 
 
 | Trường | Kiểu dữ liệu dự kiến | Ràng buộc | Mô tả |
 |---|---|---|---|
-| id | UUID | PK; liên kết tài khoản Supabase Auth | Định danh tài khoản |
+| id | UUID | PK; FK → auth.users.id | Định danh tài khoản |
 | full_name | TEXT | NOT NULL | Họ và tên người dùng |
-| role | TEXT | NOT NULL; CHECK theo danh sách vai trò | Vai trò: admin, academic, consultant, cashier |
+| role | TEXT | NOT NULL; CHECK IN ('admin', 'academic', 'advisor', 'cashier') | Vai trò: admin, academic, advisor, cashier |
 | is_active | BOOLEAN | NOT NULL; mặc định TRUE | Trạng thái hoạt động của tài khoản |
-| created_at | TIMESTAMPTZ | NOT NULL | Thời điểm tạo hồ sơ |
-| updated_at | TIMESTAMPTZ | NOT NULL | Thời điểm cập nhật gần nhất |
+| created_at | TIMESTAMPTZ | NOT NULL; mặc định now() | Thời điểm tạo hồ sơ |
+| updated_at | TIMESTAMPTZ | NOT NULL; mặc định now() | Thời điểm cập nhật gần nhất |
 
-Ghi chú: Tên giá trị role ở trên là giá trị kỹ thuật đề xuất để triển khai. Cần thống nhất với mã nguồn và chính sách RLS trước khi tạo migration. Mỗi tài khoản nội bộ có đúng một vai trò; chỉ Admin được cấp tài khoản.
+Ghi chú: Tên cột và giá trị `role` ở trên đã được chuẩn hóa đồng nhất với `src/types/database.ts` và migration SQL khởi tạo. Mỗi tài khoản nội bộ có đúng một vai trò; chỉ Admin được cấp tài khoản.
 
 ### 4.2. Bảng programs – Chương trình đào tạo
 
 | Trường | Kiểu dữ liệu dự kiến | Ràng buộc | Mô tả |
 |---|---|---|---|
-| id | UUID | PK | Định danh chương trình |
+| id | UUID | PK; mặc định gen_random_uuid() | Định danh chương trình |
 | name | TEXT | NOT NULL | Tên chương trình |
 | description | TEXT | Có thể NULL | Mô tả chương trình |
 | is_active | BOOLEAN | NOT NULL; mặc định TRUE | Trạng thái hoạt động |
-| created_at | TIMESTAMPTZ | NOT NULL | Thời điểm tạo |
-| updated_at | TIMESTAMPTZ | NOT NULL | Thời điểm cập nhật |
+| created_at | TIMESTAMPTZ | NOT NULL; mặc định now() | Thời điểm tạo |
+| updated_at | TIMESTAMPTZ | NOT NULL; mặc định now() | Thời điểm cập nhật |
 
 ### 4.3. Bảng courses – Khóa học
 
 | Trường | Kiểu dữ liệu dự kiến | Ràng buộc | Mô tả |
 |---|---|---|---|
-| id | UUID | PK | Định danh khóa học |
+| id | UUID | PK; mặc định gen_random_uuid() | Định danh khóa học |
 | program_id | UUID | FK → programs.id; NOT NULL | Chương trình chứa khóa học |
+| code | TEXT | NOT NULL; UNIQUE | Mã khóa học |
 | name | TEXT | NOT NULL | Tên khóa học |
 | description | TEXT | Có thể NULL | Mô tả khóa học |
-| level | TEXT | Có thể NULL | Trình độ |
-| duration | INTEGER | Có thể NULL; phải dương nếu có giá trị | Thời lượng khóa học |
-| tuition_fee | NUMERIC(14,0) | NOT NULL; CHECK >= 0 | Học phí niêm yết |
+| level | TEXT | NOT NULL | Trình độ |
+| duration_weeks | INTEGER | NOT NULL; CHECK > 0 | Thời lượng khóa học (tuần) |
+| list_price | NUMERIC(14,0) | NOT NULL; CHECK >= 0 | Học phí niêm yết |
 | is_active | BOOLEAN | NOT NULL; mặc định TRUE | Trạng thái hoạt động |
-| created_at | TIMESTAMPTZ | NOT NULL | Thời điểm tạo |
-| updated_at | TIMESTAMPTZ | NOT NULL | Thời điểm cập nhật |
+| created_at | TIMESTAMPTZ | NOT NULL; mặc định now() | Thời điểm tạo |
+| updated_at | TIMESTAMPTZ | NOT NULL; mặc định now() | Thời điểm cập nhật |
 
 ### 4.4. Bảng teachers – Giáo viên
 
 | Trường | Kiểu dữ liệu dự kiến | Ràng buộc | Mô tả |
 |---|---|---|---|
-| id | UUID | PK | Định danh giáo viên |
+| id | UUID | PK; mặc định gen_random_uuid() | Định danh giáo viên |
 | full_name | TEXT | NOT NULL | Họ và tên giáo viên |
 | phone | TEXT | Có thể NULL | Số điện thoại |
 | email | TEXT | Có thể NULL | Địa chỉ email |
+| expertise | TEXT | Có thể NULL | Chuyên môn giảng dạy |
 | is_active | BOOLEAN | NOT NULL; mặc định TRUE | Trạng thái hoạt động |
-| created_at | TIMESTAMPTZ | NOT NULL | Thời điểm tạo |
-| updated_at | TIMESTAMPTZ | NOT NULL | Thời điểm cập nhật |
+| created_at | TIMESTAMPTZ | NOT NULL; mặc định now() | Thời điểm tạo |
+| updated_at | TIMESTAMPTZ | NOT NULL; mặc định now() | Thời điểm cập nhật |
 
 Ghi chú: Giáo viên chỉ là dữ liệu danh mục, không có tài khoản đăng nhập trong phạm vi đồ án.
 
@@ -208,33 +210,35 @@ Ghi chú: Giáo viên chỉ là dữ liệu danh mục, không có tài khoản 
 
 | Trường | Kiểu dữ liệu dự kiến | Ràng buộc | Mô tả |
 |---|---|---|---|
-| id | UUID | PK | Định danh lớp |
+| id | UUID | PK; mặc định gen_random_uuid() | Định danh lớp |
+| code | TEXT | NOT NULL; UNIQUE | Mã lớp học |
 | course_id | UUID | FK → courses.id; NOT NULL | Khóa học của lớp |
 | teacher_id | UUID | FK → teachers.id; có thể NULL khi chuẩn bị | Giáo viên phụ trách |
 | start_date | DATE | NOT NULL | Ngày khai giảng |
 | max_students | INTEGER | NOT NULL; CHECK > 0 | Sĩ số tối đa |
-| schedule_description | TEXT | Có thể NULL | Mô tả lịch học |
-| status | TEXT | NOT NULL; CHECK theo 5 trạng thái | Trạng thái lớp |
-| created_at | TIMESTAMPTZ | NOT NULL | Thời điểm tạo |
-| updated_at | TIMESTAMPTZ | NOT NULL | Thời điểm cập nhật |
+| schedule_text | TEXT | Có thể NULL | Mô tả lịch học |
+| status | TEXT | NOT NULL; mặc định 'preparing'; CHECK IN ('preparing', 'enrolling', 'in_progress', 'completed', 'cancelled') | Trạng thái lớp |
+| created_by | UUID | FK → profiles.id; có thể NULL | Tài khoản tạo lớp |
+| created_at | TIMESTAMPTZ | NOT NULL; mặc định now() | Thời điểm tạo |
+| updated_at | TIMESTAMPTZ | NOT NULL; mặc định now() | Thời điểm cập nhật |
 
-Các trạng thái lớp gồm: Chuẩn bị, Đang tuyển sinh, Đang học, Đã kết thúc, Đã hủy. Lớp chỉ chuyển sang Đang tuyển sinh khi đã có giáo viên phụ trách. Việc chuyển trạng thái phải tuân thủ bảng chuyển trạng thái tại GL-61 mục 2.5.1 và UC05 của GL-62.
+Các trạng thái lớp gồm 5 giá trị kỹ thuật được ánh xạ với nghiệp vụ: `preparing` (Chuẩn bị), `enrolling` (Đang tuyển sinh), `in_progress` (Đang học), `completed` (Đã kết thúc), `cancelled` (Đã hủy). Lớp chỉ chuyển sang `enrolling` khi đã có giáo viên phụ trách (`teacher_id IS NOT NULL`). Trigger `enforce_class_status` kiểm soát quy tắc chuyển trạng thái hợp lệ theo GL-61 mục 2.5.1 và UC05 của GL-62, kiểm tra `teacher_id`, chặn hủy lớp `enrolling` đã có đăng ký và không cho hạ `max_students` nhỏ hơn sĩ số hiện có.
 
-Ghi chú chung: Các kiểu dữ liệu và tên trường trong mục 4 là thiết kế kỹ thuật dự kiến. Trước khi triển khai SQL migration phải đối chiếu với kiểu dữ liệu, quy ước đặt tên và cấu trúc mã nguồn hiện tại.
+Ghi chú chung: Các tên bảng, cột và kiểu dữ liệu trong mục 4 đã được chuẩn hóa đồng nhất với `src/types/database.ts` và tệp migration SQL khởi tạo `supabase/migrations/20261217105500_initial_schema.sql`.
 
 ### 4.6. Bảng students – Học viên
 
 | Trường | Kiểu dữ liệu dự kiến | Ràng buộc | Mô tả |
 |---|---|---|---|
-| id | UUID | PK | Định danh học viên |
+| id | UUID | PK; mặc định gen_random_uuid() | Định danh học viên |
 | student_code | TEXT | NOT NULL; UNIQUE | Mã học viên |
 | full_name | TEXT | NOT NULL | Họ và tên học viên |
 | date_of_birth | DATE | NOT NULL | Ngày sinh |
 | phone | TEXT | Có thể NULL | Số điện thoại liên hệ |
 | email | TEXT | Có thể NULL | Email |
-| address | TEXT | Có thể NULL | Địa chỉ |
-| created_at | TIMESTAMPTZ | NOT NULL | Thời điểm tạo |
-| updated_at | TIMESTAMPTZ | NOT NULL | Thời điểm cập nhật |
+| created_by | UUID | FK → profiles.id; có thể NULL | Tài khoản tạo hồ sơ học viên |
+| created_at | TIMESTAMPTZ | NOT NULL; mặc định now() | Thời điểm tạo |
+| updated_at | TIMESTAMPTZ | NOT NULL; mặc định now() | Thời điểm cập nhật |
 
 Thông tin tuổi của học viên được xác định tại ngày đăng ký để kiểm tra yêu cầu người giám hộ theo BR08.
 
@@ -242,82 +246,82 @@ Thông tin tuổi của học viên được xác định tại ngày đăng ký
 
 | Trường | Kiểu dữ liệu dự kiến | Ràng buộc | Mô tả |
 |---|---|---|---|
-| id | UUID | PK | Định danh người giám hộ |
+| id | UUID | PK; mặc định gen_random_uuid() | Định danh người giám hộ |
 | student_id | UUID | FK → students.id; NOT NULL | Học viên tương ứng |
 | full_name | TEXT | NOT NULL | Họ và tên người giám hộ |
 | relationship | TEXT | NOT NULL | Quan hệ với học viên |
 | phone | TEXT | NOT NULL | Số điện thoại liên hệ |
 | email | TEXT | Có thể NULL | Email |
-| created_at | TIMESTAMPTZ | NOT NULL | Thời điểm tạo |
-| updated_at | TIMESTAMPTZ | NOT NULL | Thời điểm cập nhật |
+| is_active | BOOLEAN | NOT NULL; mặc định TRUE | Trạng thái hoạt động |
+| created_at | TIMESTAMPTZ | NOT NULL; mặc định now() | Thời điểm tạo |
+| updated_at | TIMESTAMPTZ | NOT NULL; mặc định now() | Thời điểm cập nhật |
 
-Một học viên có thể có nhiều người giám hộ. Mỗi người giám hộ chỉ thuộc một học viên trong phạm vi đồ án. Học viên dưới 18 tuổi tại ngày đăng ký phải có ít nhất một người giám hộ.
+Một học viên có thể có nhiều người giám hộ. Mỗi người giám hộ chỉ thuộc một học viên trong phạm vi đồ án. Học viên dưới 18 tuổi tại ngày đăng ký phải có ít nhất một người giám hộ đang hoạt động. Trigger cơ sở dữ liệu chặn việc ngừng kích hoạt hoặc xóa người giám hộ hoạt động duy nhất của học viên dưới 18 tuổi đã có đăng ký lớp (`LAST_GUARDIAN_REQUIRED`).
 
 ### 4.8. Bảng enrollments – Đăng ký lớp
 
 | Trường | Kiểu dữ liệu dự kiến | Ràng buộc | Mô tả |
 |---|---|---|---|
-| id | UUID | PK | Định danh lượt đăng ký |
+| id | UUID | PK; mặc định gen_random_uuid() | Định danh lượt đăng ký |
 | student_id | UUID | FK → students.id; NOT NULL | Học viên đăng ký |
 | class_id | UUID | FK → classes.id; NOT NULL | Lớp được đăng ký |
-| tuition_fee_applied | NUMERIC(14,0) | NOT NULL; CHECK >= 0 | Học phí áp dụng tại thời điểm đăng ký |
-| discount_percent | NUMERIC(5,2) | NOT NULL; CHECK từ 0 đến 50 | Mức giảm phần trăm |
+| applied_fee | NUMERIC(14,0) | NOT NULL; CHECK >= 0 | Học phí áp dụng tại thời điểm đăng ký |
+| discount_percent | NUMERIC(5,2) | NOT NULL; mặc định 0; CHECK từ 0 đến 50 | Mức giảm phần trăm |
 | amount_due | NUMERIC(14,0) | NOT NULL; CHECK >= 0 | Số phải thu sau giảm |
 | created_by | UUID | FK → profiles.id; NOT NULL | Tài khoản tư vấn lập đăng ký |
-| created_at | TIMESTAMPTZ | NOT NULL | Thời điểm đăng ký |
+| created_at | TIMESTAMPTZ | NOT NULL; mặc định now() | Thời điểm đăng ký |
 
 Ràng buộc nghiệp vụ:
 
 - Một học viên không được đăng ký trùng cùng một lớp; cần ràng buộc UNIQUE(student_id, class_id).
-- Học phí áp dụng được sao chép từ học phí niêm yết của khóa học tại thời điểm đăng ký.
-- Số phải thu được tính theo công thức: tuition_fee_applied × (1 − discount_percent / 100), làm tròn đến đồng.
+- Học phí áp dụng (`applied_fee`) được sao chép từ học phí niêm yết (`courses.list_price`) tại thời điểm đăng ký.
+- Số phải thu được tính theo công thức: `applied_fee × (1 − discount_percent / 100)`, làm tròn đến đồng (kiểm soát bởi ràng buộc CHECK tại DB).
 - Việc tạo đăng ký được thực hiện thông qua hàm create_enrollment trong một giao dịch.
 
 ### 4.9. Bảng payments – Phiếu thu
 
 | Trường | Kiểu dữ liệu dự kiến | Ràng buộc | Mô tả |
 |---|---|---|---|
-| id | UUID | PK | Định danh phiếu thu |
+| id | UUID | PK; mặc định gen_random_uuid() | Định danh phiếu thu |
 | enrollment_id | UUID | FK → enrollments.id; NOT NULL | Lượt đăng ký được thu tiền |
 | amount | NUMERIC(14,0) | NOT NULL; CHECK > 0 | Số tiền đã thu |
-| payment_method | TEXT | NOT NULL | Phương thức thu tiền |
+| method | TEXT | NOT NULL; CHECK IN ('cash', 'bank_transfer') | Phương thức thu tiền (`cash` hoặc `bank_transfer`) |
+| paid_at | TIMESTAMPTZ | NOT NULL; mặc định now() | Thời điểm thu |
 | note | TEXT | Có thể NULL | Ghi chú |
-| received_at | TIMESTAMPTZ | NOT NULL | Thời điểm thu |
 | created_by | UUID | FK → profiles.id; NOT NULL | Tài khoản thu ngân lập phiếu |
-| created_at | TIMESTAMPTZ | NOT NULL | Thời điểm tạo bản ghi |
+| created_at | TIMESTAMPTZ | NOT NULL; mặc định now() | Thời điểm tạo bản ghi |
 
 Ràng buộc nghiệp vụ:
 
 - Mỗi phiếu thu thuộc đúng một lượt đăng ký.
 - Số tiền thu phải lớn hơn 0.
 - Tổng số tiền các phiếu thu của một lượt đăng ký không được vượt số phải thu.
-- Phiếu thu đã lập không được sửa hoặc xóa.
+- Phiếu thu đã lập không được sửa hoặc xóa (được bảo vệ bằng trigger `prevent_payment_mutation` tại cơ sở dữ liệu theo BR12).
 - Việc lập phiếu thu được thực hiện thông qua hàm create_payment trong một giao dịch.
 - Số còn nợ được tính từ số phải thu trừ tổng các phiếu thu, không nhập và sửa thủ công.
 
-Ghi chú: Các trường dữ liệu trên là thiết kế dự kiến. Kiểu dữ liệu, quy tắc bắt buộc và cách đặt tên sẽ được đối chiếu với mã nguồn và cấu trúc Supabase trước khi tạo migration.
+Ghi chú: Tên trường và kiểu dữ liệu trên đã được đối chiếu đồng nhất với `src/types/database.ts` và migration SQL khởi tạo.
 
 ### 4.10. Bảng chat_sessions – Phiên trò chuyện
 
 | Trường | Kiểu dữ liệu dự kiến | Ràng buộc | Mô tả |
 |---|---|---|---|
-| id | UUID | PK | Định danh phiên trò chuyện |
-| session_token | TEXT | NOT NULL; UNIQUE | Mã phiên truy cập của khách |
-| started_at | TIMESTAMPTZ | NOT NULL | Thời điểm bắt đầu phiên |
-| last_message_at | TIMESTAMPTZ | Có thể NULL | Thời điểm tin nhắn gần nhất |
-| created_at | TIMESTAMPTZ | NOT NULL | Thời điểm tạo bản ghi |
+| id | UUID | PK; mặc định gen_random_uuid() | Định danh phiên trò chuyện |
+| expires_at | TIMESTAMPTZ | NOT NULL; mặc định now() + 30 ngày; CHECK > created_at | Thời điểm hết hạn lưu trữ 30 ngày |
+| created_at | TIMESTAMPTZ | NOT NULL; mặc định now() | Thời điểm tạo bản ghi |
 
-Phiên trò chuyện được tạo khi khách bắt đầu sử dụng chatbot. Dữ liệu phiên và tin nhắn phải được quản lý theo thời hạn lưu trữ tối đa 30 ngày theo BR18. Hệ thống phải có tác vụ tự động chạy định kỳ để xóa phiên đã quá hạn; khi xóa phiên, các tin nhắn thuộc phiên phải được xóa theo thông qua `ON DELETE CASCADE` hoặc cơ chế tương đương. Cách lập lịch tác vụ được xác định khi triển khai và cấu hình môi trường vận hành.
+Phiên trò chuyện được tạo khi khách bắt đầu sử dụng chatbot. Dữ liệu phiên và tin nhắn phải được quản lý theo thời hạn lưu trữ tối đa 30 ngày theo BR18 thông qua mốc `expires_at`. Hệ thống phải có tác vụ tự động chạy định kỳ để xóa phiên đã quá hạn (`expires_at <= now()`); khi xóa phiên, các tin nhắn thuộc phiên phải được xóa theo thông qua `ON DELETE CASCADE`. Cách lập lịch tác vụ được xác định khi triển khai và cấu hình môi trường vận hành.
 
 ### 4.11. Bảng chat_messages – Tin nhắn trò chuyện
 
 | Trường | Kiểu dữ liệu dự kiến | Ràng buộc | Mô tả |
 |---|---|---|---|
-| id | UUID | PK | Định danh tin nhắn |
+| id | BIGINT | PK; GENERATED BY DEFAULT AS IDENTITY | Định danh tin nhắn |
 | session_id | UUID | FK → chat_sessions.id; NOT NULL; ON DELETE CASCADE | Phiên trò chuyện chứa tin nhắn |
-| role | TEXT | NOT NULL; CHECK theo vai trò tin nhắn | Người gửi: user hoặc assistant |
+| sender | TEXT | NOT NULL; CHECK IN ('user', 'bot') | Người gửi: `user` hoặc `bot` |
 | content | TEXT | NOT NULL | Nội dung tin nhắn |
-| created_at | TIMESTAMPTZ | NOT NULL | Thời điểm gửi tin nhắn |
+| outcome | TEXT | Có thể NULL; CHECK IN ('answered', 'no_data', 'out_of_scope', 'refused', 'fallback_error') | Kết quả xử lý phản hồi chatbot |
+| created_at | TIMESTAMPTZ | NOT NULL; mặc định now() | Thời điểm gửi tin nhắn |
 
 Tin nhắn được liên kết với phiên trò chuyện. Hệ thống phải có cơ chế xóa dữ liệu phiên và tin nhắn khi vượt quá thời hạn lưu tối đa 30 ngày. Không sử dụng bảng này để lưu dữ liệu cá nhân không cần thiết.
 
@@ -325,20 +329,19 @@ Tin nhắn được liên kết với phiên trò chuyện. Hệ thống phải 
 
 | Trường | Kiểu dữ liệu dự kiến | Ràng buộc | Mô tả |
 |---|---|---|---|
-| id | UUID | PK | Định danh yêu cầu tư vấn |
+| id | UUID | PK; mặc định gen_random_uuid() | Định danh yêu cầu tư vấn |
 | full_name | TEXT | NOT NULL | Họ và tên người gửi yêu cầu |
-| phone | TEXT | NOT NULL | Số điện thoại liên hệ |
-| email | TEXT | Có thể NULL | Email liên hệ |
+| contact | TEXT | NOT NULL | Thông tin liên hệ (số điện thoại hoặc email) |
 | content | TEXT | NOT NULL | Nội dung cần tư vấn |
-| status | TEXT | NOT NULL; mặc định 'new'; CHECK chỉ nhận 'new', 'processing', 'completed', 'closed' | Trạng thái yêu cầu |
-| consent_to_contact | BOOLEAN | NOT NULL; phải TRUE khi gửi | Xác nhận đồng ý để trung tâm liên hệ |
-| processing_note | TEXT | Có thể NULL | Ghi chú xử lý của nhân viên tư vấn |
-| processed_by | UUID | FK → profiles.id; có thể NULL | Tài khoản nhân viên tư vấn xử lý |
-| processed_at | TIMESTAMPTZ | Có thể NULL | Thời điểm xử lý gần nhất |
-| created_at | TIMESTAMPTZ | NOT NULL | Thời điểm khách gửi yêu cầu |
-| updated_at | TIMESTAMPTZ | NOT NULL | Thời điểm cập nhật gần nhất |
+| consent | BOOLEAN | NOT NULL; CHECK = TRUE | Xác nhận đồng ý để trung tâm liên hệ |
+| status | TEXT | NOT NULL; mặc định 'new'; CHECK IN ('new', 'processing', 'done', 'closed') | Trạng thái yêu cầu |
+| staff_note | TEXT | Có thể NULL | Ghi chú xử lý của nhân viên tư vấn |
+| handled_by | UUID | FK → profiles.id; có thể NULL | Tài khoản nhân viên tư vấn xử lý |
+| handled_at | TIMESTAMPTZ | Có thể NULL | Thời điểm xử lý gần nhất |
+| created_at | TIMESTAMPTZ | NOT NULL; mặc định now() | Thời điểm khách gửi yêu cầu |
+| updated_at | TIMESTAMPTZ | NOT NULL; mặc định now() | Thời điểm cập nhật gần nhất |
 
-Trạng thái yêu cầu tư vấn gồm bốn giá trị nghiệp vụ, được ánh xạ sang giá trị kỹ thuật như sau: `new` (Mới), `processing` (Đang xử lý), `completed` (Đã hoàn thành), `closed` (Đã đóng). Yêu cầu mới được tạo mặc định ở trạng thái `new`. Ràng buộc CHECK tại cơ sở dữ liệu chỉ chấp nhận bốn giá trị này. Chỉ nhân viên Tư vấn được cập nhật trạng thái và ghi chú; Admin chỉ được xem theo ma trận phân quyền GL-61.
+Trạng thái yêu cầu tư vấn gồm bốn giá trị nghiệp vụ, được ánh xạ sang giá trị kỹ thuật như sau: `new` (Mới), `processing` (Đang xử lý), `done` (Đã hoàn thành), `closed` (Đã đóng). Yêu cầu mới được tạo mặc định ở trạng thái `new`. Ràng buộc CHECK tại cơ sở dữ liệu chỉ chấp nhận bốn giá trị này. Chỉ nhân viên Tư vấn được cập nhật trạng thái và ghi chú (`staff_note`); Admin chỉ được xem theo ma trận phân quyền GL-61.
 
 ### 4.13. Tổng hợp mô hình dữ liệu
 
@@ -363,7 +366,7 @@ Hệ thống xác định năm nhóm tác nhân theo GL-61, gồm bốn vai trò
 |---:|---|---|---|
 | 1 | Quản trị viên | admin | Quản lý tài khoản, vai trò và xem các dữ liệu được phép |
 | 2 | Nhân viên học vụ | academic | Quản lý chương trình, khóa học, giáo viên và lớp học |
-| 3 | Nhân viên tư vấn | consultant | Quản lý học viên, phụ huynh, đăng ký và xử lý yêu cầu tư vấn |
+| 3 | Nhân viên tư vấn | advisor | Quản lý học viên, phụ huynh, đăng ký và xử lý yêu cầu tư vấn |
 | 4 | Thu ngân | cashier | Lập phiếu thu và tra cứu công nợ |
 | 5 | Khách truy cập | guest | Hỏi chatbot và gửi yêu cầu tư vấn, không cần đăng nhập |
 
@@ -421,7 +424,7 @@ Các thao tác nghiệp vụ quan trọng như đăng ký lớp và lập phiế
 | BR17 | Tư vấn xử lý yêu cầu; Admin chỉ xem |
 | NFR01, NFR02, NFR03 | Bảo mật xác thực, phân quyền và bảo vệ dữ liệu |
 
-Ghi chú: Mã vai trò là quy ước kỹ thuật dự kiến; cần đối chiếu và thống nhất với mã nguồn trước khi triển khai chính sách RLS.
+Ghi chú: Mã vai trò đã được chuẩn hóa đồng nhất với `src/types/database.ts` (`admin`, `academic`, `advisor`, `cashier`) và tệp migration SQL khởi tạo.
 
 ## 6. THIẾT KẾ KIẾN TRÚC HỆ THỐNG
 
@@ -503,7 +506,7 @@ Chatbot không được truy cập trực tiếp các bảng profiles, students,
 
 Repository hiện có cấu trúc Next.js, TypeScript, thư viện Supabase và Gemini. Tuy nhiên, việc có thư viện hoặc tệp API không đồng nghĩa chức năng đã hoàn thiện.
 
-Tại thời điểm rà soát, thư mục supabase/migrations chưa có migration SQL triển khai 12 bảng dữ liệu. Một số trang nghiệp vụ còn ở dạng placeholder; do đó, kiến trúc trên là kiến trúc mục tiêu để hoàn thiện hệ thống, không phải xác nhận rằng toàn bộ thành phần đã vận hành.
+Tại thời điểm cập nhật, tệp `supabase/migrations/20261217105500_initial_schema.sql` đã triển khai 12 bảng dữ liệu chính, các ràng buộc toàn vẹn, trigger kiểm soát dữ liệu và chỉ mục khớp với `src/types/database.ts`. Các thành phần Views (`public_courses`, `public_open_classes`, `enrollment_balances`, `class_seats`, `cashier_students`), hàm RPC (`create_enrollment`, `create_payment`) và chính sách RLS sẽ được bổ sung ở các migration tiếp theo; một số trang nghiệp vụ và API vẫn đang ở dạng khung mẫu (scaffold).
 
 Việc triển khai phải tiếp tục đối chiếu mã nguồn, biến môi trường, cấu hình Supabase và chính sách RLS thực tế.
 
@@ -604,7 +607,7 @@ Quy trình xử lý:
 
 - `p_enrollment_id`: định danh lượt đăng ký.
 - `p_amount`: số tiền thu.
-- `p_payment_method`: phương thức thu.
+- `p_method`: phương thức thu (`cash` hoặc `bank_transfer`).
 - `p_note`: ghi chú nếu có.
 
 Tài khoản thu ngân thực hiện lập phiếu thu không phải là tham số đầu vào do trình duyệt cung cấp. Hàm xác định tài khoản từ ngữ cảnh xác thực của người gọi thông qua `auth.uid()` và kiểm tra vai trò tương ứng trong `profiles`. Yêu cầu gọi RPC phải chuyển tiếp ngữ cảnh xác thực của người dùng; không sử dụng Service Role để bỏ qua việc xác định người dùng thực hiện nghiệp vụ. Giá trị tài khoản được xác định tại cơ sở dữ liệu được ghi vào `payments.created_by`.
