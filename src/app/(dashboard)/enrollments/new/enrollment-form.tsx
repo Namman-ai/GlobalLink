@@ -2,6 +2,8 @@
 
 import { useMemo, useState, type FormEvent } from 'react';
 
+export const instant = false;
+
 export interface EnrollmentStudentOption {
   id: string;
   studentCode: string;
