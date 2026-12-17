@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { EnrollmentForm, type EnrollmentClassOption, type EnrollmentStudentOption } from './enrollment-form';
 import { createClient } from '@/lib/supabase/server';
 
+export const instant = false;
+
 interface StudentRow {
   id: string;
   student_code: string;
