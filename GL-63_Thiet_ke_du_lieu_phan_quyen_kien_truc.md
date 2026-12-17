@@ -378,7 +378,8 @@ Ký hiệu: Thực hiện = được tạo, sửa hoặc thao tác theo nghiệp
 | Quản lý tài khoản, vai trò | Thực hiện | Không | Không | Không | Không |
 | Chương trình, khóa học | Xem | Thực hiện | Xem | Không | Không |
 | Giáo viên, lớp học | Xem | Thực hiện | Xem | Không | Không |
-| Học viên, phụ huynh | Không | Xem | Thực hiện | Xem giới hạn (mã học viên, họ tên, điện thoại; không xem hồ sơ người giám hộ) | Không |
+| Học viên | Không | Xem | Thực hiện | Xem giới hạn (mã học viên, họ tên, điện thoại) | Không |
+| Phụ huynh, người giám hộ | Không | Xem | Thực hiện | Không | Không |
 | Đăng ký lớp | Không | Xem | Thực hiện | Xem | Không |
 | Lập phiếu thu | Không | Không | Không | Thực hiện | Không |
 | Xem công nợ | Không | Không | Xem | Thực hiện | Không |
@@ -395,6 +396,7 @@ Ký hiệu: Thực hiện = được tạo, sửa hoặc thao tác theo nghiệp
 - Khi người dùng gọi API trực tiếp mà không có quyền, hệ thống phải từ chối.
 - Khách truy cập chỉ được sử dụng các chức năng công khai được quy định.
 - Thu ngân chỉ được xem các thông tin học viên cần thiết gồm mã, họ tên và điện thoại; không được truy cập toàn bộ hồ sơ học viên hoặc thông tin phụ huynh/người giám hộ.
+- Đối với thông tin phụ huynh/người giám hộ: Học vụ chỉ được xem; Tư vấn được xem, tạo và sửa; Admin, Thu ngân và Khách không được truy cập. Không cấp quyền xóa thông tin người giám hộ trong phạm vi chức năng này.
 - Admin chỉ được xem yêu cầu tư vấn, không được cập nhật trạng thái hoặc ghi chú xử lý.
 
 ### 5.4. Định hướng triển khai phân quyền tại Supabase
@@ -529,7 +531,7 @@ Việc triển khai phải tiếp tục đối chiếu mã nguồn, biến môi 
 | 7 | Teachers | GET/POST/PATCH | Quản lý danh mục giáo viên | Học vụ được tạo/sửa; Admin, Tư vấn chỉ xem |
 | 8 | Classes | GET/POST/PATCH | Tra cứu và quản lý lớp | Học vụ được tạo/sửa; Admin, Tư vấn chỉ xem |
 | 9 | Students | GET/POST/PATCH | Quản lý hồ sơ học viên | Tư vấn được tạo/sửa; Học vụ chỉ xem; Thu ngân chỉ xem mã, họ tên, điện thoại |
-| 10 | Guardians | GET/POST/PATCH | Quản lý người giám hộ | Tư vấn |
+| 10 | Guardians | GET/POST/PATCH | Quản lý người giám hộ | Tư vấn: xem, tạo, sửa; Học vụ: chỉ xem; Admin, Thu ngân và Khách: không truy cập |
 | 11 | Enrollments | GET/POST | Tra cứu và đăng ký lớp | Tư vấn được tạo; Học vụ, Thu ngân chỉ xem theo ma trận |
 | 12 | Payments | GET/POST | Tra cứu và lập phiếu thu | Thu ngân |
 | 13 | Balances | GET | Tra cứu công nợ | Thu ngân, Tư vấn |
@@ -678,6 +680,8 @@ Lưu ý: Danh mục API, tham số và quy trình trên là thiết kế logic. 
 | AU06 | Admin gọi API PATCH để cập nhật yêu cầu tư vấn | Bị từ chối |
 | AU07 | Tài khoản không có vai trò Tư vấn gọi RPC create_enrollment | Bị từ chối |
 | AU08 | Tài khoản không có vai trò Thu ngân gọi RPC create_payment | Bị từ chối |
+| AU09 | Tài khoản Học vụ đọc danh sách người giám hộ (Guardians) | Được phép xem |
+| AU10 | Tài khoản Học vụ tạo hoặc sửa thông tin người giám hộ (Guardians) | Bị từ chối |
 | CB01 | Chatbot truy vấn khóa học công khai | Chỉ nhận dữ liệu từ view được cho phép |
 | CB02 | Chatbot truy cập bảng học viên hoặc phiếu thu | Không được phép |
 | CB03 | Nội dung trò chuyện vượt thời hạn lưu 30 ngày | Được xử lý xóa theo chính sách lưu trữ |
