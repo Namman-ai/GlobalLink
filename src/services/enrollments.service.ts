@@ -1,5 +1,43 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+
+export interface CreateEnrollmentInput {
+  studentId: string;
+  classId: string;
+  discountPercent: number;
+}
+
+export class EnrollmentRpcError extends Error {
+  readonly code: string;
+
+  constructor(message: string, code: string) {
+    super(message);
+    this.name = 'EnrollmentRpcError';
+    this.code = code;
+  }
+}
+
 /**
- * Dịch vụ đăng ký lớp (UC07, FR08, BR05–BR10, BR13).
- * Kiểm tra điều kiện tại API rồi gọi hàm RPC `create_enrollment` (SECURITY DEFINER + khóa dòng).
+ * Creates an enrollment through the database RPC.
+ * The database is the final authority for role, class capacity, duplicate,
+ * guardian, fee and concurrency checks.
  */
-export const ENROLLMENTS_SERVICE_STATUS = 'scaffold' as const;
+export async function createEnrollment(
+  supabase: SupabaseClient,
+  input: CreateEnrollmentInput
+): Promise<string> {
+  const { data, error } = await supabase.rpc('create_enrollment', {
+    p_student_id: input.studentId,
+    p_class_id: input.classId,
+    p_discount_percent: input.discountPercent,
+  });
+
+  if (error) {
+    throw new EnrollmentRpcError(error.message, error.code);
+  }
+
+  if (typeof data !== 'string' || data.length === 0) {
+    throw new EnrollmentRpcError('RPC did not return an enrollment id.', 'INVALID_RPC_RESULT');
+  }
+
+  return data;
+}
