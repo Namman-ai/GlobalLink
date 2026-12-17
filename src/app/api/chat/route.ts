@@ -1,11 +1,12 @@
 import { GoogleGenAI } from '@google/genai';
 import { NextRequest, NextResponse } from 'next/server';
+import { CHATBOT_CONFIG } from '@/app/api/chat/_chatbot/config';
 
 interface ChatRequestBody {
   message?: unknown;
 }
 
-const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
+const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 const NO_STORE_HEADERS = {
   'Cache-Control': 'no-store',
 };
@@ -40,6 +41,15 @@ export async function POST(request: NextRequest) {
     return jsonResponse({ error: 'Vui lòng nhập nội dung câu hỏi.' }, 400);
   }
 
+  if (message.length > CHATBOT_CONFIG.maxMessageLength) {
+    return jsonResponse(
+      {
+        error: `Nội dung câu hỏi không được vượt quá ${CHATBOT_CONFIG.maxMessageLength} ký tự.`,
+      },
+      400
+    );
+  }
+
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   const model = process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL;
 
@@ -53,9 +63,10 @@ export async function POST(request: NextRequest) {
     });
   }
 
+  const geminiStartedAt = performance.now();
+
   try {
     const ai = new GoogleGenAI({ apiKey });
-    const geminiStartedAt = performance.now();
 
     const response = await ai.models.generateContent({
       model,
@@ -63,7 +74,10 @@ export async function POST(request: NextRequest) {
       config: {
         systemInstruction:
           'Bạn là trợ lý tư vấn tuyển sinh thân thiện của Trung tâm Anh ngữ Global Link. Hãy trả lời ngắn gọn, rõ ràng bằng tiếng Việt.',
-        temperature: 0.2,
+        temperature: CHATBOT_CONFIG.temperature,
+        httpOptions: {
+          timeout: CHATBOT_CONFIG.geminiTimeoutMs,
+        },
       },
     });
 
@@ -79,7 +93,7 @@ export async function POST(request: NextRequest) {
       latencyMs,
     });
   } catch (error) {
-    const latencyMs = Math.round(performance.now() - startedAt);
+    const latencyMs = Math.round(performance.now() - geminiStartedAt);
     const maybeStatus =
       error && typeof error === 'object' && 'status' in error
         ? (error as { status?: unknown }).status
