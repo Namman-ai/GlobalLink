@@ -191,6 +191,7 @@ export interface CashierStudent {
 }
 
 export interface PublicCourse {
+  id: string;
   code: string;
   name: string;
   program_name: string;
@@ -201,10 +202,12 @@ export interface PublicCourse {
 }
 
 export interface PublicOpenClass {
+  class_id: string;
   code: string;
   course_name: string;
   start_date: string;
   schedule_text: string | null;
+  max_students: number;
   remaining_seats: number;
   list_price: number;
 }
