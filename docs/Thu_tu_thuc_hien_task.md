@@ -8,33 +8,33 @@ Tài liệu này tổng hợp hiện trạng dự án và đề xuất **thứ t
 
 Trong tổng số **43 ticket** của toàn bộ backlog (`GL-28` đến `GL-70`):
 
-- **Đã hoàn tất (12/40 ticket trong Sprint):**
+- **Đã hoàn tất (13/40 ticket trong Sprint):**
   - **Tài liệu (E8):** `GL-61` ([S25] Tài liệu yêu cầu), `GL-62` ([S26] Đặc tả Use Case, Activity, Sequence), `GL-63` ([S27] Thiết kế dữ liệu, phân quyền, kiến trúc), `GL-64` ([S28] Wireframe giao diện).
   - **Kỹ thuật:**
     - `GL-28` ([T01] Khởi tạo hạ tầng dự án – Next.js, TypeScript, Tailwind, Supabase).
     - `GL-29` ([S01] Đăng nhập, đăng xuất theo vai trò – `src/services/auth.service.ts`, `/api/auth/login`, `/api/auth/logout`, `src/app/(auth)/login/page.tsx`, `src/components/auth/LoginForm.tsx`, nối đăng xuất thật ở `src/components/layout/Header.tsx`, sửa nhãn thành *"nhân viên học vụ"*, đã kiểm thử unit `tests/auth-login.test.ts` & live end-to-end trên Supabase local qua `tests/auth-login-live-integration.mjs`).
     - `GL-30` ([S02] Phân quyền API và RLS – `supabase/migrations/20261218100000_gl30_rls_and_internal_views.sql` bật RLS/Policy cho 12 bảng và 3 view nội bộ `cashier_students`, `class_seats`, `enrollment_balances`; hoàn thiện `permissions.ts`, `session.ts`, `proxy.ts`, `/api/me`, gắn guard `401`/`403` cho các API nội bộ, tắt `enable_signup` trong `supabase/config.jsonc`, đã kiểm thử unit & live trên Supabase local).
     - `GL-32` ([T05] Schema, ràng buộc, migration – `supabase/migrations/20261217105500_initial_schema.sql` với 12 bảng, trigger và chỉ mục).
+    - `GL-33` ([T06] Khung giao diện và điều hướng theo vai trò – nối phiên đăng nhập thật vào `src/app/(dashboard)/layout.tsx` qua `resolveSession` và `DashboardShell`, hoàn thiện `Sidebar` (responsive drawer mobile + tách mục `Danh sách phiếu thu`), `Header` (breadcrumb theo route + tên/vai trò thật), `/forbidden` (trỏ về `DEFAULT_ROUTE_BY_ROLE`), đồng bộ `src/app/page.tsx` và bộ thành phần UI dùng chung tại `src/components/ui/`; đã kiểm thử unit `tests/dashboard-shell.test.ts` & live integration `tests/dashboard-shell-live-integration.mjs`).
     - `GL-39` ([S09] Đăng ký lớp – `create_enrollment` RPC, `/api/enrollments`, `enrollments.service.ts` và unit/integration test; subtask `S09.4` kiểm thử tranh chỗ TC12 đã chạy đạt trên Supabase local). *(Lưu ý: vẫn còn subtask `S09.5` đối chiếu tài liệu được xếp vào Giai đoạn 5).*
     - `GL-43` ([T07] Spike gọi Gemini từ API route – sử dụng `gemini-3.5-flash-lite` trong `/api/chat`).
     - `GL-44` ([S13] View công khai cho chatbot – `public_courses`, `public_open_classes` và khóa quyền đọc bảng gốc của `anon`).
     - `GL-52` ([T08] Tài khoản mẫu và dữ liệu mẫu – `scripts/seed-data.mjs`, `scripts/seed.mjs`, `supabase/seed.sql` và kiểm thử `tests/seed.test.ts` / `tests/seed-live-integration.mjs` tạo idempotent 4 tài khoản mẫu `admin`, `academic`, `advisor`, `cashier` và dữ liệu mẫu đầy đủ nghiệp vụ; đã kiểm thử unit & live trên Supabase local qua `supabase db reset`, `npm run seed` 2 lần và `tests/seed-live-integration.mjs`).
-- **Chưa triển khai (28 ticket trong Sprint 1–2 + 3 ticket Backlog P2):**
+- **Chưa triển khai (27 ticket trong Sprint 1–2 + 3 ticket Backlog P2):**
   - Cơ sở dữ liệu chưa có hàm RPC `create_payment` (`GL-41`).
-  - Khung giao diện dashboard đang chờ nối session thật: `src/app/(dashboard)/layout.tsx` đang hardcode `role="admin"` (`GL-33`).
-  - Các service, API route và giao diện còn lại (`accounts`, `catalog`, `classes`, `students`, `payments`, `balances`, `consultations`, `/tu-van`) hiện mới là placeholder/scaffold (các route API nội bộ đã có sẵn guard `401`/`403`).
+  - Các service, API route và giao diện nghiệp vụ (`accounts`, `catalog`, `classes`, `students`, `payments`, `balances`, `consultations`, `/tu-van`) hiện mới là placeholder/scaffold (các route API nội bộ đã có sẵn guard `401`/`403` và khung giao diện dashboard đã nối phiên thật từ `GL-33`).
 
 ---
 
-## 2. Thứ tự thực hiện chi tiết (28 ticket còn lại)
+## 2. Thứ tự thực hiện chi tiết (27 ticket còn lại)
 
-### Giai đoạn 1 — Nền tảng mở khóa (Làm trước tiên)
+### Giai đoạn 1 — Nền tảng mở khóa (Đã hoàn tất)
 
-*Mục tiêu: Gỡ nút thắt khung giao diện theo vai trò (sau khi `GL-30` phân quyền API & RLS, `GL-52` tài khoản/dữ liệu mẫu và `GL-29` đăng nhập/đăng xuất đã hoàn tất) để toàn bộ các module nghiệp vụ ở Giai đoạn 2–3 có thể chạy và kiểm thử thực tế.*
+*Mục tiêu: Đã hoàn tất `GL-33` (`T06`) nối session thật vào khung dashboard và hoàn thiện bộ UI dùng chung (`src/components/ui/`) để mở khóa toàn bộ các module nghiệp vụ ở Giai đoạn 2–3.*
 
-| Thứ tự | Mã Jira | Mã tạm | Tên task | Sprint | Phụ trách | Phụ thuộc | Ghi chú triển khai |
+| Thứ tự | Mã Jira | Mã tạm | Tên task | Sprint | Phụ trách | Phụ thuộc | Trạng thái & Ghi chú triển khai |
 | :---: | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
-| 1 | `GL-33` | `T06` | [T06] Khung giao diện và điều hướng theo vai trò | S1 | Đạt | `GL-29`, `GL-30` | Nối session thật vào `src/app/(dashboard)/layout.tsx`, `Sidebar`, `Header`, `/forbidden` và hoàn thiện bộ UI dùng chung (`src/components/ui/`). |
+| 1 | `GL-33` | `T06` | [T06] Khung giao diện và điều hướng theo vai trò | S1 | Đạt | `GL-29`, `GL-30` | **Đã hoàn tất.** Đã nối session thật vào `src/app/(dashboard)/layout.tsx`, `DashboardShell`, `Sidebar`, `Header`, `/forbidden`, đồng bộ `src/app/page.tsx` và hoàn thiện bộ UI dùng chung (`src/components/ui/`). |
 
 ---
 
@@ -129,5 +129,5 @@ Trong tổng số **43 ticket** của toàn bộ backlog (`GL-28` đến `GL-70`
 
 1. **Thứ tự Chatbot Sprint 2 (`GL-49` trước hoặc song song `GL-48`):** Trong `src/app/api/chat/_chatbot/validate.ts`, cơ chế giới hạn tần suất (rate-limit) có phụ thuộc vào `_chatbot/session.ts` và CSDL. Làm `GL-49` trước/song song `GL-48` sẽ tránh phải làm giả bộ đếm tạm rồi sửa lại.
 2. **Cấu hình model Gemini (`GL-43` → `GL-45`, `GL-59`):** Khi cấu hình biến môi trường ở local và Vercel, bắt buộc đặt `GEMINI_MODEL=gemini-3.5-flash-lite` (model cũ `gemini-2.5-flash` không khả dụng cho key mới).
-3. **Nhãn vai trò ở trang đăng nhập (`GL-29`):** Tại `src/components/auth/LoginForm.tsx` (render từ `src/app/(auth)/login/page.tsx`), đã sửa nhãn từ *"giảng viên"* thành *"nhân viên học vụ"* để thống nhất với SRS (`GL-61` mục 2.2.1: giáo viên chỉ là dữ liệu danh mục, không đăng nhập). *(Lưu ý giữ đồng bộ nếu chỉnh sửa văn bản ở `src/app/page.tsx` trong `GL-33`.)*
+3. **Nhãn vai trò ở trang đăng nhập & trang chủ (`GL-29`, `GL-33`):** Tại `src/components/auth/LoginForm.tsx` (render từ `src/app/(auth)/login/page.tsx`) và `src/app/page.tsx`, đã thống nhất nhãn *"nhân viên học vụ"* (không dùng *"giảng viên"*) theo SRS (`GL-61` mục 2.2.1: giáo viên chỉ là dữ liệu danh mục, không đăng nhập).
 4. **Nguyên tắc cắt giảm khi thiếu thời gian:** Theo `GL-61`, nếu tiến độ gặp rủi ro, chỉ cắt giảm **P2** (`GL-68`–`GL-70`), tuyệt đối **không cắt giảm kiểm thử (`GL-57`, `GL-58`), bảo mật (`GL-30`, `GL-56`) và tài liệu (`GL-65`)**.

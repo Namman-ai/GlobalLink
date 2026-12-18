@@ -53,6 +53,7 @@ export type NavItemKey =
   | 'enrollmentsNew'
   | 'enrollments'
   | 'paymentsNew'
+  | 'payments'
   | 'balances'
   | 'consultations';
 
@@ -92,6 +93,12 @@ export const NAV_ITEMS: readonly NavItemDefinition[] = [
     key: 'paymentsNew',
     href: '/payments/new',
     label: 'Lập phiếu thu',
+    roles: ['cashier'],
+  },
+  {
+    key: 'payments',
+    href: '/payments',
+    label: 'Danh sách phiếu thu',
     roles: ['cashier'],
   },
   {
@@ -207,13 +214,110 @@ const MENU_ORDER_BY_ROLE: Record<UserRole, readonly NavItemKey[]> = {
     'teachers',
     'classes',
   ],
-  cashier: ['paymentsNew', 'balances', 'students', 'enrollments'],
+  cashier: ['paymentsNew', 'payments', 'balances', 'students', 'enrollments'],
 };
 
 export interface RoleNavItem {
   key: NavItemKey;
   href: string;
   label: string;
+}
+
+export interface PageBreadcrumb {
+  section: string;
+  title: string;
+}
+
+export function isNavItemActive(
+  pathname: string,
+  item: Pick<RoleNavItem, 'href'>,
+  visibleItems: readonly Pick<RoleNavItem, 'href'>[]
+): boolean {
+  const hasMoreSpecificMatch = visibleItems.some(
+    (other) =>
+      other.href !== item.href &&
+      other.href.startsWith(`${item.href}/`) &&
+      (pathname === other.href || pathname.startsWith(`${other.href}/`))
+  );
+
+  return (
+    !hasMoreSpecificMatch &&
+    (pathname === item.href || pathname.startsWith(`${item.href}/`))
+  );
+}
+
+export function getPageTitleForPath(
+  pathname: string,
+  role?: UserRole
+): PageBreadcrumb {
+  const match = (prefix: string) =>
+    pathname === prefix || pathname.startsWith(`${prefix}/`);
+
+  if (match('/admin/accounts')) {
+    return { section: 'Quản trị', title: 'Tài khoản & vai trò' };
+  }
+  if (match('/courses')) {
+    return {
+      section: 'Đào tạo',
+      title: role === 'academic' ? 'Chương trình & khóa học' : 'Khóa học (xem)',
+    };
+  }
+  if (match('/teachers')) {
+    return {
+      section: 'Đào tạo',
+      title: role === 'academic' ? 'Giáo viên' : 'Giáo viên (xem)',
+    };
+  }
+  if (match('/classes')) {
+    return {
+      section: 'Đào tạo',
+      title: role === 'academic' ? 'Lớp học' : 'Lớp học (xem)',
+    };
+  }
+  if (match('/students')) {
+    return {
+      section: 'Học viên',
+      title:
+        role === 'cashier'
+          ? 'Tra cứu học viên'
+          : role === 'academic'
+            ? 'Học viên (xem)'
+            : 'Hồ sơ học viên',
+    };
+  }
+  if (match('/enrollments/new')) {
+    return { section: 'Ghi danh', title: 'Đăng ký lớp học' };
+  }
+  if (match('/enrollments')) {
+    return {
+      section: 'Ghi danh',
+      title: role === 'advisor' ? 'Danh sách đăng ký' : 'Đăng ký (xem)',
+    };
+  }
+  if (match('/payments/new')) {
+    return { section: 'Học phí', title: 'Lập phiếu thu' };
+  }
+  if (match('/payments')) {
+    return { section: 'Học phí', title: 'Danh sách phiếu thu' };
+  }
+  if (match('/balances')) {
+    return {
+      section: 'Học phí',
+      title: role === 'advisor' ? 'Công nợ (xem)' : 'Tra cứu công nợ',
+    };
+  }
+  if (match('/consultations')) {
+    return {
+      section: 'Tư vấn',
+      title:
+        role === 'admin' ? 'Yêu cầu tư vấn (xem)' : 'Xử lý yêu cầu tư vấn',
+    };
+  }
+  if (match('/forbidden')) {
+    return { section: 'Hệ thống', title: 'Không có quyền truy cập' };
+  }
+
+  return { section: 'Global Link', title: 'Bảng điều khiển' };
 }
 
 export function getNavItemsForRole(role: UserRole): RoleNavItem[] {

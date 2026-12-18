@@ -1,23 +1,29 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { Loader2, LogOut, UserCircle } from 'lucide-react';
-import { ROLE_LABELS } from '@/lib/auth/permissions';
+import { Loader2, LogOut, Menu, UserCircle } from 'lucide-react';
+import { getPageTitleForPath, ROLE_LABELS } from '@/lib/auth/permissions';
 import type { UserRole } from '@/types/database';
 
 interface HeaderProps {
-  userName?: string;
-  role?: UserRole;
+  userName: string;
+  userEmail?: string;
+  role: UserRole;
+  onOpenMobileMenu?: () => void;
 }
 
 export function Header({
-  userName = 'Quản trị viên',
-  role = 'admin',
+  userName,
+  userEmail,
+  role,
+  onOpenMobileMenu,
 }: HeaderProps) {
+  const pathname = usePathname();
   const router = useRouter();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState<string | null>(null);
+  const breadcrumb = getPageTitleForPath(pathname, role);
 
   async function handleLogout() {
     if (isLoggingOut) {
@@ -47,27 +53,53 @@ export function Header({
   }
 
   return (
-    <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-6">
-      <div>
-        <h1 className="text-base font-semibold text-slate-900">
-          Hệ thống quản lý trung tâm Global Link
-        </h1>
-        <p className="text-xs text-slate-500">
-          Quản lý học vụ, học phí &amp; tư vấn tuyển sinh
-        </p>
+    <header className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 sm:px-6">
+      <div className="flex min-w-0 items-center gap-3">
+        {onOpenMobileMenu && (
+          <button
+            type="button"
+            onClick={onOpenMobileMenu}
+            aria-label="Mở menu điều hướng"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 lg:hidden"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+        )}
+
+        <div className="min-w-0">
+          <div className="flex items-center gap-1.5 text-xs text-slate-500">
+            <span className="truncate">{breadcrumb.section}</span>
+            <span aria-hidden="true">/</span>
+            <span className="truncate font-medium text-slate-700">
+              {breadcrumb.title}
+            </span>
+          </div>
+          <h1 className="truncate text-sm font-semibold text-slate-900 sm:text-base">
+            Hệ thống quản lý trung tâm Global Link
+          </h1>
+        </div>
       </div>
 
-      <div className="flex items-center gap-4">
+      <div className="flex shrink-0 items-center gap-2 sm:gap-4">
         <div className="flex items-center gap-2 text-sm text-slate-700">
-          <UserCircle className="h-5 w-5 text-slate-400" />
-          <span className="font-medium">{userName}</span>
-          <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+          <UserCircle className="hidden h-5 w-5 shrink-0 text-slate-400 sm:block" />
+          <div className="hidden max-w-[180px] flex-col text-right sm:flex">
+            <span className="truncate text-sm font-medium leading-tight text-slate-900">
+              {userName}
+            </span>
+            {userEmail && (
+              <span className="hidden truncate text-xs text-slate-500 md:block">
+                {userEmail}
+              </span>
+            )}
+          </div>
+          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
             {ROLE_LABELS[role]}
           </span>
         </div>
 
         {logoutError && (
-          <span role="alert" className="text-xs text-red-600">
+          <span role="alert" className="hidden text-xs text-red-600 sm:inline">
             {logoutError}
           </span>
         )}
@@ -76,17 +108,17 @@ export function Header({
           type="button"
           onClick={handleLogout}
           disabled={isLoggingOut}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 sm:px-3"
         >
           {isLoggingOut ? (
             <>
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              <span>Đang đăng xuất...</span>
+              <span className="hidden sm:inline">Đang đăng xuất...</span>
             </>
           ) : (
             <>
               <LogOut className="h-3.5 w-3.5" />
-              <span>Đăng xuất</span>
+              <span className="hidden sm:inline">Đăng xuất</span>
             </>
           )}
         </button>

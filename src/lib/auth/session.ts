@@ -180,3 +180,30 @@ export async function authorizeApiRequest(
     supabase: resolution.supabase,
   };
 }
+
+export type DashboardAccessDecision =
+  | { status: 'allow'; session: SessionUser }
+  | { status: 'redirect'; destination: '/login' | '/login?error=inactive' }
+  | { status: 'error'; message: string };
+
+/**
+ * Chuyển kết quả phân giải phiên thành quyết định hiển thị của `(dashboard)/layout.tsx`.
+ * Tách riêng thành hàm thuần để kiểm thử đơn vị độc lập.
+ */
+export function resolveDashboardAccess(
+  resolution: SessionResolution
+): DashboardAccessDecision {
+  switch (resolution.status) {
+    case 'authenticated':
+      return { status: 'allow', session: resolution.session };
+    case 'unauthenticated':
+      return { status: 'redirect', destination: '/login' };
+    case 'inactive':
+      return { status: 'redirect', destination: '/login?error=inactive' };
+    case 'error':
+      return {
+        status: 'error',
+        message: 'Không thể xác thực phiên đăng nhập lúc này. Vui lòng thử lại.',
+      };
+  }
+}
