@@ -1,17 +1,19 @@
-import { NextResponse } from 'next/server';
+import { apiNotImplemented } from '@/lib/api/response';
+import { API_ROLE_MATRIX } from '@/lib/auth/permissions';
+import { authorizeApiRequest } from '@/lib/auth/session';
 
 export async function GET() {
-  return NextResponse.json({
-    data: [],
-    message: 'Students API endpoint placeholder',
-  });
+  const auth = await authorizeApiRequest(API_ROLE_MATRIX.studentsRead);
+  if (!auth.ok) {
+    return auth.response;
+  }
+  return apiNotImplemented('GET /api/students');
 }
 
 export async function POST() {
-  return NextResponse.json(
-    {
-      message: 'Students POST handler placeholder',
-    },
-    { status: 501 }
-  );
+  const auth = await authorizeApiRequest(API_ROLE_MATRIX.studentsWrite);
+  if (!auth.ok) {
+    return auth.response;
+  }
+  return apiNotImplemented('POST /api/students');
 }

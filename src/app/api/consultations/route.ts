@@ -1,17 +1,15 @@
-import { NextResponse } from 'next/server';
+import { apiNotImplemented } from '@/lib/api/response';
+import { API_ROLE_MATRIX } from '@/lib/auth/permissions';
+import { authorizeApiRequest } from '@/lib/auth/session';
 
 export async function GET() {
-  return NextResponse.json({
-    data: [],
-    message: 'Consultations API endpoint placeholder',
-  });
+  const auth = await authorizeApiRequest(API_ROLE_MATRIX.consultationsRead);
+  if (!auth.ok) {
+    return auth.response;
+  }
+  return apiNotImplemented('GET /api/consultations');
 }
 
 export async function POST() {
-  return NextResponse.json(
-    {
-      message: 'Consultations POST handler placeholder',
-    },
-    { status: 501 }
-  );
+  return apiNotImplemented('POST /api/consultations');
 }

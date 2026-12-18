@@ -1,5 +1,35 @@
 import type { UserRole } from '@/types/database';
 
+export const USER_ROLES = ['admin', 'academic', 'advisor', 'cashier'] as const;
+
+export function isUserRole(value: unknown): value is UserRole {
+  return (
+    typeof value === 'string' &&
+    (USER_ROLES as readonly string[]).includes(value)
+  );
+}
+
+/**
+ * Ma trận phân quyền tầng API theo GL-61 §2.2.2 và GL-63 §7.2.
+ */
+export const API_ROLE_MATRIX = {
+  meRead: ['admin', 'academic', 'advisor', 'cashier'],
+  accountsManage: ['admin'],
+  catalogRead: ['admin', 'academic', 'advisor'],
+  catalogWrite: ['academic'],
+  studentsRead: ['academic', 'advisor', 'cashier'],
+  studentsWrite: ['advisor'],
+  guardiansRead: ['academic', 'advisor'],
+  guardiansWrite: ['advisor'],
+  enrollmentsRead: ['academic', 'advisor', 'cashier'],
+  enrollmentsWrite: ['advisor'],
+  paymentsRead: ['cashier'],
+  paymentsWrite: ['cashier'],
+  balancesRead: ['advisor', 'cashier'],
+  consultationsRead: ['admin', 'advisor'],
+  consultationsWrite: ['advisor'],
+} as const satisfies Record<string, readonly UserRole[]>;
+
 export const ROLE_LABELS: Record<UserRole, string> = {
   admin: 'Quản trị viên',
   academic: 'Học vụ',
