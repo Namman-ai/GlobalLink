@@ -1,0 +1,436 @@
+'use client';
+
+import { useState, type FormEvent } from 'react';
+import { ArrowLeft } from 'lucide-react';
+import {
+  AlertBanner,
+  Button,
+  ConfirmDialog,
+  FormField,
+  TextInput,
+} from '@/components/ui';
+import { calculateAgeInVietnam } from '@/lib/api/validators';
+import type { Student } from '@/types/database';
+import { readApiResponse } from './format';
+
+export interface StudentFormProps {
+  mode: 'create' | 'edit';
+  initialStudent?: Student | null;
+  onCancel: () => void;
+  onSaved: (student: Student, message: string) => void;
+}
+
+const STUDENT_CODE_REGEX = /^[A-Z0-9._-]+$/;
+const ISO_DATE_REGEX = /^(\d{4})-(\d{2})-(\d{2})$/;
+const PHONE_CHAR_REGEX = /^[0-9+\-.\s()]+$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function isValidCalendarDateClient(value: string): boolean {
+  const match = ISO_DATE_REGEX.exec(value);
+  if (!match) {
+    return false;
+  }
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const utc = new Date(Date.UTC(year, month - 1, day));
+  return (
+    utc.getUTCFullYear() === year &&
+    utc.getUTCMonth() === month - 1 &&
+    utc.getUTCDate() === day
+  );
+}
+
+function getTodayIsoInVietnam(): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Ho_Chi_Minh',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+}
+
+export function StudentForm({
+  mode,
+  initialStudent,
+  onCancel,
+  onSaved,
+}: StudentFormProps) {
+  const initStudentCode = initialStudent?.student_code ?? '';
+  const initFullName = initialStudent?.full_name ?? '';
+  const initDateOfBirth = initialStudent?.date_of_birth ?? '';
+  const initPhone = initialStudent?.phone ?? '';
+  const initEmail = initialStudent?.email ?? '';
+
+  const [studentCode, setStudentCode] = useState(initStudentCode);
+  const [fullName, setFullName] = useState(initFullName);
+  const [dateOfBirth, setDateOfBirth] = useState(initDateOfBirth);
+  const [phone, setPhone] = useState(initPhone);
+  const [email, setEmail] = useState(initEmail);
+
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [confirmLeaveOpen, setConfirmLeaveOpen] = useState(false);
+
+  const isDirty =
+    studentCode !== initStudentCode ||
+    fullName !== initFullName ||
+    dateOfBirth !== initDateOfBirth ||
+    phone !== initPhone ||
+    email !== initEmail;
+
+  const trimmedDob = dateOfBirth.trim();
+  const isDobValidForAge =
+    isValidCalendarDateClient(trimmedDob) &&
+    Number(trimmedDob.slice(0, 4)) >= 1900 &&
+    trimmedDob <= getTodayIsoInVietnam();
+  const previewAge = isDobValidForAge
+    ? calculateAgeInVietnam(trimmedDob)
+    : null;
+  const isMinorPreview =
+    previewAge !== null && Number.isFinite(previewAge) && previewAge < 18;
+
+  function clearFieldError(field: string) {
+    if (fieldErrors[field]) {
+      setFieldErrors((prev) => ({ ...prev, [field]: '' }));
+    }
+  }
+
+  function requestLeave() {
+    if (submitting) {
+      return;
+    }
+    if (isDirty) {
+      setConfirmLeaveOpen(true);
+      return;
+    }
+    onCancel();
+  }
+
+  function validateClient(): boolean {
+    const errors: Record<string, string> = {};
+
+    const normalizedCode = studentCode.trim().toUpperCase();
+    if (mode === 'edit' && !normalizedCode) {
+      errors.student_code = 'Vui lòng nhập mã học viên.';
+    } else if (normalizedCode.length > 50) {
+      errors.student_code = 'Mã học viên không được vượt quá 50 ký tự.';
+    } else if (normalizedCode && !STUDENT_CODE_REGEX.test(normalizedCode)) {
+      errors.student_code =
+        'Mã học viên chỉ gồm chữ cái không dấu, số và ký tự . _ -';
+    }
+
+    const trimmedName = fullName.trim();
+    if (!trimmedName) {
+      errors.full_name = 'Vui lòng nhập họ và tên học viên.';
+    } else if (trimmedName.length > 200) {
+      errors.full_name = 'Họ và tên học viên không được vượt quá 200 ký tự.';
+    }
+
+    if (!trimmedDob) {
+      errors.date_of_birth = 'Vui lòng chọn ngày sinh học viên.';
+    } else if (!isValidCalendarDateClient(trimmedDob)) {
+      errors.date_of_birth = 'Ngày sinh không tồn tại hoặc sai định dạng.';
+    } else if (Number(trimmedDob.slice(0, 4)) < 1900) {
+      errors.date_of_birth = 'Năm sinh phải từ 1900 trở đi.';
+    } else if (trimmedDob > getTodayIsoInVietnam()) {
+      errors.date_of_birth = 'Ngày sinh không được lớn hơn ngày hiện tại.';
+    }
+
+    const trimmedPhone = phone.trim();
+    if (trimmedPhone.length > 0) {
+      if (trimmedPhone.length > 30) {
+        errors.phone = 'Số điện thoại không được vượt quá 30 ký tự.';
+      } else if (!PHONE_CHAR_REGEX.test(trimmedPhone)) {
+        errors.phone =
+          'Số điện thoại chỉ được chứa chữ số, dấu +, -, ., dấu ngoặc hoặc khoảng trắng.';
+      } else {
+        const digits = trimmedPhone.replace(/\D/g, '').length;
+        if (digits < 9 || digits > 15) {
+          errors.phone = 'Số điện thoại phải gồm từ 9 đến 15 chữ số.';
+        }
+      }
+    }
+
+    const trimmedEmail = email.trim().toLowerCase();
+    if (trimmedEmail.length > 0) {
+      if (trimmedEmail.length > 254) {
+        errors.email = 'Email không được vượt quá 254 ký tự.';
+      } else if (!EMAIL_REGEX.test(trimmedEmail)) {
+        errors.email =
+          'Nhập địa chỉ email đầy đủ, ví dụ hocvien@example.com.';
+      }
+    }
+
+    setFieldErrors(errors);
+    return Object.keys(errors).length === 0;
+  }
+
+  async function handleSubmit(event: FormEvent) {
+    event.preventDefault();
+    setSubmitError(null);
+
+    if (!validateClient()) {
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const endpoint =
+        mode === 'create'
+          ? '/api/students'
+          : `/api/students/${initialStudent?.id}`;
+      const method = mode === 'create' ? 'POST' : 'PATCH';
+      const normalizedCode = studentCode.trim().toUpperCase();
+
+      const payload: Record<string, unknown> = {
+        full_name: fullName.trim(),
+        date_of_birth: trimmedDob,
+        phone: phone.trim() || null,
+        email: email.trim().toLowerCase() || null,
+      };
+
+      if (mode === 'create') {
+        if (normalizedCode) {
+          payload.student_code = normalizedCode;
+        }
+      } else {
+        payload.student_code = normalizedCode;
+      }
+
+      const response = await fetch(endpoint, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      const result = await readApiResponse<Student>(response);
+      if (!result.ok) {
+        if (result.error.field) {
+          setFieldErrors((prev) => ({
+            ...prev,
+            [result.error.field!]: result.error.message,
+          }));
+        } else {
+          setSubmitError(result.error.message);
+        }
+        return;
+      }
+
+      onSaved(
+        result.data,
+        mode === 'create'
+          ? `Đã tạo hồ sơ học viên "${result.data.full_name}" (${result.data.student_code}).`
+          : `Đã cập nhật hồ sơ học viên "${result.data.full_name}".`
+      );
+    } catch {
+      setSubmitError(
+        'Thông tin bạn vừa nhập vẫn còn trên biểu mẫu. Kiểm tra kết nối rồi thử lưu lại.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <div className="mx-auto max-w-3xl space-y-6">
+      <button
+        type="button"
+        onClick={requestLeave}
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
+      >
+        <ArrowLeft className="h-4 w-4" />
+        <span>
+          {mode === 'create' ? 'Về danh sách học viên' : 'Về hồ sơ học viên'}
+        </span>
+      </button>
+
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+          {mode === 'create' ? 'Thêm học viên' : 'Chỉnh sửa hồ sơ học viên'}
+        </h2>
+        <p className="mt-1 text-sm text-slate-600">
+          {mode === 'create'
+            ? 'Nhập thông tin hồ sơ học viên mới. Có thể để trống mã học viên để hệ thống tự sinh.'
+            : 'Cập nhật thông tin liên hệ và ngày sinh của học viên.'}
+        </p>
+
+        {submitError && (
+          <AlertBanner
+            variant="error"
+            title="Chưa lưu được thay đổi"
+            message={submitError}
+            className="mt-4"
+          />
+        )}
+
+        <form onSubmit={handleSubmit} className="mt-6 space-y-5" noValidate>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <FormField
+              htmlFor="student-code"
+              label="Mã học viên"
+              required={mode === 'edit'}
+              hint={
+                mode === 'create'
+                  ? 'Không bắt buộc — để trống để tự sinh (VD: HV-2026-011).'
+                  : 'Mã duy nhất định danh học viên.'
+              }
+              error={fieldErrors.student_code}
+            >
+              <TextInput
+                id="student-code"
+                value={studentCode}
+                onChange={(event) => {
+                  setStudentCode(event.target.value);
+                  clearFieldError('student_code');
+                }}
+                placeholder="Ví dụ: HV-2026-011"
+                maxLength={50}
+                hasError={Boolean(fieldErrors.student_code)}
+                disabled={submitting}
+                className="font-mono uppercase"
+              />
+            </FormField>
+
+            <FormField
+              htmlFor="student-dob"
+              label="Ngày sinh"
+              required
+              hint={
+                previewAge !== null
+                  ? `Tuổi hiện tại: ${previewAge} tuổi`
+                  : 'Dùng để kiểm tra điều kiện người giám hộ (BR08).'
+              }
+              error={fieldErrors.date_of_birth}
+            >
+              <TextInput
+                id="student-dob"
+                type="date"
+                value={dateOfBirth}
+                max={getTodayIsoInVietnam()}
+                min="1900-01-01"
+                onChange={(event) => {
+                  setDateOfBirth(event.target.value);
+                  clearFieldError('date_of_birth');
+                }}
+                hasError={Boolean(fieldErrors.date_of_birth)}
+                disabled={submitting}
+              />
+            </FormField>
+          </div>
+
+          <FormField
+            htmlFor="student-full-name"
+            label="Họ và tên học viên"
+            required
+            error={fieldErrors.full_name}
+          >
+            <TextInput
+              id="student-full-name"
+              value={fullName}
+              onChange={(event) => {
+                setFullName(event.target.value);
+                clearFieldError('full_name');
+              }}
+              placeholder="Ví dụ: Trần Hoàng Nam"
+              maxLength={200}
+              hasError={Boolean(fieldErrors.full_name)}
+              disabled={submitting}
+            />
+          </FormField>
+
+          {isMinorPreview && (
+            <AlertBanner
+              variant="warning"
+              title="Lưu ý học viên dưới 18 tuổi (BR08)"
+              message={`Học viên hiện ${previewAge} tuổi. Theo quy tắc BR08, học viên dưới 18 tuổi cần có ít nhất một phụ huynh hoặc người giám hộ đang hoạt động trước khi thực hiện đăng ký lớp.`}
+            />
+          )}
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <FormField
+              htmlFor="student-phone"
+              label="Số điện thoại"
+              hint="Không bắt buộc, 9–15 chữ số."
+              error={fieldErrors.phone}
+            >
+              <TextInput
+                id="student-phone"
+                type="tel"
+                value={phone}
+                onChange={(event) => {
+                  setPhone(event.target.value);
+                  clearFieldError('phone');
+                }}
+                placeholder="Ví dụ: 0912345011"
+                maxLength={30}
+                hasError={Boolean(fieldErrors.phone)}
+                disabled={submitting}
+              />
+            </FormField>
+
+            <FormField
+              htmlFor="student-email"
+              label="Email"
+              hint="Không bắt buộc."
+              error={fieldErrors.email}
+            >
+              <TextInput
+                id="student-email"
+                type="email"
+                value={email}
+                onChange={(event) => {
+                  setEmail(event.target.value);
+                  clearFieldError('email');
+                }}
+                placeholder="Ví dụ: hocvien@example.com"
+                maxLength={254}
+                hasError={Boolean(fieldErrors.email)}
+                disabled={submitting}
+              />
+            </FormField>
+          </div>
+
+          <div className="flex flex-col-reverse gap-2 border-t border-slate-100 pt-5 sm:flex-row sm:justify-end">
+            <Button
+              variant="secondary"
+              onClick={requestLeave}
+              disabled={submitting}
+              className="w-full sm:w-auto"
+            >
+              Hủy
+            </Button>
+            <Button
+              type="submit"
+              variant="primary"
+              loading={submitting}
+              loadingText="Đang lưu..."
+              className="w-full sm:w-auto"
+            >
+              {submitError
+                ? 'Thử lưu lại'
+                : mode === 'create'
+                  ? 'Lưu hồ sơ'
+                  : 'Lưu thay đổi'}
+            </Button>
+          </div>
+        </form>
+      </div>
+
+      <ConfirmDialog
+        open={confirmLeaveOpen}
+        title="Bỏ thay đổi chưa lưu?"
+        description="Nếu rời trang, bạn sẽ mất những thay đổi vừa nhập."
+        confirmLabel="Bỏ thay đổi"
+        cancelLabel="Tiếp tục sửa"
+        variant="danger"
+        onConfirm={() => {
+          setConfirmLeaveOpen(false);
+          onCancel();
+        }}
+        onCancel={() => setConfirmLeaveOpen(false)}
+      />
+    </div>
+  );
+}
