@@ -1,151 +1,476 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
-import { MessageCircle, Send, X } from 'lucide-react';
+import Link from 'next/link';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from 'react';
+import {
+  AlertTriangle,
+  ArrowRight,
+  Loader2,
+  MessageCircle,
+  RotateCcw,
+  Send,
+  X,
+} from 'lucide-react';
+import {
+  buildChatApiRequestBody,
+  CHAT_PRIVACY_NOTICE,
+  CHAT_WIDGET_CONSULTATION_PATH,
+  CHAT_WIDGET_MAX_MESSAGE_LENGTH,
+  CHAT_WIDGET_MAX_STORED_MESSAGES,
+  CHAT_WIDGET_REQUEST_TIMEOUT_MS,
+  classifyChatFetchError,
+  createWelcomeMessage,
+  loadChatSession,
+  parseChatApiResponse,
+  resetChatSession,
+  sanitizeConsultationUrl,
+  saveChatSession,
+  validateChatDraft,
+  type ChatSessionStorageRecord,
+  type ChatUiMessage,
+  type StorageLike,
+} from '@/components/chat/chat-client';
 
-interface ChatMessage {
-  id: string;
-  sender: 'user' | 'assistant';
-  text: string;
+interface ComposerErrorState {
+  message: string;
+  suggestConsultation: boolean;
+  consultationUrl: string;
 }
 
-const INITIAL_MESSAGES: ChatMessage[] = [
-  {
-    id: 'welcome',
-    sender: 'assistant',
-    text: 'Xin chào! Tôi là trợ lý AI của Trung tâm Anh ngữ Global Link. Bạn cần tư vấn khóa học, lịch khai giảng hay học phí?',
-  },
-];
+function getBrowserStorage(): StorageLike | null {
+  if (typeof window === 'undefined') {
+    return null;
+  }
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+function createMessageId(prefix: 'user' | 'bot'): string {
+  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+}
 
 export function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
+  const [session, setSession] = useState<ChatSessionStorageRecord | null>(null);
+  const [pendingUserMessage, setPendingUserMessage] =
+    useState<ChatUiMessage | null>(null);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [composerError, setComposerError] =
+    useState<ComposerErrorState | null>(null);
+
+  const inputRef = useRef<HTMLInputElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const isMountedRef = useRef(true);
+
+  const baseMessages = session?.messages ?? [createWelcomeMessage()];
+  const displayedMessages = pendingUserMessage
+    ? [...baseMessages, pendingUserMessage]
+    : baseMessages;
+  const hasUserMessages = displayedMessages.some(
+    (msg) => msg.sender === 'user'
+  );
+
+  const trimmedLength = input.trim().length;
+  const isOverLimit = trimmedLength > CHAT_WIDGET_MAX_MESSAGE_LENGTH;
+  const draftCheck = isOverLimit ? validateChatDraft(input) : null;
+  const overLimitMessage =
+    draftCheck && !draftCheck.ok && draftCheck.code === 'TOO_LONG'
+      ? draftCheck.message
+      : null;
+
+  const activeAlertMessage = overLimitMessage ?? composerError?.message ?? null;
+  const showAlertConsultationLink =
+    !overLimitMessage && Boolean(composerError?.suggestConsultation);
+  const alertConsultationUrl =
+    composerError?.consultationUrl ?? CHAT_WIDGET_CONSULTATION_PATH;
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      abortControllerRef.current?.abort();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [isOpen, displayedMessages.length, isLoading]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    inputRef.current?.focus();
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen]);
+
+  function handleOpen() {
+    const loadedSession = session ?? loadChatSession(getBrowserStorage());
+    setSession(loadedSession);
+    setIsOpen(true);
+  }
+
+  function handleClose() {
+    setIsOpen(false);
+  }
+
+  function handleResetConversation() {
+    if (isLoading) {
+      return;
+    }
+    const freshSession = resetChatSession(getBrowserStorage());
+    setSession(freshSession);
+    setPendingUserMessage(null);
+    setComposerError(null);
+    inputRef.current?.focus();
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const trimmed = input.trim();
-    if (!trimmed || isLoading) return;
+    if (isLoading) {
+      return;
+    }
 
-    const userMessage: ChatMessage = {
-      id: `user-${Date.now()}`,
+    const validation = validateChatDraft(input);
+    if (!validation.ok) {
+      if (validation.code === 'TOO_LONG') {
+        inputRef.current?.focus();
+      }
+      return;
+    }
+
+    const storage = getBrowserStorage();
+    const activeSession = session ?? loadChatSession(storage);
+    if (!session) {
+      setSession(activeSession);
+    }
+
+    const requestBody = buildChatApiRequestBody({
+      message: validation.trimmed,
+      sessionId: activeSession.sessionId,
+      messages: activeSession.messages,
+    });
+
+    const userMessage: ChatUiMessage = {
+      id: createMessageId('user'),
       sender: 'user',
-      text: trimmed,
+      content: validation.trimmed,
     };
 
-    setMessages((prev) => [...prev, userMessage]);
+    setPendingUserMessage(userMessage);
+    setComposerError(null);
     setInput('');
     setIsLoading(true);
+
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+    const timeoutId = window.setTimeout(() => {
+      controller.abort();
+    }, CHAT_WIDGET_REQUEST_TIMEOUT_MS);
 
     try {
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: trimmed }),
+        signal: controller.signal,
+        body: JSON.stringify(requestBody),
       });
 
-      const data = (await response.json()) as { reply?: string; error?: string };
-      const replyText =
-        data.reply ??
-        data.error ??
-        'Xin lỗi, hệ thống tư vấn đang bận. Vui lòng thử lại sau.';
+      const rawBody: unknown = await response.json().catch(() => null);
+      const parsed = parseChatApiResponse(
+        response.status,
+        rawBody,
+        activeSession.sessionId
+      );
 
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `assistant-${Date.now()}`,
-          sender: 'assistant',
-          text: replyText,
-        },
-      ]);
-    } catch {
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `error-${Date.now()}`,
-          sender: 'assistant',
-          text: 'Không thể kết nối máy chủ tư vấn. Vui lòng thử lại sau.',
-        },
-      ]);
+      if (!isMountedRef.current) {
+        return;
+      }
+
+      if (!parsed.ok) {
+        setPendingUserMessage(null);
+        setInput(validation.trimmed);
+        setComposerError({
+          message: parsed.message,
+          suggestConsultation: parsed.suggestConsultation,
+          consultationUrl: sanitizeConsultationUrl(parsed.consultationUrl),
+        });
+        inputRef.current?.focus();
+        return;
+      }
+
+      const botMessage: ChatUiMessage = {
+        id: createMessageId('bot'),
+        sender: 'bot',
+        content: parsed.reply,
+        outcome: parsed.outcome,
+        suggestConsultation: parsed.suggestConsultation,
+        consultationUrl: parsed.consultationUrl,
+      };
+
+      const updatedSession: ChatSessionStorageRecord = {
+        ...activeSession,
+        sessionId: parsed.sessionId,
+        messages: [...activeSession.messages, userMessage, botMessage].slice(
+          -CHAT_WIDGET_MAX_STORED_MESSAGES
+        ),
+      };
+
+      saveChatSession(storage, updatedSession);
+      setSession(updatedSession);
+      setPendingUserMessage(null);
+      setComposerError(null);
+    } catch (error) {
+      if (!isMountedRef.current) {
+        return;
+      }
+      const classified = classifyChatFetchError(error);
+      setPendingUserMessage(null);
+      setInput(validation.trimmed);
+      setComposerError({
+        message: classified.message,
+        suggestConsultation: classified.suggestConsultation,
+        consultationUrl: classified.consultationUrl,
+      });
+      inputRef.current?.focus();
     } finally {
-      setIsLoading(false);
+      window.clearTimeout(timeoutId);
+      if (abortControllerRef.current === controller) {
+        abortControllerRef.current = null;
+      }
+      if (isMountedRef.current) {
+        setIsLoading(false);
+      }
     }
   }
 
   return (
-    <div className="fixed right-5 bottom-5 z-50">
+    <div className="fixed right-4 bottom-4 z-50 sm:right-5 sm:bottom-5">
       {isOpen ? (
-        <div className="flex h-[460px] w-80 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl sm:w-96">
-          <div className="flex items-center justify-between bg-blue-600 px-4 py-3 text-white">
-            <div>
-              <p className="text-sm font-semibold">Tư vấn AI Global Link</p>
-              <p className="text-xs text-blue-100">Hỗ trợ thông tin khóa học 24/7</p>
+        <div
+          id="global-link-chat-panel"
+          role="dialog"
+          aria-label="Tư vấn AI Global Link"
+          className="fixed inset-x-3 bottom-3 z-50 flex h-[min(calc(100dvh-1.5rem),560px)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl sm:static sm:h-[min(calc(100dvh-2.5rem),540px)] sm:w-[388px]"
+        >
+          <div className="flex items-center justify-between gap-2 bg-blue-600 px-4 py-3 text-white">
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold sm:text-base">
+                Tư vấn AI Global Link
+              </p>
+              <p className="truncate text-xs text-blue-100">
+                Hỗ trợ khóa học, học phí &amp; lịch khai giảng
+              </p>
             </div>
-            <button
-              type="button"
-              onClick={() => setIsOpen(false)}
-              aria-label="Đóng khung chat"
-              className="rounded-lg p-1 text-blue-100 transition-colors hover:bg-blue-700 hover:text-white"
-            >
-              <X className="h-4 w-4" />
-            </button>
+            <div className="flex shrink-0 items-center gap-1">
+              {hasUserMessages && (
+                <button
+                  type="button"
+                  onClick={handleResetConversation}
+                  disabled={isLoading}
+                  aria-label="Bắt đầu cuộc trò chuyện mới"
+                  title="Cuộc trò chuyện mới"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-blue-100 transition-colors hover:bg-blue-700 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={handleClose}
+                aria-label="Đóng khung chat"
+                title="Thu gọn"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-blue-100 transition-colors hover:bg-blue-700 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
-          <div className="flex-1 space-y-3 overflow-y-auto bg-slate-50 p-4">
-            {messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={`flex ${
-                  msg.sender === 'user' ? 'justify-end' : 'justify-start'
-                }`}
-              >
+          <div
+            role="log"
+            aria-live="polite"
+            className="flex-1 space-y-3 overflow-y-auto bg-slate-50 p-4"
+          >
+            {displayedMessages.map((msg) => {
+              const isUser = msg.sender === 'user';
+              const isFallback = msg.outcome === 'fallback_error';
+              const targetUrl = sanitizeConsultationUrl(msg.consultationUrl);
+              const ctaLabel = isFallback
+                ? 'Đến biểu mẫu tư vấn'
+                : 'Liên hệ nhân viên';
+
+              return (
                 <div
-                  className={`max-w-[82%] rounded-2xl px-3.5 py-2 text-sm leading-relaxed ${
-                    msg.sender === 'user'
-                      ? 'bg-blue-600 text-white'
-                      : 'border border-slate-200 bg-white text-slate-800'
-                  }`}
+                  key={msg.id}
+                  className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}
                 >
-                  {msg.text}
+                  <div
+                    className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
+                      isUser
+                        ? 'bg-blue-600 text-white'
+                        : isFallback
+                          ? 'border border-amber-200 bg-amber-50 text-slate-800'
+                          : 'border border-slate-200 bg-white text-slate-800'
+                    }`}
+                  >
+                    {isFallback && (
+                      <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-amber-800">
+                        <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+                        <span>Trợ lý AI đang gián đoạn</span>
+                      </div>
+                    )}
+                    <p className="whitespace-pre-wrap break-words">
+                      {msg.content}
+                    </p>
+                    {!isUser && msg.suggestConsultation && (
+                      <div className="mt-2.5 border-t border-slate-200/80 pt-2">
+                        <Link
+                          href={targetUrl}
+                          onClick={handleClose}
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800"
+                        >
+                          <span>{ctaLabel}</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
+
             {isLoading && (
-              <div className="flex justify-start">
-                <div className="rounded-2xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-500">
-                  Đang trả lời...
+              <div role="status" className="flex justify-start">
+                <div className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-600">
+                  <Loader2 className="h-4 w-4 animate-spin text-blue-600" />
+                  <span>Đang trả lời...</span>
                 </div>
               </div>
             )}
+            <div ref={messagesEndRef} />
           </div>
 
-          <form
-            onSubmit={handleSubmit}
-            className="flex items-center gap-2 border-t border-slate-200 bg-white p-3"
-          >
-            <input
-              type="text"
-              value={input}
-              onChange={(event) => setInput(event.target.value)}
-              placeholder="Nhập câu hỏi của bạn..."
-              className="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-500"
-            />
-            <button
-              type="submit"
-              disabled={isLoading || !input.trim()}
-              aria-label="Gửi tin nhắn"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+          <div className="space-y-2 border-t border-slate-200 bg-white px-3.5 pt-2.5 pb-3.5">
+            {activeAlertMessage && (
+              <div
+                id="chat-composer-alert"
+                role="alert"
+                className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900"
+              >
+                <p>{activeAlertMessage}</p>
+                {showAlertConsultationLink && (
+                  <Link
+                    href={alertConsultationUrl}
+                    onClick={handleClose}
+                    className="mt-1 inline-flex items-center gap-1 font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800"
+                  >
+                    <span>Đến biểu mẫu tư vấn</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                )}
+              </div>
+            )}
+
+            <div className="flex items-center justify-between gap-2">
+              <Link
+                href={CHAT_WIDGET_CONSULTATION_PATH}
+                onClick={handleClose}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-slate-800 underline underline-offset-4 hover:text-blue-600"
+              >
+                <span>Liên hệ nhân viên</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <span
+                className={`text-xs tabular-nums ${
+                  isOverLimit
+                    ? 'font-semibold text-red-600'
+                    : 'text-slate-400'
+                }`}
+              >
+                {trimmedLength}/{CHAT_WIDGET_MAX_MESSAGE_LENGTH}
+              </span>
+            </div>
+
+            <p
+              id="chat-privacy-notice"
+              className="text-xs leading-relaxed text-slate-500"
             >
-              <Send className="h-4 w-4" />
-            </button>
-          </form>
+              {CHAT_PRIVACY_NOTICE}
+            </p>
+
+            <form onSubmit={handleSubmit} className="flex items-center gap-2">
+              <label htmlFor="chat-widget-input" className="sr-only">
+                Nhập câu hỏi của bạn
+              </label>
+              <input
+                id="chat-widget-input"
+                ref={inputRef}
+                type="text"
+                value={input}
+                disabled={isLoading}
+                onChange={(event) => {
+                  setInput(event.target.value);
+                  if (composerError) {
+                    setComposerError(null);
+                  }
+                }}
+                placeholder="Nhập câu hỏi của bạn…"
+                aria-invalid={isOverLimit || undefined}
+                aria-describedby={
+                  activeAlertMessage
+                    ? 'chat-composer-alert chat-privacy-notice'
+                    : 'chat-privacy-notice'
+                }
+                className={`min-w-0 flex-1 rounded-lg border px-3 py-2 text-sm text-slate-900 outline-none transition-colors disabled:bg-slate-50 disabled:text-slate-500 ${
+                  isOverLimit
+                    ? 'border-red-400 focus:border-red-500'
+                    : 'border-slate-300 focus:border-blue-500'
+                }`}
+              />
+              <button
+                type="submit"
+                disabled={isLoading || trimmedLength === 0 || isOverLimit}
+                aria-label="Gửi tin nhắn"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+              >
+                <Send className="h-4 w-4" />
+              </button>
+            </form>
+          </div>
         </div>
       ) : (
         <button
           type="button"
-          onClick={() => setIsOpen(true)}
+          onClick={handleOpen}
           aria-label="Mở tư vấn AI Global Link"
+          aria-expanded={false}
+          aria-controls="global-link-chat-panel"
           className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-4 py-3 text-sm font-medium text-white shadow-lg transition-transform hover:scale-105 hover:bg-blue-700"
         >
           <MessageCircle className="h-5 w-5" />
