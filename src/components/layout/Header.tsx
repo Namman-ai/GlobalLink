@@ -1,7 +1,8 @@
 'use client';
 
-import Link from 'next/link';
-import { LogOut, UserCircle } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { Loader2, LogOut, UserCircle } from 'lucide-react';
 import { ROLE_LABELS } from '@/lib/auth/permissions';
 import type { UserRole } from '@/types/database';
 
@@ -14,6 +15,37 @@ export function Header({
   userName = 'Quản trị viên',
   role = 'admin',
 }: HeaderProps) {
+  const router = useRouter();
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [logoutError, setLogoutError] = useState<string | null>(null);
+
+  async function handleLogout() {
+    if (isLoggingOut) {
+      return;
+    }
+
+    setLogoutError(null);
+    setIsLoggingOut(true);
+
+    try {
+      const response = await fetch('/api/auth/logout', {
+        method: 'POST',
+      });
+
+      if (!response.ok) {
+        setLogoutError('Không thể đăng xuất, vui lòng thử lại');
+        setIsLoggingOut(false);
+        return;
+      }
+
+      router.replace('/login');
+      router.refresh();
+    } catch {
+      setLogoutError('Không thể đăng xuất, vui lòng thử lại');
+      setIsLoggingOut(false);
+    }
+  }
+
   return (
     <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-6">
       <div>
@@ -34,13 +66,30 @@ export function Header({
           </span>
         </div>
 
-        <Link
-          href="/login"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
+        {logoutError && (
+          <span role="alert" className="text-xs text-red-600">
+            {logoutError}
+          </span>
+        )}
+
+        <button
+          type="button"
+          onClick={handleLogout}
+          disabled={isLoggingOut}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          <LogOut className="h-3.5 w-3.5" />
-          <span>Đăng xuất</span>
-        </Link>
+          {isLoggingOut ? (
+            <>
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              <span>Đang đăng xuất...</span>
+            </>
+          ) : (
+            <>
+              <LogOut className="h-3.5 w-3.5" />
+              <span>Đăng xuất</span>
+            </>
+          )}
+        </button>
       </div>
     </header>
   );

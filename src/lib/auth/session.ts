@@ -34,7 +34,7 @@ export type ApiAuthResult =
   | { ok: true; session: SessionUser; supabase: SupabaseClient }
   | { ok: false; response: NextResponse };
 
-const INACTIVE_ACCOUNT_MESSAGE =
+export const INACTIVE_ACCOUNT_MESSAGE =
   'Tài khoản đã bị khóa hoặc chưa được kích hoạt';
 
 /**
