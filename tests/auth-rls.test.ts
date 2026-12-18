@@ -396,12 +396,18 @@ test('API routes: mọi endpoint nội bộ đều kiểm tra xác thực & vai 
     );
   }
 
-  // Đảm bảo không còn placeholder 200 OK công khai và POST /api/consultations vẫn công khai cho khách
+  // Đảm bảo GET /api/consultations giữ placeholder GL-51, còn POST /api/consultations chạy công khai qua anon client
   const consultationsRoute = fs.readFileSync(
     path.join(ROOT_DIR, 'src/app/api/consultations/route.ts'),
     'utf8'
   );
-  assert.match(consultationsRoute, /export async function POST\(\) \{\s*return apiNotImplemented\('POST \/api\/consultations'\);/);
+  assert.match(
+    consultationsRoute,
+    /export async function GET\(\) \{[\s\S]*authorizeApiRequest\(API_ROLE_MATRIX\.consultationsRead\)[\s\S]*apiNotImplemented\('GET \/api\/consultations'\);/
+  );
+  assert.match(consultationsRoute, /export async function POST\(request: Request\)/);
+  assert.match(consultationsRoute, /createPublicClient\(\)/);
+  assert.doesNotMatch(consultationsRoute, /createAdminClient/);
 });
 
 test('SQL migration GL-30 & supabase/config.jsonc: RLS đủ 12 bảng, 3 view nội bộ & tắt đăng ký công khai', () => {
