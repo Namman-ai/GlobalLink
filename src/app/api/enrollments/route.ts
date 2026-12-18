@@ -1,25 +1,35 @@
 import { mapErrorToResponse } from '@/lib/api/errors';
 import { apiSuccess } from '@/lib/api/response';
 import { isValidUuid, parsePagination } from '@/lib/api/validators';
-import { createClient } from '@/lib/supabase/server';
+import { API_ROLE_MATRIX } from '@/lib/auth/permissions';
+import { authorizeApiRequest } from '@/lib/auth/session';
 import {
   createEnrollmentWithChecks,
   EnrollmentServiceError,
-  listEnrollments,
+  listEnrollmentsWithDetails,
   validateCreateEnrollmentPayload,
 } from '@/services/enrollments.service';
 
 export async function GET(request: Request) {
+  const auth = await authorizeApiRequest(API_ROLE_MATRIX.enrollmentsRead);
+  if (!auth.ok) {
+    return auth.response;
+  }
+
   try {
     const { searchParams } = new URL(request.url);
-    const { page, pageSize } = parsePagination(searchParams);
+    const { page, pageSize, search } = parsePagination(searchParams);
 
     const rawStudentId =
       searchParams.get('student_id') ?? searchParams.get('studentId');
     const rawClassId =
       searchParams.get('class_id') ?? searchParams.get('classId');
 
-    if (rawStudentId !== null && rawStudentId.trim() !== '' && !isValidUuid(rawStudentId)) {
+    if (
+      rawStudentId !== null &&
+      rawStudentId.trim() !== '' &&
+      !isValidUuid(rawStudentId)
+    ) {
       return mapErrorToResponse(
         'VALIDATION_ERROR',
         'Tham số lọc học viên không hợp lệ',
@@ -27,7 +37,11 @@ export async function GET(request: Request) {
       );
     }
 
-    if (rawClassId !== null && rawClassId.trim() !== '' && !isValidUuid(rawClassId)) {
+    if (
+      rawClassId !== null &&
+      rawClassId.trim() !== '' &&
+      !isValidUuid(rawClassId)
+    ) {
       return mapErrorToResponse(
         'VALIDATION_ERROR',
         'Tham số lọc lớp học không hợp lệ',
@@ -35,10 +49,10 @@ export async function GET(request: Request) {
       );
     }
 
-    const supabase = await createClient();
-    const result = await listEnrollments(supabase, {
+    const result = await listEnrollmentsWithDetails(auth.supabase, {
       page,
       pageSize,
+      search: search || undefined,
       studentId: rawStudentId?.trim() || undefined,
       classId: rawClassId?.trim() || undefined,
     });
@@ -57,6 +71,11 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const auth = await authorizeApiRequest(API_ROLE_MATRIX.enrollmentsWrite);
+  if (!auth.ok) {
+    return auth.response;
+  }
+
   let body: unknown;
   try {
     body = await request.json();
@@ -77,9 +96,8 @@ export async function POST(request: Request) {
   }
 
   try {
-    const supabase = await createClient();
     const enrollment = await createEnrollmentWithChecks(
-      supabase,
+      auth.supabase,
       validation.data
     );
     return apiSuccess(enrollment, 201);

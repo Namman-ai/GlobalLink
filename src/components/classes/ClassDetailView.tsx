@@ -147,7 +147,7 @@ export function ClassDetailView({
                 classDetail.status === 'enrolling' &&
                 !classDetail.is_full && (
                   <Link
-                    href="/enrollments/new"
+                    href={`/enrollments/new?class_id=${classDetail.id}`}
                     className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
                   >
                     <UserPlus className="h-4 w-4" />

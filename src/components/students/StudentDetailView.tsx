@@ -190,7 +190,7 @@ export function StudentDetailView({
             {canWrite && (
               <div className="flex shrink-0 flex-wrap items-center gap-2">
                 <Link
-                  href="/enrollments/new"
+                  href={`/enrollments/new?student_id=${student.id}`}
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
                 >
                   <BookOpenCheck className="h-4 w-4" />
@@ -372,7 +372,7 @@ export function StudentDetailView({
                 Lớp đã đăng ký ({student.enrollments.length})
               </h3>
               <Link
-                href="/enrollments"
+                href={`/enrollments?student_id=${student.id}`}
                 className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700"
               >
                 <span>Xem tất cả đăng ký</span>
@@ -406,9 +406,17 @@ export function StudentDetailView({
                           {CLASS_STATUS_LABELS[enrollment.class_status]}
                         </Badge>
                       </div>
-                      <span className="text-sm font-semibold text-slate-900">
-                        Phải thu: {formatVnd(enrollment.amount_due)}
-                      </span>
+                      <div className="flex items-center gap-3">
+                        <span className="text-sm font-semibold text-slate-900">
+                          Phải thu: {formatVnd(enrollment.amount_due)}
+                        </span>
+                        <Link
+                          href={`/enrollments?id=${enrollment.id}`}
+                          className="text-xs font-semibold text-blue-600 hover:text-blue-700 hover:underline"
+                        >
+                          Chi tiết
+                        </Link>
+                      </div>
                     </div>
                     <p className="mt-1.5 text-xs text-slate-600">
                       Khai giảng {formatDateVi(enrollment.start_date)}
