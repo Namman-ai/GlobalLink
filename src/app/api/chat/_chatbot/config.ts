@@ -1,6 +1,11 @@
 /**
  * Cấu hình mặc định cho mô-đun chatbot tuyển sinh (mục 4.6.2, 4.6.3, 4.6.4).
  */
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
+export const CONSULTATION_PATH = '/tu-van';
+export const CHATBOT_FALLBACK_MESSAGE =
+  'Hiện trợ lý đang tạm thời không khả dụng. Bạn vui lòng gửi yêu cầu tư vấn tại /tu-van để nhân viên liên hệ hỗ trợ.';
+
 export const CHATBOT_CONFIG = {
   maxMessageLength: 500,
   maxAnswerLength: 1200,
@@ -13,12 +18,31 @@ export const CHATBOT_CONFIG = {
   sessionTtlDays: 30,
 } as const;
 
+export function getGeminiModel(): string {
+  return process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL;
+}
+
 export function getCenterContactConfig() {
   return {
-    phone: process.env.CENTER_CONTACT_PHONE ?? '',
-    email: process.env.CENTER_CONTACT_EMAIL ?? '',
+    phone: (process.env.CENTER_CONTACT_PHONE ?? '').trim(),
+    email: (process.env.CENTER_CONTACT_EMAIL ?? '').trim(),
   };
 }
 
 export const REGISTRATION_GUIDE_TEXT =
   'Khách có thể gửi yêu cầu tư vấn qua biểu mẫu tư vấn hoặc liên hệ trực tiếp trung tâm để nhân viên tư vấn lập hồ sơ học viên (kèm người giám hộ nếu dưới 18 tuổi) và đăng ký lớp.';
+
+export function buildRegistrationGuide(): string {
+  const { phone, email } = getCenterContactConfig();
+  const contactParts: string[] = [];
+  if (phone) {
+    contactParts.push(`SĐT: ${phone}`);
+  }
+  if (email) {
+    contactParts.push(`Email: ${email}`);
+  }
+  if (contactParts.length === 0) {
+    return `${REGISTRATION_GUIDE_TEXT} Đường dẫn gửi yêu cầu tư vấn: ${CONSULTATION_PATH}.`;
+  }
+  return `${REGISTRATION_GUIDE_TEXT} Đường dẫn gửi yêu cầu tư vấn: ${CONSULTATION_PATH}. Liên hệ chính thức: ${contactParts.join(', ')}.`;
+}
