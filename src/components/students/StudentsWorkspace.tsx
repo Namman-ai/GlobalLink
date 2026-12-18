@@ -19,10 +19,11 @@ import type {
   StudentListItem,
 } from '@/services/students.service';
 import type { PaginatedResult } from '@/types/api';
-import type { CashierStudent } from '@/types/database';
+import type { CashierStudent, Guardian } from '@/types/database';
+import { GuardianForm } from './GuardianForm';
 import { StudentDetailView } from './StudentDetailView';
 import { StudentForm } from './StudentForm';
-import { formatDateVi, readApiResponse } from './format';
+import { formatDateVi, isStudentDetail, readApiResponse } from './format';
 
 type AgeGroupUiFilter = 'all' | StudentAgeGroupFilter;
 
@@ -30,7 +31,9 @@ type ActiveView =
   | { kind: 'list' }
   | { kind: 'detail'; studentId: string }
   | { kind: 'create' }
-  | { kind: 'edit'; student: StudentListItem };
+  | { kind: 'edit'; student: StudentListItem }
+  | { kind: 'createGuardian'; student: StudentDetail }
+  | { kind: 'editGuardian'; student: StudentDetail; guardian: Guardian };
 
 const PAGE_SIZE = 10;
 
@@ -60,6 +63,9 @@ export function StudentsWorkspace() {
   >(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState<string | null>(null);
+  const [guardianActionError, setGuardianActionError] = useState<string | null>(
+    null
+  );
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -145,8 +151,41 @@ export function StudentsWorkspace() {
   function openDetail(studentId: string, successMsg?: string) {
     setBannerMessage(successMsg ?? null);
     setBannerError(null);
+    setGuardianActionError(null);
     setView({ kind: 'detail', studentId });
     void fetchStudentDetail(studentId);
+  }
+
+  async function handleToggleGuardianActive(
+    guardian: Guardian,
+    nextActive: boolean
+  ): Promise<boolean> {
+    setGuardianActionError(null);
+    try {
+      const response = await fetch(`/api/guardians/${guardian.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ is_active: nextActive }),
+      });
+      const result = await readApiResponse<Guardian>(response);
+      if (!result.ok) {
+        setGuardianActionError(result.error.message);
+        return false;
+      }
+      setReloadTick((t) => t + 1);
+      setBannerMessage(
+        nextActive
+          ? `Đã kích hoạt lại người giám hộ "${result.data.full_name}".`
+          : `Đã ngừng liên hệ người giám hộ "${result.data.full_name}".`
+      );
+      await fetchStudentDetail(guardian.student_id);
+      return true;
+    } catch {
+      setGuardianActionError(
+        'Không thể cập nhật trạng thái người giám hộ. Vui lòng thử lại.'
+      );
+      return false;
+    }
   }
 
   function resetFilters() {
@@ -163,20 +202,61 @@ export function StudentsWorkspace() {
         loading={detailLoading}
         error={detailError}
         successMessage={bannerMessage}
+        guardianActionError={guardianActionError}
         canWrite={canWrite}
         isCashier={isCashier}
         onBack={() => {
           setBannerMessage(null);
+          setGuardianActionError(null);
           setView({ kind: 'list' });
         }}
         onRetry={() => void fetchStudentDetail(view.studentId)}
         onEdit={() => {
           if (studentDetail && 'date_of_birth' in studentDetail) {
             setBannerMessage(null);
+            setGuardianActionError(null);
             setView({ kind: 'edit', student: studentDetail });
           }
         }}
         onDismissSuccess={() => setBannerMessage(null)}
+        onDismissGuardianError={() => setGuardianActionError(null)}
+        onAddGuardian={() => {
+          if (studentDetail && isStudentDetail(studentDetail)) {
+            setBannerMessage(null);
+            setGuardianActionError(null);
+            setView({ kind: 'createGuardian', student: studentDetail });
+          }
+        }}
+        onEditGuardian={(guardian) => {
+          if (studentDetail && isStudentDetail(studentDetail)) {
+            setBannerMessage(null);
+            setGuardianActionError(null);
+            setView({
+              kind: 'editGuardian',
+              student: studentDetail,
+              guardian,
+            });
+          }
+        }}
+        onToggleGuardianActive={handleToggleGuardianActive}
+      />
+    );
+  }
+
+  if (
+    canWrite &&
+    (view.kind === 'createGuardian' || view.kind === 'editGuardian')
+  ) {
+    return (
+      <GuardianForm
+        mode={view.kind === 'createGuardian' ? 'create' : 'edit'}
+        student={view.student}
+        initialGuardian={view.kind === 'editGuardian' ? view.guardian : null}
+        onCancel={() => openDetail(view.student.id)}
+        onSaved={(_savedGuardian, message) => {
+          setReloadTick((t) => t + 1);
+          openDetail(view.student.id, message);
+        }}
       />
     );
   }

@@ -10,7 +10,7 @@ import {
   TextInput,
 } from '@/components/ui';
 import { calculateAgeInVietnam } from '@/lib/api/validators';
-import type { Student } from '@/types/database';
+import type { Guardian, Student } from '@/types/database';
 import { readApiResponse } from './format';
 
 export interface StudentFormProps {
@@ -68,17 +68,16 @@ export function StudentForm({
   const [phone, setPhone] = useState(initPhone);
   const [email, setEmail] = useState(initEmail);
 
+  const [addGuardianWithStudent, setAddGuardianWithStudent] = useState(false);
+  const [guardianFullName, setGuardianFullName] = useState('');
+  const [guardianRelationship, setGuardianRelationship] = useState('');
+  const [guardianPhone, setGuardianPhone] = useState('');
+  const [guardianEmail, setGuardianEmail] = useState('');
+
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [confirmLeaveOpen, setConfirmLeaveOpen] = useState(false);
-
-  const isDirty =
-    studentCode !== initStudentCode ||
-    fullName !== initFullName ||
-    dateOfBirth !== initDateOfBirth ||
-    phone !== initPhone ||
-    email !== initEmail;
 
   const trimmedDob = dateOfBirth.trim();
   const isDobValidForAge =
@@ -90,6 +89,21 @@ export function StudentForm({
     : null;
   const isMinorPreview =
     previewAge !== null && Number.isFinite(previewAge) && previewAge < 18;
+
+  const isGuardianSectionActive =
+    mode === 'create' && isMinorPreview && addGuardianWithStudent;
+
+  const isDirty =
+    studentCode !== initStudentCode ||
+    fullName !== initFullName ||
+    dateOfBirth !== initDateOfBirth ||
+    phone !== initPhone ||
+    email !== initEmail ||
+    (isGuardianSectionActive &&
+      (guardianFullName !== '' ||
+        guardianRelationship !== '' ||
+        guardianPhone !== '' ||
+        guardianEmail !== ''));
 
   function clearFieldError(field: string) {
     if (fieldErrors[field]) {
@@ -163,6 +177,50 @@ export function StudentForm({
       }
     }
 
+    if (isGuardianSectionActive) {
+      const trimmedGuardianName = guardianFullName.trim();
+      if (!trimmedGuardianName) {
+        errors.guardian_full_name = 'Vui lòng nhập họ và tên người giám hộ.';
+      } else if (trimmedGuardianName.length > 200) {
+        errors.guardian_full_name =
+          'Họ và tên người giám hộ không được vượt quá 200 ký tự.';
+      }
+
+      const trimmedGuardianRelationship = guardianRelationship.trim();
+      if (!trimmedGuardianRelationship) {
+        errors.guardian_relationship = 'Vui lòng nhập quan hệ với học viên.';
+      } else if (trimmedGuardianRelationship.length > 100) {
+        errors.guardian_relationship =
+          'Quan hệ với học viên không được vượt quá 100 ký tự.';
+      }
+
+      const trimmedGuardianPhone = guardianPhone.trim();
+      if (!trimmedGuardianPhone) {
+        errors.guardian_phone = 'Vui lòng nhập số điện thoại người giám hộ.';
+      } else if (trimmedGuardianPhone.length > 30) {
+        errors.guardian_phone =
+          'Số điện thoại người giám hộ không được vượt quá 30 ký tự.';
+      } else if (!PHONE_CHAR_REGEX.test(trimmedGuardianPhone)) {
+        errors.guardian_phone =
+          'Số điện thoại chỉ được chứa chữ số, dấu +, -, ., dấu ngoặc hoặc khoảng trắng.';
+      } else {
+        const gDigits = trimmedGuardianPhone.replace(/\D/g, '').length;
+        if (gDigits < 9 || gDigits > 15) {
+          errors.guardian_phone = 'Số điện thoại phải gồm từ 9 đến 15 chữ số.';
+        }
+      }
+
+      const trimmedGuardianEmail = guardianEmail.trim().toLowerCase();
+      if (trimmedGuardianEmail.length > 0) {
+        if (trimmedGuardianEmail.length > 254) {
+          errors.guardian_email = 'Email không được vượt quá 254 ký tự.';
+        } else if (!EMAIL_REGEX.test(trimmedGuardianEmail)) {
+          errors.guardian_email =
+            'Nhập địa chỉ email đầy đủ, ví dụ phuhuynh@example.com.';
+        }
+      }
+    }
+
     setFieldErrors(errors);
     return Object.keys(errors).length === 0;
   }
@@ -216,6 +274,44 @@ export function StudentForm({
           setSubmitError(result.error.message);
         }
         return;
+      }
+
+      if (isGuardianSectionActive) {
+        try {
+          const guardianRes = await fetch(
+            `/api/students/${result.data.id}/guardians`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                full_name: guardianFullName.trim(),
+                relationship: guardianRelationship.trim(),
+                phone: guardianPhone.trim(),
+                email: guardianEmail.trim().toLowerCase() || null,
+              }),
+            }
+          );
+          const guardianResult = await readApiResponse<Guardian>(guardianRes);
+          if (!guardianResult.ok) {
+            onSaved(
+              result.data,
+              `Đã tạo hồ sơ học viên "${result.data.full_name}" (${result.data.student_code}), nhưng chưa lưu được người giám hộ (${guardianResult.error.message}). Vui lòng thêm lại tại hồ sơ học viên.`
+            );
+            return;
+          }
+
+          onSaved(
+            result.data,
+            `Đã tạo hồ sơ học viên "${result.data.full_name}" (${result.data.student_code}) kèm người giám hộ "${guardianResult.data.full_name}".`
+          );
+          return;
+        } catch {
+          onSaved(
+            result.data,
+            `Đã tạo hồ sơ học viên "${result.data.full_name}" (${result.data.student_code}), nhưng chưa lưu được người giám hộ do lỗi kết nối. Vui lòng thêm lại tại hồ sơ học viên.`
+          );
+          return;
+        }
       }
 
       onSaved(
@@ -341,11 +437,122 @@ export function StudentForm({
           </FormField>
 
           {isMinorPreview && (
-            <AlertBanner
-              variant="warning"
-              title="Lưu ý học viên dưới 18 tuổi (BR08)"
-              message={`Học viên hiện ${previewAge} tuổi. Theo quy tắc BR08, học viên dưới 18 tuổi cần có ít nhất một phụ huynh hoặc người giám hộ đang hoạt động trước khi thực hiện đăng ký lớp.`}
-            />
+            <div className="space-y-4">
+              <AlertBanner
+                variant="warning"
+                title="Lưu ý học viên dưới 18 tuổi (BR08)"
+                message={`Học viên hiện ${previewAge} tuổi. Theo quy tắc BR08, học viên dưới 18 tuổi cần có ít nhất một phụ huynh hoặc người giám hộ đang hoạt động trước khi thực hiện đăng ký lớp.`}
+              />
+
+              {mode === 'create' && (
+                <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                  <label className="flex cursor-pointer items-center gap-2.5 text-sm font-semibold text-slate-900">
+                    <input
+                      type="checkbox"
+                      checked={addGuardianWithStudent}
+                      onChange={(event) =>
+                        setAddGuardianWithStudent(event.target.checked)
+                      }
+                      disabled={submitting}
+                      className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                    />
+                    <span>Thêm ngay thông tin người giám hộ kèm hồ sơ</span>
+                  </label>
+
+                  {addGuardianWithStudent && (
+                    <div className="mt-4 space-y-4 border-t border-slate-200 pt-4">
+                      <FormField
+                        htmlFor="student-guardian-full-name"
+                        label="Họ và tên người giám hộ"
+                        required
+                        error={fieldErrors.guardian_full_name}
+                      >
+                        <TextInput
+                          id="student-guardian-full-name"
+                          value={guardianFullName}
+                          onChange={(event) => {
+                            setGuardianFullName(event.target.value);
+                            clearFieldError('guardian_full_name');
+                          }}
+                          placeholder="Ví dụ: Nguyễn Thảo Vy"
+                          maxLength={200}
+                          hasError={Boolean(fieldErrors.guardian_full_name)}
+                          disabled={submitting}
+                        />
+                      </FormField>
+
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <FormField
+                          htmlFor="student-guardian-relationship"
+                          label="Quan hệ với học viên"
+                          required
+                          hint="Ví dụ: Mẹ, Cha, Cô, Chú."
+                          error={fieldErrors.guardian_relationship}
+                        >
+                          <TextInput
+                            id="student-guardian-relationship"
+                            value={guardianRelationship}
+                            onChange={(event) => {
+                              setGuardianRelationship(event.target.value);
+                              clearFieldError('guardian_relationship');
+                            }}
+                            placeholder="Ví dụ: Mẹ"
+                            maxLength={100}
+                            hasError={Boolean(
+                              fieldErrors.guardian_relationship
+                            )}
+                            disabled={submitting}
+                          />
+                        </FormField>
+
+                        <FormField
+                          htmlFor="student-guardian-phone"
+                          label="Số điện thoại người giám hộ"
+                          required
+                          hint="Bắt buộc, 9–15 chữ số."
+                          error={fieldErrors.guardian_phone}
+                        >
+                          <TextInput
+                            id="student-guardian-phone"
+                            type="tel"
+                            value={guardianPhone}
+                            onChange={(event) => {
+                              setGuardianPhone(event.target.value);
+                              clearFieldError('guardian_phone');
+                            }}
+                            placeholder="Ví dụ: 0988111205"
+                            maxLength={30}
+                            hasError={Boolean(fieldErrors.guardian_phone)}
+                            disabled={submitting}
+                          />
+                        </FormField>
+                      </div>
+
+                      <FormField
+                        htmlFor="student-guardian-email"
+                        label="Email người giám hộ"
+                        hint="Không bắt buộc."
+                        error={fieldErrors.guardian_email}
+                      >
+                        <TextInput
+                          id="student-guardian-email"
+                          type="email"
+                          value={guardianEmail}
+                          onChange={(event) => {
+                            setGuardianEmail(event.target.value);
+                            clearFieldError('guardian_email');
+                          }}
+                          placeholder="Ví dụ: phuhuynh@example.com"
+                          maxLength={254}
+                          hasError={Boolean(fieldErrors.guardian_email)}
+                          disabled={submitting}
+                        />
+                      </FormField>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
           )}
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">

@@ -1,16 +1,26 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, BookOpenCheck, Pencil, ShieldAlert } from 'lucide-react';
+import { useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpenCheck,
+  Pencil,
+  Plus,
+  Power,
+  ShieldAlert,
+} from 'lucide-react';
 import {
   AlertBanner,
   Badge,
   Button,
+  ConfirmDialog,
   EmptyState,
   LoadingState,
 } from '@/components/ui';
 import type { StudentDetail } from '@/services/students.service';
-import type { CashierStudent } from '@/types/database';
+import type { CashierStudent, Guardian } from '@/types/database';
 import {
   CLASS_STATUS_BADGE_VARIANTS,
   CLASS_STATUS_LABELS,
@@ -24,12 +34,20 @@ export interface StudentDetailViewProps {
   loading: boolean;
   error: string | null;
   successMessage: string | null;
+  guardianActionError: string | null;
   canWrite: boolean;
   isCashier: boolean;
   onBack: () => void;
   onRetry: () => void;
   onEdit: () => void;
   onDismissSuccess: () => void;
+  onDismissGuardianError: () => void;
+  onAddGuardian: () => void;
+  onEditGuardian: (guardian: Guardian) => void;
+  onToggleGuardianActive: (
+    guardian: Guardian,
+    nextActive: boolean
+  ) => Promise<boolean>;
 }
 
 export function StudentDetailView({
@@ -37,13 +55,38 @@ export function StudentDetailView({
   loading,
   error,
   successMessage,
+  guardianActionError,
   canWrite,
   isCashier,
   onBack,
   onRetry,
   onEdit,
   onDismissSuccess,
+  onDismissGuardianError,
+  onAddGuardian,
+  onEditGuardian,
+  onToggleGuardianActive,
 }: StudentDetailViewProps) {
+  const [guardianToToggle, setGuardianToToggle] = useState<Guardian | null>(
+    null
+  );
+  const [togglingGuardian, setTogglingGuardian] = useState(false);
+
+  async function handleConfirmToggleGuardian() {
+    if (!guardianToToggle) {
+      return;
+    }
+    setTogglingGuardian(true);
+    try {
+      await onToggleGuardianActive(
+        guardianToToggle,
+        !guardianToToggle.is_active
+      );
+      setGuardianToToggle(null);
+    } finally {
+      setTogglingGuardian(false);
+    }
+  }
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <button
@@ -175,7 +218,16 @@ export function StudentDetailView({
               variant="warning"
               title="Cần bổ sung người giám hộ (BR08)"
               message="Học viên dưới 18 tuổi và chưa có người giám hộ đang hoạt động. Không thể hoàn tất đăng ký lớp mới cho tới khi bổ sung thông tin người giám hộ."
-            />
+            >
+              {canWrite && (
+                <div className="pt-1.5">
+                  <Button variant="primary" size="sm" onClick={onAddGuardian}>
+                    <Plus className="h-4 w-4" />
+                    <span>Thêm người giám hộ</span>
+                  </Button>
+                </div>
+              )}
+            </AlertBanner>
           )}
 
           <dl className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-slate-50/70 px-4">
@@ -207,25 +259,54 @@ export function StudentDetailView({
 
           <div className="space-y-3 border-t border-slate-100 pt-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-base font-bold text-slate-900">
-                Phụ huynh / Người giám hộ ({student.active_guardian_count} đang
-                liên hệ)
-              </h3>
-              {student.is_minor && (
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
-                  <ShieldAlert className="h-3.5 w-3.5" />
-                  <span>Bắt buộc với học viên dưới 18 tuổi</span>
-                </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-base font-bold text-slate-900">
+                  Phụ huynh / Người giám hộ ({student.active_guardian_count} đang
+                  liên hệ)
+                </h3>
+                {student.is_minor && (
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
+                    <ShieldAlert className="h-3.5 w-3.5" />
+                    <span>Bắt buộc với học viên dưới 18 tuổi</span>
+                  </span>
+                )}
+              </div>
+              {canWrite && (
+                <Button variant="secondary" size="sm" onClick={onAddGuardian}>
+                  <Plus className="h-4 w-4" />
+                  <span>Thêm người giám hộ</span>
+                </Button>
               )}
             </div>
+
+            {guardianActionError && (
+              <AlertBanner
+                variant="error"
+                title="Không thể cập nhật người giám hộ"
+                message={guardianActionError}
+                onDismiss={onDismissGuardianError}
+              />
+            )}
 
             {student.guardians.length === 0 ? (
               <EmptyState
                 title="Chưa có thông tin người giám hộ"
                 description={
                   student.is_minor
-                    ? 'Học viên dưới 18 tuổi cần được bổ sung ít nhất một phụ huynh hoặc người giám hộ trước khi đăng ký lớp (thuộc module Quản lý người giám hộ).'
+                    ? 'Học viên dưới 18 tuổi cần được bổ sung ít nhất một phụ huynh hoặc người giám hộ trước khi đăng ký lớp.'
                     : 'Học viên đủ 18 tuổi nên không bắt buộc phải có người giám hộ.'
+                }
+                action={
+                  canWrite ? (
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      onClick={onAddGuardian}
+                    >
+                      <Plus className="h-4 w-4" />
+                      <span>Thêm người giám hộ</span>
+                    </Button>
+                  ) : undefined
                 }
               />
             ) : (
@@ -233,7 +314,7 @@ export function StudentDetailView({
                 {student.guardians.map((guardian) => (
                   <li
                     key={guardian.id}
-                    className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+                    className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="min-w-0 space-y-0.5">
                       <div className="flex flex-wrap items-center gap-2">
@@ -241,15 +322,44 @@ export function StudentDetailView({
                           {guardian.full_name}
                         </span>
                         <Badge variant="neutral">{guardian.relationship}</Badge>
+                        <Badge
+                          variant={guardian.is_active ? 'success' : 'neutral'}
+                        >
+                          {guardian.is_active
+                            ? 'Đang liên hệ'
+                            : 'Ngừng hoạt động'}
+                        </Badge>
                       </div>
                       <p className="text-xs text-slate-600">
                         <span className="font-mono">{guardian.phone}</span>
                         {guardian.email ? ` · ${guardian.email}` : ''}
                       </p>
                     </div>
-                    <Badge variant={guardian.is_active ? 'success' : 'neutral'}>
-                      {guardian.is_active ? 'Đang liên hệ' : 'Ngừng hoạt động'}
-                    </Badge>
+
+                    {canWrite && (
+                      <div className="flex shrink-0 flex-wrap items-center gap-2">
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          onClick={() => onEditGuardian(guardian)}
+                        >
+                          <Pencil className="h-3.5 w-3.5" />
+                          <span>Sửa</span>
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => setGuardianToToggle(guardian)}
+                        >
+                          <Power className="h-3.5 w-3.5" />
+                          <span>
+                            {guardian.is_active
+                              ? 'Ngừng liên hệ'
+                              : 'Kích hoạt lại'}
+                          </span>
+                        </Button>
+                      </div>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -314,6 +424,39 @@ export function StudentDetailView({
               </ul>
             )}
           </div>
+
+          <ConfirmDialog
+            open={Boolean(guardianToToggle)}
+            title={
+              guardianToToggle?.is_active
+                ? 'Ngừng liên hệ người giám hộ?'
+                : 'Kích hoạt lại người giám hộ?'
+            }
+            description={
+              guardianToToggle
+                ? `${guardianToToggle.full_name} · ${guardianToToggle.relationship} · ${guardianToToggle.phone}`
+                : undefined
+            }
+            warningText={
+              guardianToToggle?.is_active
+                ? student.is_minor && student.active_guardian_count <= 1
+                  ? student.enrollments.length > 0
+                    ? 'Học viên dưới 18 tuổi này đã đăng ký lớp và đây là người giám hộ đang liên hệ duy nhất. Hệ thống sẽ từ chối ngừng liên hệ theo quy tắc BR08.'
+                    : 'Đây là người giám hộ đang liên hệ duy nhất của học viên dưới 18 tuổi. Sau khi ngừng liên hệ, học viên sẽ không thể đăng ký lớp mới cho tới khi bổ sung người giám hộ (BR08).'
+                  : 'Thông tin người giám hộ vẫn được lưu giữ trong hồ sơ để đối chiếu lịch sử.'
+                : 'Người giám hộ sẽ chuyển sang trạng thái Đang liên hệ.'
+            }
+            confirmLabel={
+              guardianToToggle?.is_active
+                ? 'Ngừng liên hệ'
+                : 'Kích hoạt lại'
+            }
+            cancelLabel="Quay lại"
+            variant={guardianToToggle?.is_active ? 'danger' : 'primary'}
+            loading={togglingGuardian}
+            onConfirm={handleConfirmToggleGuardian}
+            onCancel={() => setGuardianToToggle(null)}
+          />
         </div>
       )}
     </div>
