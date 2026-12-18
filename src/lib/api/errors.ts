@@ -76,6 +76,10 @@ export const ERROR_CATALOG: Record<ErrorCode, ErrorCatalogEntry> = {
     status: 429,
     message: 'Bạn gửi quá nhanh, vui lòng thử lại sau',
   },
+  CONFLICT: {
+    status: 409,
+    message: 'Dữ liệu đã tồn tại hoặc xung đột với bản ghi hiện có',
+  },
   INTERNAL_ERROR: {
     status: 500,
     message: 'Hệ thống đang gặp sự cố, dữ liệu chưa bị thay đổi',
