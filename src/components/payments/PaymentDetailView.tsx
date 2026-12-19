@@ -160,13 +160,22 @@ export function PaymentDetailView({
                     : ''}
                 </p>
               </div>
-              <Link
-                href={`/enrollments?id=${detail.enrollment_id}`}
-                className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline print:hidden"
-              >
-                <span>Xem đăng ký</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              <div className="flex shrink-0 flex-wrap items-center gap-3 print:hidden">
+                <Link
+                  href={`/balances?enrollment_id=${detail.enrollment_id}&student_id=${detail.student_id}`}
+                  className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline"
+                >
+                  <span>Xem công nợ</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href={`/enrollments?id=${detail.enrollment_id}`}
+                  className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline"
+                >
+                  <span>Xem đăng ký</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
             </div>
 
             <div className="border-t border-slate-100 pt-4">

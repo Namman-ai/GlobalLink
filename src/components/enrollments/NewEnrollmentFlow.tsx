@@ -816,7 +816,7 @@ export function NewEnrollmentFlow({
                 Xem chi tiết đăng ký
               </Link>
               <Link
-                href="/balances"
+                href={`/balances?enrollment_id=${enr.id}&student_id=${enr.student_id}`}
                 className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white hover:bg-blue-700"
               >
                 <span>Xem công nợ</span>

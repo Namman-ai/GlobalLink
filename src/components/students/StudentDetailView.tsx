@@ -150,7 +150,7 @@ export function StudentDetailView({
 
           <div className="flex flex-wrap items-center gap-3 border-t border-slate-100 pt-4">
             <Link
-              href="/balances"
+              href={`/balances?student_id=${student.id}`}
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
             >
               <span>Tra cứu công nợ</span>
@@ -195,6 +195,13 @@ export function StudentDetailView({
                 >
                   <BookOpenCheck className="h-4 w-4" />
                   <span>Đăng ký lớp</span>
+                </Link>
+                <Link
+                  href={`/balances?student_id=${student.id}`}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+                >
+                  <span>Xem công nợ</span>
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Button variant="secondary" onClick={onEdit}>
                   <Pencil className="h-4 w-4" />

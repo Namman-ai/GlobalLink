@@ -379,6 +379,7 @@ test('API routes: mọi endpoint nội bộ đều kiểm tra xác thực & vai 
     { file: 'src/app/api/guardians/[id]/route.ts', matrixKey: 'API_ROLE_MATRIX.guardiansWrite' },
     { file: 'src/app/api/payments/route.ts', matrixKey: 'API_ROLE_MATRIX.paymentsRead' },
     { file: 'src/app/api/balances/route.ts', matrixKey: 'API_ROLE_MATRIX.balancesRead' },
+    { file: 'src/app/api/balances/[id]/route.ts', matrixKey: 'API_ROLE_MATRIX.balancesRead' },
     { file: 'src/app/api/consultations/route.ts', matrixKey: 'API_ROLE_MATRIX.consultationsRead' },
     { file: 'src/app/api/consultations/[id]/route.ts', matrixKey: 'API_ROLE_MATRIX.consultationsRead' },
   ];

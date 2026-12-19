@@ -134,7 +134,7 @@ export function EnrollmentDetailView({
               {isAdvisor && (
                 <>
                   <Link
-                    href="/balances"
+                    href={`/balances?enrollment_id=${detail.id}&student_id=${detail.student_id}`}
                     className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
                   >
                     <span>Xem công nợ</span>
@@ -152,7 +152,7 @@ export function EnrollmentDetailView({
               {isCashier && (
                 <>
                   <Link
-                    href="/balances"
+                    href={`/balances?enrollment_id=${detail.id}&student_id=${detail.student_id}`}
                     className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
                   >
                     <span>Xem công nợ</span>

@@ -878,7 +878,7 @@ test('PM05, AU04 & AU08: Chặn chưa đăng nhập, tài khoản khóa, Admin, 
 // 4. Kiểm tra hợp đồng tĩnh migration, API routes và UI GL-41
 // ---------------------------------------------------------------------------
 
-test('GL-41 hợp đồng tĩnh: migration create_payment, API không có sửa/xóa, UI nối đầy đủ và giữ nguyên GL-42', () => {
+test('GL-41 hợp đồng tĩnh: migration create_payment, API không có sửa/xóa và UI nối đầy đủ', () => {
   const migrationSql = fs.readFileSync(
     path.join(
       ROOT_DIR,
@@ -936,13 +936,6 @@ test('GL-41 hợp đồng tĩnh: migration create_payment, API không có sửa/
   assert.doesNotMatch(paymentsService, /createAdminClient/);
   assert.doesNotMatch(paymentsService, /\.from\('students'\)/);
   assert.match(paymentsService, /\.rpc\([\s\S]*'create_payment'/);
-
-  // Giữ nguyên placeholder cho GL-42
-  const balancesRoute = fs.readFileSync(
-    path.join(ROOT_DIR, 'src/app/api/balances/route.ts'),
-    'utf8'
-  );
-  assert.match(balancesRoute, /apiNotImplemented\('GET \/api\/balances'\)/);
 
   // Trang /payments và /payments/new nối giao diện thật
   const paymentsPage = fs.readFileSync(
