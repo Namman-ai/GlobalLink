@@ -8,7 +8,7 @@ Tài liệu này tổng hợp hiện trạng dự án và đề xuất **thứ t
 
 Trong tổng số **43 ticket** của toàn bộ backlog (`GL-28` đến `GL-70`):
 
-- **Đã hoàn tất (30/40 ticket trong Sprint):**
+- **Đã hoàn tất (31/40 ticket trong Sprint):**
   - **Tài liệu (E8):** `GL-61` ([S25] Tài liệu yêu cầu), `GL-62` ([S26] Đặc tả Use Case, Activity, Sequence), `GL-63` ([S27] Thiết kế dữ liệu, phân quyền, kiến trúc), `GL-64` ([S28] Wireframe giao diện).
   - **Kỹ thuật:**
     - `GL-28` ([T01] Khởi tạo hạ tầng dự án – Next.js, TypeScript, Tailwind, Supabase).
@@ -37,12 +37,13 @@ Trong tổng số **43 ticket** của toàn bộ backlog (`GL-28` đến `GL-70`
     - `GL-51` ([S20] Xử lý yêu cầu tư vấn – mở rộng `src/services/consultations.service.ts` (`CONSULTATIONS_SERVICE_STATUS = 'ready'`, giữ nguyên toàn bộ luồng công khai `GL-50` và không dùng `createAdminClient`) với `listConsultations`, `getConsultationById`, `updateConsultation`, chuẩn hóa mã `YC-XXXXXXXX`, thống kê theo 4 trạng thái, tìm kiếm/lọc/phân trang, tra cứu tên người xử lý từ `profiles` an toàn theo RLS, phân quyền `advisor` (xem/cập nhật) vs `admin` (chỉ xem, chặn ở service & RLS theo BR17/AU06) và khóa lạc quan `expectedUpdatedAt` (`409 CONFLICT`); hoàn thiện `GET /api/consultations` và `GET`/`PATCH /api/consultations/[id]` (`Cache-Control: no-store`, không có `DELETE`, giữ nguyên `POST` công khai); hoàn thiện giao diện `/consultations` tại `src/components/consultations/*` (`ConsultationsWorkspace`, `ConsultationDetailView`, `format.ts`) bám wireframe Figma `M09` (tổng quan trạng thái, tìm kiếm/lọc/phân trang, xử lý giữ bộ lọc & quay về trang còn dữ liệu, xung đột đồng thời kèm sao chép ghi chú & tải lại, giữ bản nháp khi lỗi lưu, cảnh báo bỏ thay đổi chưa lưu, chế độ chỉ xem cho Admin và liên kết `Tra cứu lớp còn chỗ →`); đã cập nhật `tests/auth-rls.test.ts`, mở rộng `tests/consultations.test.ts` (129/129 toàn suite đạt), `lint`, `tsc --noEmit`, `next build` (32/32 route) và kiểm thử live trên Supabase local qua `tests/consultations-live-integration.mjs` (`GL-50 Live` & `GL-51 Live`) cùng hồi quy `tests/rls-live-integration.mjs`).
     - `GL-52` ([T08] Tài khoản mẫu và dữ liệu mẫu – `scripts/seed-data.mjs`, `scripts/seed.mjs`, `supabase/seed.sql` và kiểm thử `tests/seed.test.ts` / `tests/seed-live-integration.mjs` tạo idempotent 4 tài khoản mẫu `admin`, `academic`, `advisor`, `cashier` và dữ liệu mẫu đầy đủ nghiệp vụ; đã kiểm thử unit & live trên Supabase local qua `supabase db reset`, `npm run seed` 2 lần và `tests/seed-live-integration.mjs`).
     - `GL-53` ([T09] Unit test công thức và trạng thái lớp – bổ sung `tests/formulas-class-status.test.ts` (25 test) và đăng ký vào `package.json`: kiểm chứng công thức số phải thu SRS mục 2.5.2/BR09/BR10 đối chiếu cài đặt tham chiếu BigInt mô phỏng `ROUND(numeric, 0)` của PostgreSQL trên lưới giá trị và 20.000 mẫu ngẫu nhiên có seed, công thức số còn nợ/thu nhiều đợt/trạng thái thanh toán/tổng hợp học viên BR11, ma trận trạng thái lớp 5×5 × (có/không giáo viên) × (có/không đăng ký), đồ thị không chu trình & BR05, cùng đối chiếu đồng bộ TypeScript ↔ SQL với trigger `enforce_class_status`, ràng buộc `enrollments_amount_due_formula`, RPC `create_enrollment`, RPC `create_payment` và view `enrollment_balances`; đã chạy đạt `npm test` (176/176 toàn suite), `npm run lint` và `npx tsc --noEmit`).
-- **Chưa triển khai (10 ticket trong Sprint 2 + 3 ticket Backlog P2):**
-  - Toàn bộ luồng nghiệp vụ nội bộ, công khai và toàn bộ nhóm Chatbot AI (`GL-43`–`GL-49`) cùng unit test công thức/trạng thái lớp (`GL-53`) đã hoàn tất; phần còn lại là nhóm kiểm thử/triển khai/báo cáo (`GL-54`–`GL-60`, `GL-65`–`GL-67`).
+    - `GL-54` ([T10] Đo hiệu năng màn hình danh sách – đo thực tế trên Chrome DevTools Network (`Incognito`, `Disable cache`, `No throttling`) với bản production build (`next build` + `next start`) và Supabase Local (`http://127.0.0.1:54321`) qua 11 lượt đo phủ đủ 9/9 màn hình danh sách nội bộ và 10/10 API danh sách; tất cả đều đạt `NFR05` (`< 3000 ms`) với `Finish` `144–251 ms` (trung bình `183.3 ms`) và `API Time` `17–79 ms` (trung bình `37.1 ms`), kèm đối chiếu 18 chỉ mục DB; lưu báo cáo tại `docs/GL-54_Bao_cao_do_hieu_nang_NFR05.md` và 11 ảnh minh chứng tại `docs/evidence/gl-54/`).
+- **Chưa triển khai (9 ticket trong Sprint 2 + 3 ticket Backlog P2):**
+  - Toàn bộ luồng nghiệp vụ nội bộ, công khai, nhóm Chatbot AI (`GL-43`–`GL-49`), unit test công thức/trạng thái lớp (`GL-53`) và đo hiệu năng màn hình danh sách (`GL-54`) đã hoàn tất; phần còn lại là nhóm kiểm thử/triển khai/báo cáo (`GL-55`–`GL-60`, `GL-65`–`GL-67`).
 
 ---
 
-## 2. Thứ tự thực hiện chi tiết (10 ticket còn lại)
+## 2. Thứ tự thực hiện chi tiết (9 ticket còn lại)
 
 ### Giai đoạn 1 — Nền tảng mở khóa (Đã hoàn tất)
 
@@ -76,15 +77,14 @@ Trong tổng số **43 ticket** của toàn bộ backlog (`GL-28` đến `GL-70`
 
 ### Giai đoạn 4 — Kiểm thử, Hiệu năng & Triển khai (Epic E7)
 
-*Mục tiêu: Đảm bảo chất lượng toàn hệ thống P0–P1, đo hiệu năng thực tế và đưa bản ổn định lên Vercel. (`GL-53` đã hoàn tất).*
+*Mục tiêu: Đảm bảo chất lượng toàn hệ thống P0–P1, đo hiệu năng thực tế và đưa bản ổn định lên Vercel. (`GL-53`, `GL-54` đã hoàn tất).*
 
 | Thứ tự | Mã Jira | Mã tạm | Tên task | Sprint | Phụ trách | Phụ thuộc | Ghi chú triển khai |
 | :---: | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
-| 1 | `GL-54` | `T10` | [T10] Đo hiệu năng màn hình danh sách | S2 | Huyền | Giai đoạn 2–3 | Đo thời gian phản hồi các màn hình danh sách với dữ liệu mẫu (mục tiêu NFR05 < 3 giây), ghi lại môi trường đo và số liệu thực tế. |
-| 2 | `GL-55` | `T11` | [T11] Kiểm tra màn hình nhỏ và trình duyệt | S2 | Đạt | Giai đoạn 2–3 | Kiểm tra bố cục responsive trên màn hình nhỏ và các trình duyệt phổ biến (NFR09). |
-| 3 | `GL-57` | `S21` | [S21] Kiểm thử hệ thống P0 (TC01–TC18) | S2 | Phụng, Nhật, Đạt | `GL-53` (đã xong) | Chạy lần lượt: `S21.1` lập test plan (Nhật) → `S21.2` chạy TC01–TC07 theo từng vai trò (Đạt) → `S21.3` chạy TC08–TC18 (Phụng) → `S21.4` tổng hợp lỗi, tạo Bug cho TC Fail, re-test sau khi sửa (Phụng). |
-| 4 | `GL-58` | `S22` | [S22] Kiểm thử chatbot và bảo mật (TC19–TC27) | S2 | Nhật | `GL-47`, `GL-48`, `GL-49` (đã xong) | Song song `GL-57`: kiểm thử độ chính xác dữ liệu chatbot, từ chối ngoài phạm vi, fallback lỗi, bảo mật quyền truy cập bảng nội bộ (`CB01`–`CB03`). |
-| 5 | `GL-59` | `S23` | [S23] Triển khai bản ổn định trên Vercel | S2 | Phụng | `GL-57`, `GL-58` | Deploy bản đã qua kiểm thử lên Vercel; cấu hình đầy đủ biến môi trường phía server (nhấn mạnh `GEMINI_MODEL=gemini-3.5-flash-lite` và `CRON_SECRET` cho `/api/cron/chat-cleanup`). |
+| 1 | `GL-55` | `T11` | [T11] Kiểm tra màn hình nhỏ và trình duyệt | S2 | Đạt | Giai đoạn 2–3 | Kiểm tra bố cục responsive trên màn hình nhỏ và các trình duyệt phổ biến (NFR09). |
+| 2 | `GL-57` | `S21` | [S21] Kiểm thử hệ thống P0 (TC01–TC18) | S2 | Phụng, Nhật, Đạt | `GL-53` (đã xong) | Chạy lần lượt: `S21.1` lập test plan (Nhật) → `S21.2` chạy TC01–TC07 theo từng vai trò (Đạt) → `S21.3` chạy TC08–TC18 (Phụng) → `S21.4` tổng hợp lỗi, tạo Bug cho TC Fail, re-test sau khi sửa (Phụng). |
+| 3 | `GL-58` | `S22` | [S22] Kiểm thử chatbot và bảo mật (TC19–TC27) | S2 | Nhật | `GL-47`, `GL-48`, `GL-49` (đã xong) | Song song `GL-57`: kiểm thử độ chính xác dữ liệu chatbot, từ chối ngoài phạm vi, fallback lỗi, bảo mật quyền truy cập bảng nội bộ (`CB01`–`CB03`). |
+| 4 | `GL-59` | `S23` | [S23] Triển khai bản ổn định trên Vercel | S2 | Phụng | `GL-57`, `GL-58` | Deploy bản đã qua kiểm thử lên Vercel; cấu hình đầy đủ biến môi trường phía server (nhấn mạnh `GEMINI_MODEL=gemini-3.5-flash-lite` và `CRON_SECRET` cho `/api/cron/chat-cleanup`). |
 
 ---
 
@@ -94,11 +94,11 @@ Trong tổng số **43 ticket** của toàn bộ backlog (`GL-28` đến `GL-70`
 
 | Thứ tự | Mã Jira | Mã tạm | Tên task | Sprint | Phụ trách | Phụ thuộc | Ghi chú triển khai |
 | :---: | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
-| 6 | `GL-65` | `S29` | [S29] Báo cáo đồ án và bảng truy vết | S2 | Huyền (kèm `S09.5`: Phụng) | `GL-54`, `GL-57`, `GL-58` | Hoàn thiện báo cáo, bảng truy vết FR/BR/NFR–Test, điền số liệu đo NFR05; thực hiện `S09.5` cập nhật đặc tả UC07 và Sequence đăng ký cho khớp mã nguồn. |
-| 7 | `GL-66` | `S30` | [S30] Slide thuyết trình | S2 | Nhật | `GL-59`, `GL-65` | Tổng hợp nội dung kiến trúc, nghiệp vụ lõi, AI chatbot và kết quả kiểm thử vào slide bảo vệ. |
-| 8 | `GL-56` | `T12` | [T12] Rà soát bí mật trước khi nộp | S2 | Phụng | `GL-59` | Quét toàn repo bảo đảm không lộ `GEMINI_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`; kiểm tra `.env.example` và hoàn thiện `README.md` (NFR08). |
-| 9 | `GL-67` | `S31` | [S31] Minh chứng quản lý dự án | S2 | Huyền | `GL-59` | Chụp/trích xuất minh chứng Jira, Pull Request, lịch sử commit và test log. |
-| 10 | `GL-60` | `S24` | [S24] Chuẩn bị demo | S2 | Phụng | `GL-59`, `GL-56` | Chuẩn bị kịch bản demo luồng P0 (4 vai trò nội bộ + khách hỏi chatbot + gửi tư vấn) trên bản deploy ổn định. |
+| 5 | `GL-65` | `S29` | [S29] Báo cáo đồ án và bảng truy vết | S2 | Huyền (kèm `S09.5`: Phụng) | `GL-54` (đã xong), `GL-57`, `GL-58` | Hoàn thiện báo cáo, bảng truy vết FR/BR/NFR–Test, điền số liệu đo NFR05; thực hiện `S09.5` cập nhật đặc tả UC07 và Sequence đăng ký cho khớp mã nguồn. |
+| 6 | `GL-66` | `S30` | [S30] Slide thuyết trình | S2 | Nhật | `GL-59`, `GL-65` | Tổng hợp nội dung kiến trúc, nghiệp vụ lõi, AI chatbot và kết quả kiểm thử vào slide bảo vệ. |
+| 7 | `GL-56` | `T12` | [T12] Rà soát bí mật trước khi nộp | S2 | Phụng | `GL-59` | Quét toàn repo bảo đảm không lộ `GEMINI_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`; kiểm tra `.env.example` và hoàn thiện `README.md` (NFR08). |
+| 8 | `GL-67` | `S31` | [S31] Minh chứng quản lý dự án | S2 | Huyền | `GL-59` | Chụp/trích xuất minh chứng Jira, Pull Request, lịch sử commit và test log. |
+| 9 | `GL-60` | `S24` | [S24] Chuẩn bị demo | S2 | Phụng | `GL-59`, `GL-56` | Chuẩn bị kịch bản demo luồng P0 (4 vai trò nội bộ + khách hỏi chatbot + gửi tư vấn) trên bản deploy ổn định. |
 
 ---
 
