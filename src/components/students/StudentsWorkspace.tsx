@@ -578,6 +578,7 @@ export function StudentsWorkspace() {
             error={error}
             onRetry={() => setReloadTick((t) => t + 1)}
             caption="Danh sách hồ sơ học viên"
+            minWidthClassName="min-w-[780px]"
             emptyTitle={
               hasFilter
                 ? 'Không tìm thấy học viên phù hợp'

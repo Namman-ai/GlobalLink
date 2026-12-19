@@ -978,7 +978,7 @@ export function NewEnrollmentFlow({
         </div>
 
         {/* Thanh tiến trình 3 bước */}
-        <ol className="grid grid-cols-3 gap-2 border-y border-slate-100 py-3 text-xs font-medium">
+        <ol className="grid grid-cols-1 gap-2 border-y border-slate-100 py-3 text-xs font-medium sm:grid-cols-3">
           {[
             { step: 1, label: '1. Chọn học viên', done: Boolean(selectedStudent) },
             { step: 2, label: '2. Chọn lớp học', done: Boolean(selectedClass) },
@@ -1395,14 +1395,14 @@ export function NewEnrollmentFlow({
                 )}
 
                 <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
-                  <div className="flex items-center justify-between text-sm">
+                  <div className="flex items-center justify-between gap-3 text-sm">
                     <span className="text-slate-600">
                       Học phí áp dụng{' '}
                       <span className="text-xs text-slate-400">
                         (lưu cố định BR09)
                       </span>
                     </span>
-                    <span className="text-base font-bold text-slate-900">
+                    <span className="shrink-0 whitespace-nowrap text-base font-bold text-slate-900">
                       {formatVnd(selectedClass.course_list_price)}
                     </span>
                   </div>
@@ -1465,9 +1465,9 @@ export function NewEnrollmentFlow({
                   </FormField>
 
                   <div className="space-y-2 border-t border-slate-200 pt-3">
-                    <div className="flex items-center justify-between text-sm">
+                    <div className="flex items-center justify-between gap-3 text-sm">
                       <span className="text-slate-600">Tiền giảm</span>
-                      <span className="font-semibold text-slate-900">
+                      <span className="shrink-0 whitespace-nowrap font-semibold text-slate-900">
                         {feePreview.valid && feePreview.discountAmount !== null
                           ? feePreview.discountAmount > 0
                             ? `− ${formatVnd(feePreview.discountAmount)}`
@@ -1475,11 +1475,11 @@ export function NewEnrollmentFlow({
                           : '—'}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between text-base">
+                    <div className="flex items-center justify-between gap-3 text-base">
                       <span className="font-bold text-slate-900">
                         Số phải thu
                       </span>
-                      <span className="text-lg font-bold text-blue-700">
+                      <span className="shrink-0 whitespace-nowrap text-lg font-bold text-blue-700">
                         {feePreview.valid && feePreview.amountDue !== null
                           ? formatVnd(feePreview.amountDue)
                           : '—'}

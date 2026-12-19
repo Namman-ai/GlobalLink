@@ -413,7 +413,7 @@ export function ConsultationDetailView({
             <h3 className="text-xs font-medium uppercase tracking-wide text-slate-500">
               Nội dung
             </h3>
-            <p className="mt-2 whitespace-pre-wrap rounded-lg border border-slate-200 bg-slate-50/70 p-4 text-sm leading-relaxed text-slate-800">
+            <p className="mt-2 whitespace-pre-wrap break-words rounded-lg border border-slate-200 bg-slate-50/70 p-4 text-sm leading-relaxed text-slate-800">
               {consultation.content}
             </p>
           </div>
@@ -469,7 +469,7 @@ export function ConsultationDetailView({
                   Ghi chú nội bộ
                 </p>
                 {consultation.staff_note ? (
-                  <p className="mt-1.5 whitespace-pre-wrap rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 text-sm leading-relaxed text-slate-800">
+                  <p className="mt-1.5 whitespace-pre-wrap break-words rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 text-sm leading-relaxed text-slate-800">
                     {consultation.staff_note}
                   </p>
                 ) : (

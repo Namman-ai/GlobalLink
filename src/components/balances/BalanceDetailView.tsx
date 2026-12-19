@@ -211,21 +211,21 @@ export function BalanceDetailView({
                     (lưu cố định BR09)
                   </span>
                 </dt>
-                <dd className="font-semibold text-slate-900">
+                <dd className="shrink-0 whitespace-nowrap font-semibold text-slate-900">
                   {formatVnd(detail.applied_fee)}
                 </dd>
               </div>
 
               <div className="flex items-center justify-between gap-3 py-3 text-sm">
                 <dt className="text-slate-600">Mức giảm</dt>
-                <dd className="font-semibold text-slate-900">
+                <dd className="shrink-0 whitespace-nowrap font-semibold text-slate-900">
                   {detail.discount_percent}%
                 </dd>
               </div>
 
               <div className="flex items-center justify-between gap-3 py-3 text-sm">
                 <dt className="text-slate-600">Tiền giảm</dt>
-                <dd className="font-semibold text-slate-900">
+                <dd className="shrink-0 whitespace-nowrap font-semibold text-slate-900">
                   {detail.discount_amount > 0
                     ? `− ${formatVnd(detail.discount_amount)}`
                     : '0 đ'}
@@ -234,14 +234,14 @@ export function BalanceDetailView({
 
               <div className="flex items-center justify-between gap-3 py-3 text-sm">
                 <dt className="text-slate-700">Phải thu</dt>
-                <dd className="font-semibold text-slate-900">
+                <dd className="shrink-0 whitespace-nowrap font-semibold text-slate-900">
                   {formatVnd(detail.amount_due)}
                 </dd>
               </div>
 
               <div className="flex items-center justify-between gap-3 py-3 text-sm">
                 <dt className="text-slate-700">Đã thu</dt>
-                <dd className="font-semibold text-emerald-700">
+                <dd className="shrink-0 whitespace-nowrap font-semibold text-emerald-700">
                   {formatVnd(detail.total_paid)}
                 </dd>
               </div>
@@ -251,7 +251,7 @@ export function BalanceDetailView({
                   Còn nợ lớp này
                 </dt>
                 <dd
-                  className={`text-xl font-bold ${
+                  className={`shrink-0 whitespace-nowrap text-xl font-bold ${
                     detail.balance > 0 ? 'text-amber-700' : 'text-emerald-700'
                   }`}
                 >
@@ -309,7 +309,7 @@ export function BalanceDetailView({
                               {PAYMENT_METHOD_LABELS[payment.method]}
                             </Badge>
                           </div>
-                          <p className="text-xs text-slate-500">
+                          <p className="break-words text-xs text-slate-500">
                             {formatDateTimeVi(payment.paid_at)}
                             {payment.note ? ` · ${payment.note}` : ''}
                           </p>

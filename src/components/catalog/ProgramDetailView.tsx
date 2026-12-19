@@ -82,8 +82,8 @@ export function ProgramDetailView({
 
       {!loading && !error && program && (
         <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div className="space-y-2">
+          <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+            <div className="min-w-0 space-y-2">
               <Badge variant={program.is_active ? 'success' : 'neutral'}>
                 {program.is_active ? 'Đang hoạt động' : 'Ngừng hoạt động'}
               </Badge>
@@ -98,7 +98,7 @@ export function ProgramDetailView({
             </div>
 
             {canWrite && (
-              <div className="flex shrink-0 flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 md:shrink-0">
                 <Button variant="primary" onClick={onEdit}>
                   <Pencil className="h-4 w-4" />
                   <span>Sửa chương trình</span>

@@ -552,8 +552,8 @@ export function EnrollmentsWorkspace({
         />
       )}
 
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:flex-row sm:items-center">
-        <div className="relative flex-1">
+      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs md:flex-row md:items-center">
+        <div className="relative min-w-0 flex-1">
           <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <TextInput
             value={search}
@@ -565,7 +565,7 @@ export function EnrollmentsWorkspace({
         </div>
 
         {!isCashier && (
-          <div className="w-full sm:w-64">
+          <div className="w-full md:w-64">
             <SelectInput
               value={classFilter}
               onChange={(event) => {
@@ -622,6 +622,7 @@ export function EnrollmentsWorkspace({
         error={error}
         onRetry={() => setReloadTick((t) => t + 1)}
         caption="Danh sách lượt đăng ký lớp học"
+        minWidthClassName="min-w-[800px]"
         emptyTitle={
           hasFilters ? 'Không tìm thấy đăng ký phù hợp' : 'Chưa có lượt đăng ký'
         }

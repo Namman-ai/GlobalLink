@@ -169,8 +169,8 @@ export function StudentDetailView({
 
       {!loading && !error && student && !isCashier && isStudentDetail(student) && (
         <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div className="space-y-2">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+            <div className="min-w-0 space-y-2">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="info">{student.student_code}</Badge>
                 <Badge variant={student.is_minor ? 'warning' : 'neutral'}>
@@ -188,7 +188,7 @@ export function StudentDetailView({
             </div>
 
             {canWrite && (
-              <div className="flex shrink-0 flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 lg:shrink-0">
                 <Link
                   href={`/enrollments/new?student_id=${student.id}`}
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
@@ -256,9 +256,9 @@ export function StudentDetailView({
                 {student.phone?.trim() || 'Chưa cập nhật'}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Email</dt>
-              <dd className="text-sm font-semibold text-slate-900">
+            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <dt className="shrink-0 text-sm text-slate-500">Email</dt>
+              <dd className="min-w-0 break-all text-sm font-semibold text-slate-900 sm:text-right">
                 {student.email?.trim() || 'Chưa cập nhật'}
               </dd>
             </div>
@@ -337,7 +337,7 @@ export function StudentDetailView({
                             : 'Ngừng hoạt động'}
                         </Badge>
                       </div>
-                      <p className="text-xs text-slate-600">
+                      <p className="break-all text-xs text-slate-600">
                         <span className="font-mono">{guardian.phone}</span>
                         {guardian.email ? ` · ${guardian.email}` : ''}
                       </p>
@@ -374,16 +374,16 @@ export function StudentDetailView({
           </div>
 
           <div className="space-y-3 border-t border-slate-100 pt-5">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-base font-bold text-slate-900">
                 Lớp đã đăng ký ({student.enrollments.length})
               </h3>
               <Link
                 href={`/enrollments?student_id=${student.id}`}
-                className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700"
+                className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-medium text-blue-600 hover:text-blue-700"
               >
                 <span>Xem tất cả đăng ký</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 shrink-0" />
               </Link>
             </div>
 
@@ -413,13 +413,13 @@ export function StudentDetailView({
                           {CLASS_STATUS_LABELS[enrollment.class_status]}
                         </Badge>
                       </div>
-                      <div className="flex items-center gap-3">
-                        <span className="text-sm font-semibold text-slate-900">
+                      <div className="flex shrink-0 flex-wrap items-center gap-3">
+                        <span className="whitespace-nowrap text-sm font-semibold text-slate-900">
                           Phải thu: {formatVnd(enrollment.amount_due)}
                         </span>
                         <Link
                           href={`/enrollments?id=${enrollment.id}`}
-                          className="text-xs font-semibold text-blue-600 hover:text-blue-700 hover:underline"
+                          className="whitespace-nowrap text-xs font-semibold text-blue-600 hover:text-blue-700 hover:underline"
                         >
                           Chi tiết
                         </Link>

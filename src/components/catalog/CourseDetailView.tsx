@@ -79,7 +79,7 @@ export function CourseDetailView({
       {!loading && !error && course && (
         <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div className="space-y-2">
+            <div className="min-w-0 space-y-2">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="info">{course.code}</Badge>
                 <Badge variant={course.is_active ? 'success' : 'neutral'}>
@@ -92,7 +92,7 @@ export function CourseDetailView({
             </div>
 
             {canWrite && (
-              <Button variant="primary" onClick={onEdit}>
+              <Button variant="primary" onClick={onEdit} className="shrink-0 self-start">
                 <Pencil className="h-4 w-4" />
                 <span>Sửa khóa học</span>
               </Button>
@@ -123,9 +123,9 @@ export function CourseDetailView({
                 {course.program_name || '—'}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Mã khóa học</dt>
-              <dd className="font-mono text-sm font-semibold text-slate-900">
+            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <dt className="shrink-0 text-sm text-slate-500">Mã khóa học</dt>
+              <dd className="min-w-0 break-all font-mono text-sm font-semibold text-slate-900 sm:text-right">
                 {course.code}
               </dd>
             </div>
