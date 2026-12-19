@@ -561,10 +561,10 @@ test('GL-46 hợp đồng tĩnh: BR18, NFR10, phạm vi trang công khai và ran
   );
   assert.doesNotMatch(loginPageSource, /ChatWidget/);
 
-  // Giữ nguyên ranh giới GL-49 (session.ts)
+  // Kiểm tra trạng thái GL-49 (session.ts đã hoàn thiện)
   const sessionSource = fs.readFileSync(
     path.join(ROOT_DIR, 'src/app/api/chat/_chatbot/session.ts'),
     'utf8'
   );
-  assert.match(sessionSource, /TODO: Triển khai/);
+  assert.doesNotMatch(sessionSource, /TODO: Triển khai/);
 });

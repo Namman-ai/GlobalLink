@@ -23,6 +23,7 @@ import {
   CHAT_WIDGET_MAX_MESSAGE_LENGTH,
   CHAT_WIDGET_MAX_STORED_MESSAGES,
   CHAT_WIDGET_REQUEST_TIMEOUT_MS,
+  CHAT_WIDGET_SESSION_TTL_MS,
   classifyChatFetchError,
   createWelcomeMessage,
   loadChatSession,
@@ -233,9 +234,15 @@ export function ChatWidget() {
         consultationUrl: parsed.consultationUrl,
       };
 
+      const sessionRotated = parsed.sessionId !== activeSession.sessionId;
+      const now = Date.now();
       const updatedSession: ChatSessionStorageRecord = {
         ...activeSession,
         sessionId: parsed.sessionId,
+        createdAt: sessionRotated ? now : activeSession.createdAt,
+        expiresAt: sessionRotated
+          ? now + CHAT_WIDGET_SESSION_TTL_MS
+          : activeSession.expiresAt,
         messages: [...activeSession.messages, userMessage, botMessage].slice(
           -CHAT_WIDGET_MAX_STORED_MESSAGES
         ),

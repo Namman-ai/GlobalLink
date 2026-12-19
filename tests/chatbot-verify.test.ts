@@ -644,5 +644,5 @@ test('GL-47 hợp đồng tĩnh: verify.ts hoàn thiện, không dùng createAdm
     path.join(ROOT_DIR, 'src/app/api/chat/_chatbot/session.ts'),
     'utf8'
   );
-  assert.match(sessionSource, /TODO: Triển khai/);
+  assert.doesNotMatch(sessionSource, /TODO: Triển khai/);
 });

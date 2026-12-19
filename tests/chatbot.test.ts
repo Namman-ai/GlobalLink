@@ -837,7 +837,11 @@ test('GL-45 hợp đồng tĩnh: BR14/BR15/NFR10, ranh giới GL-46/GL-49 và Ne
     path.join(ROOT_DIR, 'src/app/api/chat/_chatbot/session.ts'),
     'utf8'
   );
-  assert.match(sessionSource, /TODO: Triển khai/);
+  assert.doesNotMatch(sessionSource, /TODO: Triển khai/);
+  assert.doesNotMatch(
+    sessionSource,
+    /\.from\(\s*['"](students|guardians|enrollments|payments|profiles|consult_requests|courses|classes|programs|teachers|enrollment_balances|cashier_students|class_seats)['"]/
+  );
 
   const componentsDir = path.join(ROOT_DIR, 'src/components');
   const walk = (dir: string): string[] => {
