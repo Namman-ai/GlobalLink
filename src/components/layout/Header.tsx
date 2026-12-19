@@ -53,7 +53,8 @@ export function Header({
   }
 
   return (
-    <header className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 sm:px-6">
+    <header className="shrink-0 border-b border-slate-200 bg-white">
+      <div className="flex h-16 items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6">
       <div className="flex min-w-0 items-center gap-3">
         {onOpenMobileMenu && (
           <button
@@ -93,21 +94,17 @@ export function Header({
               </span>
             )}
           </div>
-          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+          <span className="whitespace-nowrap rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700 sm:px-2.5 sm:text-xs">
             {ROLE_LABELS[role]}
           </span>
         </div>
-
-        {logoutError && (
-          <span role="alert" className="hidden text-xs text-red-600 sm:inline">
-            {logoutError}
-          </span>
-        )}
 
         <button
           type="button"
           onClick={handleLogout}
           disabled={isLoggingOut}
+          aria-label={isLoggingOut ? 'Đang đăng xuất' : 'Đăng xuất'}
+          title="Đăng xuất"
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 sm:px-3"
         >
           {isLoggingOut ? (
@@ -123,6 +120,16 @@ export function Header({
           )}
         </button>
       </div>
+      </div>
+
+      {logoutError && (
+        <div
+          role="alert"
+          className="border-t border-red-200 bg-red-50 px-4 py-1.5 text-xs font-medium text-red-700 sm:px-6"
+        >
+          {logoutError}
+        </div>
+      )}
     </header>
   );
 }

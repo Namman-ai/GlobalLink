@@ -92,8 +92,8 @@ export function TeacherDetailView({
 
       {!loading && !error && teacher && (
         <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div className="space-y-2">
+          <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+            <div className="min-w-0 space-y-2">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant={teacher.is_active ? 'success' : 'neutral'}>
                   {teacher.is_active ? 'Đang làm việc' : 'Đã nghỉ'}
@@ -108,7 +108,7 @@ export function TeacherDetailView({
             </div>
 
             {canWrite && (
-              <div className="flex shrink-0 flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 md:shrink-0">
                 <Button variant="primary" onClick={onEdit}>
                   <Pencil className="h-4 w-4" />
                   <span>Sửa thông tin</span>
@@ -144,21 +144,21 @@ export function TeacherDetailView({
                 {teacher.is_active ? 'Đang làm việc' : 'Đã nghỉ'}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Chuyên môn giảng dạy</dt>
-              <dd className="text-sm font-semibold text-slate-900">
+            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <dt className="shrink-0 text-sm text-slate-500">Chuyên môn giảng dạy</dt>
+              <dd className="min-w-0 break-words text-sm font-semibold text-slate-900 sm:text-right">
                 {teacher.expertise?.trim() || 'Chưa cập nhật'}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Số điện thoại</dt>
-              <dd className="font-mono text-sm font-semibold text-slate-900">
+            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <dt className="shrink-0 text-sm text-slate-500">Số điện thoại</dt>
+              <dd className="font-mono text-sm font-semibold text-slate-900 sm:text-right">
                 {teacher.phone?.trim() || 'Chưa cập nhật'}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Email</dt>
-              <dd className="text-sm font-semibold text-slate-900">
+            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <dt className="shrink-0 text-sm text-slate-500">Email</dt>
+              <dd className="min-w-0 break-all text-sm font-semibold text-slate-900 sm:text-right">
                 {teacher.email?.trim() || 'Chưa cập nhật'}
               </dd>
             </div>
@@ -236,9 +236,11 @@ export function TeacherDetailView({
                           {cls.schedule_text ? ` · ${cls.schedule_text}` : ''}
                         </p>
                       </div>
-                      <Badge variant={CLASS_STATUS_BADGE_VARIANTS[cls.status]}>
-                        {CLASS_STATUS_LABELS[cls.status]}
-                      </Badge>
+                      <div className="shrink-0 self-start sm:self-auto">
+                        <Badge variant={CLASS_STATUS_BADGE_VARIANTS[cls.status]}>
+                          {CLASS_STATUS_LABELS[cls.status]}
+                        </Badge>
+                      </div>
                     </li>
                   ))}
                 </ul>

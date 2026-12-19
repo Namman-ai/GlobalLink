@@ -346,9 +346,10 @@ export function ConsultationsWorkspace() {
           size="sm"
           onClick={() => openDetail(row.id)}
           aria-label={`Xem yêu cầu ${row.request_code} của ${row.full_name}`}
+          className="whitespace-nowrap"
         >
           <span>Chi tiết</span>
-          <ChevronRight className="h-4 w-4" />
+          <ChevronRight className="h-4 w-4 shrink-0" />
         </Button>
       ),
     },
@@ -426,7 +427,7 @@ export function ConsultationsWorkspace() {
 
       <div className="space-y-4">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-          <div className="relative md:col-span-6 lg:col-span-7">
+          <div className="relative md:col-span-5 lg:col-span-6">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <TextInput
               type="search"
@@ -455,9 +456,9 @@ export function ConsultationsWorkspace() {
             </SelectInput>
           </div>
 
-          <div className="flex items-center justify-between gap-2 md:col-span-2 md:justify-end">
+          <div className="flex items-center justify-between gap-2 md:col-span-3 md:justify-end lg:col-span-3">
             {pagination && !error && !loading && (
-              <span className="text-xs font-medium text-slate-500">
+              <span className="whitespace-nowrap text-xs font-medium text-slate-500">
                 {pagination.total} yêu cầu
               </span>
             )}
@@ -468,9 +469,10 @@ export function ConsultationsWorkspace() {
                 size="sm"
                 onClick={resetFilters}
                 title="Xóa bộ lọc"
+                className="whitespace-nowrap"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
-                <span className="sr-only sm:not-sr-only">Đặt lại</span>
+                <RotateCcw className="h-3.5 w-3.5 shrink-0" />
+                <span>Đặt lại</span>
               </Button>
             )}
           </div>
@@ -490,6 +492,7 @@ export function ConsultationsWorkspace() {
             rowKey={(row) => row.id}
             loading={loading}
             caption="Danh sách yêu cầu tư vấn"
+            minWidthClassName="min-w-[740px]"
             emptyTitle={
               isDatabaseEmpty
                 ? 'Chưa có yêu cầu tư vấn'

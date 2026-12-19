@@ -17,7 +17,7 @@ export function PageHeader({
 }: PageHeaderProps) {
   return (
     <div
-      className={`flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between ${className}`.trim()}
+      className={`flex flex-col gap-3 md:flex-row md:items-start md:justify-between ${className}`.trim()}
     >
       <div className="min-w-0 space-y-1">
         <div className="flex flex-wrap items-center gap-2.5">
@@ -32,7 +32,7 @@ export function PageHeader({
       </div>
 
       {actions && (
-        <div className="flex shrink-0 flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 md:shrink-0">
           {actions}
         </div>
       )}

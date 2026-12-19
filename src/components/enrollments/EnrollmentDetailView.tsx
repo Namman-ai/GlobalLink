@@ -87,8 +87,8 @@ export function EnrollmentDetailView({
 
       {!loading && !error && detail && (
         <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div className="space-y-2">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+            <div className="min-w-0 space-y-2">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="info">{formatEnrollmentCode(detail.id)}</Badge>
                 {detail.class_status && (
@@ -130,7 +130,7 @@ export function EnrollmentDetailView({
               </button>
             </div>
 
-            <div className="flex shrink-0 flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 lg:shrink-0">
               {isAdvisor && (
                 <>
                   <Link
@@ -271,19 +271,19 @@ export function EnrollmentDetailView({
                         (lưu cố định BR09)
                       </span>
                     </dt>
-                    <dd className="font-semibold text-slate-900">
+                    <dd className="shrink-0 whitespace-nowrap font-semibold text-slate-900">
                       {formatVnd(detail.applied_fee)}
                     </dd>
                   </div>
                   <div className="flex items-center justify-between gap-3 py-3 text-sm">
                     <dt className="text-slate-600">Mức giảm</dt>
-                    <dd className="font-semibold text-slate-900">
+                    <dd className="shrink-0 whitespace-nowrap font-semibold text-slate-900">
                       {detail.discount_percent}%
                     </dd>
                   </div>
                   <div className="flex items-center justify-between gap-3 py-3 text-sm">
                     <dt className="text-slate-600">Tiền giảm</dt>
-                    <dd className="font-semibold text-slate-900">
+                    <dd className="shrink-0 whitespace-nowrap font-semibold text-slate-900">
                       {detail.discount_amount > 0
                         ? `− ${formatVnd(detail.discount_amount)}`
                         : '0 đ'}
@@ -293,7 +293,7 @@ export function EnrollmentDetailView({
                     <dt className="font-semibold text-slate-900">
                       Số phải thu
                     </dt>
-                    <dd className="text-base font-bold text-slate-900">
+                    <dd className="shrink-0 whitespace-nowrap text-base font-bold text-slate-900">
                       {formatVnd(detail.amount_due)}
                     </dd>
                   </div>
@@ -302,14 +302,14 @@ export function EnrollmentDetailView({
                     <>
                       <div className="flex items-center justify-between gap-3 py-3 text-sm">
                         <dt className="text-slate-600">Đã thu</dt>
-                        <dd className="font-semibold text-emerald-700">
+                        <dd className="shrink-0 whitespace-nowrap font-semibold text-emerald-700">
                           {formatVnd(detail.total_paid)}
                         </dd>
                       </div>
                       <div className="flex items-center justify-between gap-3 py-3 text-sm">
                         <dt className="font-semibold text-slate-900">Còn nợ</dt>
                         <dd
-                          className={`text-base font-bold ${
+                          className={`shrink-0 whitespace-nowrap text-base font-bold ${
                             detail.balance > 0
                               ? 'text-amber-700'
                               : 'text-emerald-700'

@@ -377,11 +377,11 @@ export function AccountDetailView({
             <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
               {headingBySubMode[subMode]}
             </h2>
-            <p className="text-sm text-slate-600">
+            <p className="min-w-0 text-sm text-slate-600">
               <span className="font-semibold text-slate-900">
                 {account.full_name}
               </span>{' '}
-              · <span className="font-mono">{account.email || '—'}</span>
+              · <span className="font-mono break-all">{account.email || '—'}</span>
             </p>
           </div>
 
@@ -420,9 +420,9 @@ export function AccountDetailView({
                     {account.full_name}
                   </dd>
                 </div>
-                <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-                  <dt className="text-sm text-slate-500">Email đăng nhập</dt>
-                  <dd className="font-mono text-sm font-semibold text-slate-900">
+                <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                  <dt className="shrink-0 text-sm text-slate-500">Email đăng nhập</dt>
+                  <dd className="min-w-0 break-all font-mono text-sm font-semibold text-slate-900 sm:text-right">
                     {account.email || 'Chưa có email'}
                   </dd>
                 </div>

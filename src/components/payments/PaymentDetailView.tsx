@@ -209,13 +209,13 @@ export function PaymentDetailView({
                 </div>
                 <div className="flex items-start justify-between gap-3 py-3 text-sm">
                   <dt className="shrink-0 text-slate-600">Ghi chú</dt>
-                  <dd className="text-right font-medium text-slate-800">
+                  <dd className="min-w-0 break-words text-right font-medium text-slate-800">
                     {detail.note ?? 'Không có ghi chú'}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-3 py-3.5 text-sm">
                   <dt className="font-semibold text-slate-900">Số tiền thu</dt>
-                  <dd className="text-lg font-bold text-blue-700">
+                  <dd className="shrink-0 whitespace-nowrap text-lg font-bold text-blue-700">
                     {formatVnd(detail.amount)}
                   </dd>
                 </div>
@@ -229,7 +229,7 @@ export function PaymentDetailView({
               <dl className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white px-4">
                 <div className="flex items-center justify-between gap-3 py-3 text-sm">
                   <dt className="text-slate-600">Số phải thu</dt>
-                  <dd className="font-semibold text-slate-900">
+                  <dd className="shrink-0 whitespace-nowrap font-semibold text-slate-900">
                     {formatVnd(detail.amount_due)}
                   </dd>
                 </div>
@@ -239,7 +239,7 @@ export function PaymentDetailView({
                       Nợ lớp này sau lần thu
                     </dt>
                     <dd
-                      className={`text-base font-bold ${
+                      className={`shrink-0 whitespace-nowrap text-base font-bold ${
                         detail.balance_after_payment > 0
                           ? 'text-amber-700'
                           : 'text-emerald-700'
@@ -251,13 +251,13 @@ export function PaymentDetailView({
                 )}
                 <div className="flex items-center justify-between gap-3 py-3 text-sm">
                   <dt className="text-slate-600">Còn nợ hiện tại</dt>
-                  <dd className="flex items-center gap-2 font-semibold">
+                  <dd className="flex flex-wrap items-center justify-end gap-2 font-semibold">
                     <span
-                      className={
+                      className={`whitespace-nowrap ${
                         detail.enrollment_balance > 0
                           ? 'text-amber-700'
                           : 'text-emerald-700'
-                      }
+                      }`}
                     >
                       {formatVnd(detail.enrollment_balance)}
                     </span>

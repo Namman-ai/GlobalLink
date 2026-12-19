@@ -569,10 +569,10 @@ export function NewPaymentFlow({
       header: 'Đăng ký / Lớp',
       cell: (row) => (
         <div>
-          <p className="font-mono text-xs font-semibold text-blue-700">
+          <p className="whitespace-nowrap font-mono text-xs font-semibold text-blue-700">
             {formatEnrollmentCode(row.id)}
           </p>
-          <p className="font-semibold text-slate-900">{row.class_code}</p>
+          <p className="whitespace-nowrap font-semibold text-slate-900">{row.class_code}</p>
           <p className="text-xs text-slate-500">{row.course_name}</p>
         </div>
       ),
@@ -583,7 +583,7 @@ export function NewPaymentFlow({
       align: 'right',
       cell: (row) => (
         <div className="text-right">
-          <span className="text-slate-700">{formatVnd(row.applied_fee)}</span>
+          <span className="whitespace-nowrap text-slate-700">{formatVnd(row.applied_fee)}</span>
           {row.discount_percent > 0 && (
             <span className="mt-0.5 block text-xs text-slate-500">
               Giảm {row.discount_percent}%
@@ -597,7 +597,7 @@ export function NewPaymentFlow({
       header: 'Phải thu',
       align: 'right',
       cell: (row) => (
-        <span className="font-medium text-slate-900">
+        <span className="whitespace-nowrap font-medium text-slate-900">
           {formatVnd(row.amount_due)}
         </span>
       ),
@@ -607,7 +607,7 @@ export function NewPaymentFlow({
       header: 'Đã thu',
       align: 'right',
       cell: (row) => (
-        <span className="font-medium text-emerald-700">
+        <span className="whitespace-nowrap font-medium text-emerald-700">
           {formatVnd(row.total_paid ?? 0)}
         </span>
       ),
@@ -620,7 +620,7 @@ export function NewPaymentFlow({
         const bal = row.balance ?? row.amount_due;
         return (
           <span
-            className={`font-bold ${
+            className={`whitespace-nowrap font-bold ${
               bal > 0 ? 'text-amber-700' : 'text-emerald-700'
             }`}
           >
@@ -718,7 +718,7 @@ export function NewPaymentFlow({
       {/* Thanh chỉ dẫn 3 bước */}
       <nav
         aria-label="Các bước lập phiếu thu"
-        className="grid grid-cols-1 gap-2 rounded-xl border border-slate-200 bg-white p-3 shadow-xs sm:grid-cols-3 print:hidden"
+        className="grid grid-cols-1 gap-2 rounded-xl border border-slate-200 bg-white p-3 shadow-xs md:grid-cols-3 print:hidden"
       >
         {[
           { num: 1 as StepNumber, label: '1. Chọn học viên' },
@@ -864,8 +864,8 @@ export function NewPaymentFlow({
           </button>
 
           {selectedStudent && (
-            <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between">
-              <div className="space-y-1">
+            <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs md:flex-row md:items-center md:justify-between">
+              <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="info">{selectedStudent.student_code}</Badge>
                   <span className="text-xs text-slate-500">
@@ -880,29 +880,29 @@ export function NewPaymentFlow({
                 </p>
               </div>
 
-              <div className="grid grid-cols-3 gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-right">
-                <div>
+              <div className="grid grid-cols-1 gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-left sm:grid-cols-3 sm:gap-3 sm:text-right">
+                <div className="min-w-0">
                   <p className="text-[11px] font-medium text-slate-500">
                     Phải thu
                   </p>
-                  <p className="text-sm font-semibold text-slate-900">
+                  <p className="whitespace-nowrap text-sm font-semibold text-slate-900">
                     {formatVnd(totalStudentDue)}
                   </p>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-[11px] font-medium text-slate-500">
                     Đã thu
                   </p>
-                  <p className="text-sm font-semibold text-emerald-700">
+                  <p className="whitespace-nowrap text-sm font-semibold text-emerald-700">
                     {formatVnd(totalStudentPaid)}
                   </p>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-[11px] font-medium text-slate-500">
                     Còn nợ
                   </p>
                   <p
-                    className={`text-sm font-bold ${
+                    className={`whitespace-nowrap text-sm font-bold ${
                       totalStudentBalance > 0
                         ? 'text-amber-700'
                         : 'text-emerald-700'
@@ -934,7 +934,7 @@ export function NewPaymentFlow({
               </Button>
             }
             caption="Danh sách đăng ký và công nợ của học viên"
-            minWidthClassName="min-w-[780px]"
+            minWidthClassName="min-w-[820px]"
           />
         </div>
       )}
@@ -1047,7 +1047,7 @@ export function NewPaymentFlow({
                     </div>
                     <div className="flex items-start justify-between gap-3 py-3 text-sm">
                       <dt className="shrink-0 text-slate-600">Ghi chú</dt>
-                      <dd className="text-right font-medium text-slate-800">
+                      <dd className="min-w-0 break-words text-right font-medium text-slate-800">
                         {createdPayment.note ?? 'Không có ghi chú'}
                       </dd>
                     </div>
@@ -1064,7 +1064,7 @@ export function NewPaymentFlow({
                         Nợ lớp này sau lần thu
                       </dt>
                       <dd
-                        className={`text-lg font-bold ${
+                        className={`shrink-0 whitespace-nowrap text-lg font-bold ${
                           (createdPayment.balance ?? currentBalance) > 0
                             ? 'text-amber-700'
                             : 'text-emerald-700'
@@ -1216,7 +1216,7 @@ export function NewPaymentFlow({
                         title="Dư nợ vừa thay đổi"
                         message={`Dư nợ đã giảm từ ${formatVnd(balanceChangeNotice.previousBalance)} xuống ${formatVnd(balanceChangeNotice.latestBalance)}. Chưa ghi khoản ${formatVnd(balanceChangeNotice.attemptedAmount)} bạn vừa nhập. Hãy kiểm tra lại số tiền.`}
                       />
-                      <div className="flex justify-end gap-2">
+                      <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
                         <Button
                           variant="secondary"
                           onClick={handleBackToStudentEnrollments}
@@ -1428,11 +1428,11 @@ export function NewPaymentFlow({
                       </FormField>
 
                       {liveDraftPreview && liveDraftPreview.valid && (
-                        <div className="flex items-center justify-between rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-3 text-sm">
+                        <div className="flex items-center justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-3 text-sm">
                           <span className="font-medium text-blue-900">
                             Dự kiến còn nợ lớp này sau khi thu
                           </span>
-                          <span className="text-base font-bold text-blue-700">
+                          <span className="shrink-0 whitespace-nowrap text-base font-bold text-blue-700">
                             {formatVnd(liveDraftPreview.projectedBalance)}
                           </span>
                         </div>
@@ -1480,7 +1480,7 @@ export function NewPaymentFlow({
                         </div>
                         <div className="flex items-start justify-between gap-3 py-3">
                           <dt className="shrink-0 text-slate-600">Ghi chú</dt>
-                          <dd className="text-right font-medium text-slate-800">
+                          <dd className="min-w-0 break-words text-right font-medium text-slate-800">
                             {pendingSubmit.note ?? 'Không có ghi chú'}
                           </dd>
                         </div>
@@ -1496,7 +1496,7 @@ export function NewPaymentFlow({
                           <dt className="font-semibold text-slate-900">
                             Dự kiến còn nợ lớp này
                           </dt>
-                          <dd className="text-base font-bold text-slate-900">
+                          <dd className="shrink-0 whitespace-nowrap text-base font-bold text-slate-900">
                             {formatVnd(
                               Math.max(
                                 0,
@@ -1579,7 +1579,7 @@ export function NewPaymentFlow({
                             {PAYMENT_METHOD_LABELS[item.method]}
                           </Badge>
                           {item.note && (
-                            <span className="text-xs text-slate-500">
+                            <span className="min-w-0 break-words text-xs text-slate-500">
                               — {item.note}
                             </span>
                           )}

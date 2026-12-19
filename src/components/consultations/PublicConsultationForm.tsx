@@ -258,13 +258,13 @@ export function PublicConsultationForm() {
           <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-slate-500">Họ và tên</span>
-              <span className="font-medium text-slate-900">
+              <span className="min-w-0 break-words text-right font-medium text-slate-900">
                 {submittedSummary.fullName}
               </span>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-slate-500">Thông tin liên hệ</span>
-              <span className="font-medium text-slate-900">
+              <span className="min-w-0 break-all text-right font-medium text-slate-900">
                 {submittedSummary.contact}
               </span>
             </div>

@@ -111,7 +111,7 @@ export function ClassDetailView({
       {!loading && !error && classDetail && (
         <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div className="space-y-2">
+            <div className="min-w-0 space-y-2">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge
                   variant={CLASS_STATUS_BADGE_VARIANTS[classDetail.status]}
@@ -125,7 +125,7 @@ export function ClassDetailView({
                   <Badge variant="warning">Hết chỗ</Badge>
                 )}
               </div>
-              <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+              <h2 className="break-words text-xl font-bold text-slate-900 sm:text-2xl">
                 {classDetail.code}
               </h2>
               <p className="text-sm text-slate-600">
@@ -194,18 +194,18 @@ export function ClassDetailView({
           </div>
 
           <dl className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-slate-50/70 px-4">
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Khóa học</dt>
-              <dd className="text-right text-sm font-semibold text-slate-900">
+            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <dt className="shrink-0 text-sm text-slate-500">Khóa học</dt>
+              <dd className="min-w-0 break-words text-sm font-semibold text-slate-900 sm:text-right">
                 {classDetail.course_code} · {classDetail.course_name}
                 {classDetail.course_level
                   ? ` (${classDetail.course_level} · ${classDetail.course_duration_weeks} tuần · ${formatVnd(classDetail.course_list_price)})`
                   : ''}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Giáo viên phụ trách</dt>
-              <dd className="text-right text-sm font-semibold text-slate-900">
+            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <dt className="shrink-0 text-sm text-slate-500">Giáo viên phụ trách</dt>
+              <dd className="min-w-0 break-words text-sm font-semibold text-slate-900 sm:text-right">
                 {classDetail.teacher_name ? (
                   <span>
                     {classDetail.teacher_name}
@@ -223,21 +223,21 @@ export function ClassDetailView({
                 )}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Ngày khai giảng</dt>
-              <dd className="text-sm font-semibold text-slate-900">
+            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <dt className="shrink-0 text-sm text-slate-500">Ngày khai giảng</dt>
+              <dd className="min-w-0 break-words text-sm font-semibold text-slate-900 sm:text-right">
                 {formatDateVi(classDetail.start_date)}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Lịch học</dt>
-              <dd className="text-sm font-semibold text-slate-900">
+            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <dt className="shrink-0 text-sm text-slate-500">Lịch học</dt>
+              <dd className="min-w-0 break-words text-sm font-semibold text-slate-900 sm:text-right">
                 {classDetail.schedule_text?.trim() || 'Chưa cập nhật'}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Trạng thái lớp</dt>
-              <dd className="text-right text-sm text-slate-700">
+            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <dt className="shrink-0 text-sm text-slate-500">Trạng thái lớp</dt>
+              <dd className="min-w-0 break-words text-sm text-slate-700 sm:text-right">
                 <span className="font-semibold text-slate-900">
                   {CLASS_STATUS_LABELS[classDetail.status]}
                 </span>

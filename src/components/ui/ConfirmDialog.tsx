@@ -66,7 +66,7 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/50 p-4"
       onClick={() => {
         if (!loading) {
           onCancel();
@@ -78,10 +78,10 @@ export function ConfirmDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
-        className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl"
+        className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-xl sm:p-6"
         onClick={(event) => event.stopPropagation()}
       >
-        <h3 id={titleId} className="text-lg font-bold text-slate-900">
+        <h3 id={titleId} className="break-words text-lg font-bold text-slate-900">
           {title}
         </h3>
 
@@ -98,8 +98,8 @@ export function ConfirmDialog({
                 key={item.label}
                 className="flex items-center justify-between gap-3 py-2"
               >
-                <dt className="text-slate-500">{item.label}</dt>
-                <dd className="text-right font-semibold text-slate-900">
+                <dt className="shrink-0 text-slate-500">{item.label}</dt>
+                <dd className="min-w-0 break-words text-right font-semibold text-slate-900">
                   {item.value}
                 </dd>
               </div>
