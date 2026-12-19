@@ -82,6 +82,122 @@ async function main() {
   }
   console.log('[GL-45 Live] Phần 1 (Supabase public_courses/public_open_classes & CB02) ĐẠT.');
 
+  // Phần 3 (GL-47 Live): Đối chiếu dữ liệu thật & chặn thông tin sai/ngoài view công khai
+  const courseCodes = new Set(generalContext.courses.map((c) => c.code));
+  assert.equal(courseCodes.has('IELTS-LEGACY'), false, 'public_courses không được chứa khóa ngừng hoạt động IELTS-LEGACY');
+  assert.equal(courseCodes.has('BUS-PRO'), false, 'public_courses không được chứa khóa thuộc chương trình ngừng hoạt động BUS-PRO');
+
+  const openClassCodes = new Set(generalContext.openClasses.map((cl) => cl.code));
+  for (const excludedCode of ['TOEIC-750-K01', 'COM-INT-K01', 'IELTS-LEG-K00', 'KID-MV-K00']) {
+    assert.equal(
+      openClassCodes.has(excludedCode),
+      false,
+      `public_open_classes không được chứa lớp ${excludedCode}`
+    );
+  }
+
+  const ieltsFnd = generalContext.courses.find((c) => c.code === 'IELTS-FND');
+  const ieltsFndK01 = generalContext.openClasses.find((cl) => cl.code === 'IELTS-FND-K01');
+  assert.ok(ieltsFnd && ieltsFndK01, 'Dữ liệu seed phải có IELTS-FND và IELTS-FND-K01');
+
+  const okReal = verifyAnswer(
+    {
+      status: 'answered',
+      answer: `Lớp ${ieltsFndK01.code} khai giảng ngày ${ieltsFndK01.start_date}, còn ${ieltsFndK01.remaining_seats}/${ieltsFndK01.max_students} chỗ trống, học phí ${ieltsFnd.list_price.toLocaleString('vi-VN')} đồng.`,
+    },
+    generalContext
+  );
+  assert.equal(okReal.outcome, 'answered');
+  assert.equal(okReal.suggestConsultation, false);
+
+  const badPrice = verifyAnswer(
+    {
+      status: 'answered',
+      answer: `Lớp ${ieltsFndK01.code} có học phí ưu đãi 5.400.000 đồng.`,
+    },
+    generalContext
+  );
+  assert.equal(badPrice.outcome, 'no_data');
+  assert.equal(badPrice.suggestConsultation, true);
+
+  const badDate = verifyAnswer(
+    {
+      status: 'answered',
+      answer: `Lớp ${ieltsFndK01.code} khai giảng ngày 2027-02-15.`,
+    },
+    generalContext
+  );
+  assert.equal(badDate.outcome, 'no_data');
+
+  const badClass = verifyAnswer(
+    {
+      status: 'answered',
+      answer: 'Lớp TOEIC-750-K01 đang mở tuyển sinh.',
+    },
+    generalContext
+  );
+  assert.equal(badClass.outcome, 'no_data');
+
+  const badPhone = verifyAnswer(
+    {
+      status: 'answered',
+      answer: 'Vui lòng gọi số 0912345001 để được giữ chỗ.',
+    },
+    generalContext,
+    { officialContact: { phone: '', email: '' } }
+  );
+  assert.equal(badPhone.outcome, 'no_data');
+
+  // Kiểm thử cập nhật động tức thời nếu có SUPABASE_SERVICE_ROLE_KEY (khôi phục nguyên trạng trong finally)
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  if (serviceRoleKey) {
+    const admin = createClient(supabaseUrl, serviceRoleKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    const originalPrice = ieltsFnd.list_price;
+    const tempPrice = originalPrice + 500_000;
+    try {
+      const { error: updateErr } = await admin
+        .from('courses')
+        .update({ list_price: tempPrice })
+        .eq('id', ieltsFnd.id);
+      assert.ifError(updateErr);
+
+      const refreshedContext = await loadPublicContext(
+        'Học phí khóa IELTS Foundation bao nhiêu?',
+        anon
+      );
+      const staleCheck = verifyAnswer(
+        {
+          status: 'answered',
+          answer: `Khóa ${ieltsFnd.name} có học phí ${originalPrice.toLocaleString('vi-VN')} đồng.`,
+        },
+        refreshedContext
+      );
+      assert.equal(staleCheck.outcome, 'no_data', 'Giá cũ phải bị từ chối sau khi cập nhật DB');
+
+      const freshCheck = verifyAnswer(
+        {
+          status: 'answered',
+          answer: `Khóa ${ieltsFnd.name} có học phí ${tempPrice.toLocaleString('vi-VN')} đồng.`,
+        },
+        refreshedContext
+      );
+      assert.equal(freshCheck.outcome, 'answered', 'Giá mới phải được chấp nhận ngay sau khi cập nhật DB');
+    } finally {
+      await admin
+        .from('courses')
+        .update({ list_price: originalPrice })
+        .eq('id', ieltsFnd.id);
+    }
+    console.log('[GL-47 Live] Kiểm thử đồng bộ cập nhật giá tức thời ĐẠT.');
+  } else {
+    console.log(
+      '[GL-47 Live] Bỏ qua kiểm thử cập nhật động vì thiếu SUPABASE_SERVICE_ROLE_KEY.'
+    );
+  }
+  console.log('[GL-47 Live] Đối chiếu dữ liệu thật & chặn thông tin sai (BR16) ĐẠT.');
+
   // Phần 2: Kiểm thử chéo 10 câu hỏi (S14.4) với Gemini API thật nếu có GEMINI_API_KEY
   if (!process.env.GEMINI_API_KEY?.trim()) {
     console.log(

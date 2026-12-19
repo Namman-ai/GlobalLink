@@ -18,6 +18,10 @@ export interface PublicChatContext {
   courses: PublicCourse[];
   openClasses: PublicOpenClass[];
   registrationGuide: string;
+  loadedSources?: {
+    courses: boolean;
+    openClasses: boolean;
+  };
 }
 
 export interface ContextGroupSelection {
@@ -284,5 +288,9 @@ export async function loadPublicContext(
     registrationGuide: selection.includeRegistrationGuide
       ? buildRegistrationGuide()
       : '',
+    loadedSources: {
+      courses: selection.includeCourses,
+      openClasses: selection.includeOpenClasses,
+    },
   };
 }

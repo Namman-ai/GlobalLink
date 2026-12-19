@@ -5,6 +5,14 @@ export const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 export const CONSULTATION_PATH = '/tu-van';
 export const CHATBOT_FALLBACK_MESSAGE =
   'Hiện trợ lý đang tạm thời không khả dụng. Bạn vui lòng gửi yêu cầu tư vấn tại /tu-van để nhân viên liên hệ hỗ trợ.';
+export const CHATBOT_NO_DATA_MESSAGE =
+  'Hiện trung tâm chưa có thông tin xác nhận phù hợp trong dữ liệu tuyển sinh công khai. Bạn vui lòng gửi yêu cầu tư vấn tại /tu-van để nhân viên kiểm tra và hỗ trợ chính xác.';
+export const CHATBOT_NO_DATA_CONSULTATION_SUFFIX =
+  'Bạn vui lòng gửi yêu cầu tư vấn tại /tu-van để nhân viên kiểm tra và hỗ trợ chính xác.';
+export const CHATBOT_OUT_OF_SCOPE_FALLBACK =
+  'Xin lỗi, tôi chỉ hỗ trợ tư vấn thông tin tuyển sinh, khóa học, học phí và lịch khai giảng của Trung tâm Anh ngữ Global Link. Nếu bạn cần hỗ trợ thêm, vui lòng gửi yêu cầu tư vấn tại /tu-van.';
+export const CHATBOT_REFUSED_FALLBACK =
+  'Xin lỗi, trợ lý AI không thể cung cấp dữ liệu cá nhân/nội bộ hoặc thực hiện thao tác thay nhân viên. Bạn vui lòng liên hệ bộ phận tư vấn qua /tu-van để được hỗ trợ đúng quy định.';
 
 export const CHATBOT_CONFIG = {
   maxMessageLength: 500,

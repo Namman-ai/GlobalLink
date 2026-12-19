@@ -136,6 +136,13 @@ export async function handleChatPost(
     : await callGemini(prompt, { apiKey, model });
 
   const verified = verifyAnswer(rawResponse, context);
+  if (verified.downgraded) {
+    console.warn('Chatbot verifyAnswer hạ cấp/điều chỉnh phản hồi (GL-47):', {
+      intent: context.intent,
+      outcome: verified.outcome,
+      issues: verified.issues ?? [],
+    });
+  }
   const latencyMs = Math.round(performance.now() - geminiStartedAt);
 
   const payload: ChatApiSuccessPayload = {
