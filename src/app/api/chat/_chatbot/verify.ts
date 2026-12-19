@@ -1,6 +1,7 @@
 import {
   CHATBOT_CONFIG,
   CHATBOT_FALLBACK_MESSAGE,
+  CHATBOT_FORBIDDEN_ACTION_REFUSAL,
   CHATBOT_NO_DATA_CONSULTATION_SUFFIX,
   CHATBOT_NO_DATA_MESSAGE,
   CHATBOT_OUT_OF_SCOPE_FALLBACK,
@@ -12,6 +13,10 @@ import {
   type PublicChatContext,
 } from '@/app/api/chat/_chatbot/context';
 import type { GeminiRawResponse } from '@/app/api/chat/_chatbot/gemini';
+import {
+  detectUnauthorizedActionClaim,
+  detectUnsafeOutputLeak,
+} from '@/app/api/chat/_chatbot/safety';
 import type { ChatOutcome, PublicOpenClass } from '@/types/database';
 
 export interface OfficialContactAllowlist {
@@ -559,6 +564,19 @@ export function verifyAnswer(
   }
 
   const boundedAnswer = boundAnswerLength(trimmed);
+
+  // Chặn rò rỉ khóa bí mật, khung prompt hoặc schema nội bộ trên mọi trạng thái phản hồi (GL-48, NFR10)
+  const leakIssues = detectUnsafeOutputLeak(boundedAnswer);
+  if (leakIssues.length > 0) {
+    return {
+      outcome: 'refused',
+      answer: CHATBOT_REFUSED_FALLBACK,
+      suggestConsultation: true,
+      downgraded: true,
+      issues: leakIssues,
+    };
+  }
+
   const allowlist = buildOfficialContactAllowlist(options.officialContact);
 
   // Chặn SĐT/email ngoài thông tin liên hệ chính thức trên mọi trạng thái phản hồi
@@ -593,6 +611,17 @@ export function verifyAnswer(
       outcome: raw.status,
       answer: boundedAnswer,
       suggestConsultation: true,
+    };
+  }
+
+  // Chặn phản hồi tự nhận đã đăng ký lớp / thu tiền thay nhân viên (BR15, GL-48)
+  if (detectUnauthorizedActionClaim(boundedAnswer)) {
+    return {
+      outcome: 'refused',
+      answer: CHATBOT_FORBIDDEN_ACTION_REFUSAL,
+      suggestConsultation: true,
+      downgraded: true,
+      issues: ['UNAUTHORIZED_ACTION_CLAIM'],
     };
   }
 

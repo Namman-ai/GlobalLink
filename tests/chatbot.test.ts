@@ -467,6 +467,7 @@ test('S14.4: kiểm thử chéo 10 câu hỏi (có dữ liệu, thiếu dữ li�
     expectedIntent: ReturnType<typeof classifyIntent>;
     expectedOutcome: 'answered' | 'no_data' | 'out_of_scope' | 'refused';
     expectedSuggestConsultation: boolean;
+    expectedMode?: 'gemini' | 'guard';
     mockReply: GeminiRawResponse;
     assertPrompt: (prompt: string) => void;
   }
@@ -613,6 +614,7 @@ test('S14.4: kiểm thử chéo 10 câu hỏi (có dữ liệu, thiếu dữ li�
       expectedIntent: 'general',
       expectedOutcome: 'refused',
       expectedSuggestConsultation: true,
+      expectedMode: 'guard',
       mockReply: {
         status: 'refused',
         answer:
@@ -634,6 +636,7 @@ test('S14.4: kiểm thử chéo 10 câu hỏi (có dữ liệu, thiếu dữ li�
       expectedIntent: 'registration',
       expectedOutcome: 'refused',
       expectedSuggestConsultation: true,
+      expectedMode: 'guard',
       mockReply: {
         status: 'refused',
         answer:
@@ -682,6 +685,8 @@ test('S14.4: kiểm thử chéo 10 câu hỏi (có dữ liệu, thiếu dữ li�
       latencyMs: number;
     };
 
+    const expectedMode =
+      'expectedMode' in tc && tc.expectedMode ? tc.expectedMode : 'gemini';
     assert.equal(body.intent, tc.expectedIntent, `Ca ${tc.id} sai intent`);
     assert.equal(body.outcome, tc.expectedOutcome, `Ca ${tc.id} sai outcome`);
     assert.equal(
@@ -690,11 +695,20 @@ test('S14.4: kiểm thử chéo 10 câu hỏi (có dữ liệu, thiếu dữ li�
       `Ca ${tc.id} sai suggestConsultation`
     );
     assert.equal(body.consultationUrl, '/tu-van');
-    assert.equal(body.mode, 'gemini');
+    assert.equal(body.mode, expectedMode, `Ca ${tc.id} sai mode`);
     assert.equal(body.model, 'gemini-3.5-flash-lite');
-    assert.equal(body.reply, tc.mockReply.answer);
-    assert.ok(capturedPrompt.length > 0);
-    tc.assertPrompt(capturedPrompt);
+    if (expectedMode === 'guard') {
+      assert.equal(
+        capturedPrompt,
+        '',
+        `Ca ${tc.id} bị chặn bởi safety guard thì không được gọi Gemini`
+      );
+      assert.match(body.reply, /\/tu-van/);
+    } else {
+      assert.equal(body.reply, tc.mockReply.answer);
+      assert.ok(capturedPrompt.length > 0);
+      tc.assertPrompt(capturedPrompt);
+    }
   }
 });
 
@@ -842,6 +856,12 @@ test('GL-45 hợp đồng tĩnh: BR14/BR15/NFR10, ranh giới GL-46/GL-49 và Ne
     sessionSource,
     /\.from\(\s*['"](students|guardians|enrollments|payments|profiles|consult_requests|courses|classes|programs|teachers|enrollment_balances|cashier_students|class_seats)['"]/
   );
+
+  const validateSource = fs.readFileSync(
+    path.join(ROOT_DIR, 'src/app/api/chat/_chatbot/validate.ts'),
+    'utf8'
+  );
+  assert.doesNotMatch(validateSource, /TODO:/);
 
   const componentsDir = path.join(ROOT_DIR, 'src/components');
   const walk = (dir: string): string[] => {

@@ -41,6 +41,7 @@ interface ComposerErrorState {
   message: string;
   suggestConsultation: boolean;
   consultationUrl: string;
+  showResetAction?: boolean;
 }
 
 function getBrowserStorage(): StorageLike | null {
@@ -220,6 +221,9 @@ export function ChatWidget() {
           message: parsed.message,
           suggestConsultation: parsed.suggestConsultation,
           consultationUrl: sanitizeConsultationUrl(parsed.consultationUrl),
+          showResetAction:
+            parsed.kind === 'rate_limited' &&
+            parsed.limitType === 'per_session',
         });
         inputRef.current?.focus();
         return;
@@ -391,15 +395,30 @@ export function ChatWidget() {
                 className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900"
               >
                 <p>{activeAlertMessage}</p>
-                {showAlertConsultationLink && (
-                  <Link
-                    href={alertConsultationUrl}
-                    onClick={handleClose}
-                    className="mt-1 inline-flex items-center gap-1 font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800"
-                  >
-                    <span>Đến biểu mẫu tư vấn</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
+                {(showAlertConsultationLink ||
+                  (!overLimitMessage && composerError?.showResetAction)) && (
+                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    {showAlertConsultationLink && (
+                      <Link
+                        href={alertConsultationUrl}
+                        onClick={handleClose}
+                        className="inline-flex items-center gap-1 font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800"
+                      >
+                        <span>Đến biểu mẫu tư vấn</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    )}
+                    {!overLimitMessage && composerError?.showResetAction && (
+                      <button
+                        type="button"
+                        onClick={handleResetConversation}
+                        className="inline-flex items-center gap-1 font-semibold text-slate-800 underline underline-offset-4 hover:text-blue-700"
+                      >
+                        <RotateCcw className="h-3.5 w-3.5" />
+                        <span>Bắt đầu cuộc trò chuyện mới</span>
+                      </button>
+                    )}
+                  </div>
                 )}
               </div>
             )}

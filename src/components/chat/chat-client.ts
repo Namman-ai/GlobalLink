@@ -52,6 +52,8 @@ export type DraftValidationResult =
   | { ok: true; trimmed: string }
   | { ok: false; code: 'EMPTY' | 'TOO_LONG'; message: string };
 
+export type ChatRateLimitType = 'per_minute' | 'per_session' | 'ip_rate_limit';
+
 export type ParsedChatApiResult =
   | {
       ok: true;
@@ -68,6 +70,8 @@ export type ParsedChatApiResult =
       message: string;
       suggestConsultation: boolean;
       consultationUrl?: string;
+      retryAfterSeconds?: number;
+      limitType?: ChatRateLimitType;
     };
 
 export interface ClassifiedChatFetchError {
@@ -401,12 +405,36 @@ export function parseChatApiResponse(
       payload && typeof payload.error === 'string' && payload.error.trim()
         ? payload.error.trim()
         : 'Bạn đang gửi tin quá nhanh. Vui lòng đợi một chút rồi gửi lại.';
+    const suggestConsultation =
+      typeof payload?.suggestConsultation === 'boolean'
+        ? payload.suggestConsultation
+        : false;
+    const rawRetryAfter = payload?.retryAfterSeconds;
+    const retryAfterSeconds =
+      typeof rawRetryAfter === 'number' &&
+      Number.isFinite(rawRetryAfter) &&
+      rawRetryAfter > 0
+        ? Math.ceil(rawRetryAfter)
+        : undefined;
+    const rawLimitType = payload?.limitType;
+    const limitType: ChatRateLimitType | undefined =
+      rawLimitType === 'per_minute' ||
+      rawLimitType === 'per_session' ||
+      rawLimitType === 'ip_rate_limit'
+        ? rawLimitType
+        : undefined;
+
     return {
       ok: false,
       kind: 'rate_limited',
       preserveDraft: true,
       message: serverError,
-      suggestConsultation: false,
+      suggestConsultation,
+      ...(suggestConsultation
+        ? { consultationUrl: sanitizeConsultationUrl(payload?.consultationUrl) }
+        : {}),
+      ...(retryAfterSeconds !== undefined ? { retryAfterSeconds } : {}),
+      ...(limitType !== undefined ? { limitType } : {}),
     };
   }
 

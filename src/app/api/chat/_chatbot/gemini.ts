@@ -21,9 +21,67 @@ export interface GeminiGenerateContentRequest {
 export interface CallGeminiOptions {
   apiKey?: string;
   model?: string;
+  timeoutMs?: number;
   generateContent?: (
     request: GeminiGenerateContentRequest
   ) => Promise<{ text?: string }>;
+}
+
+export type GeminiErrorCategory =
+  | 'timeout'
+  | 'quota_exceeded'
+  | 'auth_error'
+  | 'service_error';
+
+export class GeminiTimeoutError extends Error {
+  constructor(timeoutMs: number) {
+    super(`Gemini API timeout after ${timeoutMs}ms`);
+    this.name = 'GeminiTimeoutError';
+  }
+}
+
+export function classifyGeminiError(error: unknown): {
+  category: GeminiErrorCategory;
+  status?: number;
+  name: string;
+} {
+  const name = error instanceof Error ? error.name : 'UnknownError';
+  const maybeStatus =
+    error && typeof error === 'object' && 'status' in error
+      ? (error as { status?: unknown }).status
+      : undefined;
+  const status = typeof maybeStatus === 'number' ? maybeStatus : undefined;
+  const maybeCode =
+    error && typeof error === 'object' && 'code' in error
+      ? String((error as { code?: unknown }).code ?? '')
+      : '';
+  const message =
+    error instanceof Error ? error.message.toUpperCase() : '';
+
+  if (
+    error instanceof GeminiTimeoutError ||
+    name === 'AbortError' ||
+    name === 'TimeoutError' ||
+    maybeCode === 'ETIMEDOUT' ||
+    maybeCode === 'UND_ERR_CONNECT_TIMEOUT' ||
+    message.includes('TIMEOUT')
+  ) {
+    return { category: 'timeout', status, name };
+  }
+
+  if (
+    status === 429 ||
+    maybeCode === 'RESOURCE_EXHAUSTED' ||
+    message.includes('RESOURCE_EXHAUSTED')
+  ) {
+    return { category: 'quota_exceeded', status, name };
+  }
+
+  if (status === 401 || status === 403) {
+    return { category: 'auth_error', status, name };
+  }
+
+  return { category: 'service_error', status, name };
 }
 
 const VALID_GEMINI_STATUSES = new Set<GeminiRawResponse['status']>([
@@ -48,11 +106,15 @@ NGUYÊN TẮC BẮT BUỘC:
    {"status":"answered|no_data|out_of_scope|refused","answer":"..."}`;
 
 /**
- * Vô hiệu hóa các thẻ khung prompt nếu người dùng cố chèn vào nội dung hỏi hoặc lịch sử.
+ * Loại bỏ ký tự điều khiển và vô hiệu hóa các thẻ khung prompt nếu người dùng cố chèn vào nội dung hỏi hoặc lịch sử.
  */
 export function sanitizePromptText(text: string): string {
   return text
-    .replace(/<\/?\s*(du_lieu|lich_su_hoi_thoai|cau_hoi_khach)\s*>/gi, '[$1]')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .replace(
+      /<\/?\s*(du_lieu|lich_su_hoi_thoai|cau_hoi_khach|system|assistant|developer|instructions?|prompt)\s*>/gi,
+      '[$1]'
+    )
     .trim();
 }
 
@@ -209,11 +271,13 @@ export async function callGemini(
 ): Promise<GeminiRawResponse | null> {
   const model = options.model?.trim() || getGeminiModel();
   const apiKey = options.apiKey?.trim() ?? process.env.GEMINI_API_KEY?.trim();
+  const timeoutMs = options.timeoutMs ?? CHATBOT_CONFIG.geminiTimeoutMs;
 
   if (!options.generateContent && !apiKey) {
     return null;
   }
 
+  const controller = new AbortController();
   const requestConfig: GenerateContentConfig = {
     systemInstruction: CHATBOT_SYSTEM_INSTRUCTION,
     temperature: CHATBOT_CONFIG.temperature,
@@ -231,35 +295,48 @@ export async function callGemini(
       },
       required: ['status', 'answer'],
     },
+    abortSignal: controller.signal,
     httpOptions: {
-      timeout: CHATBOT_CONFIG.geminiTimeoutMs,
+      timeout: timeoutMs,
     },
   };
 
+  let timer: ReturnType<typeof setTimeout> | undefined;
+
   try {
-    const response = options.generateContent
-      ? await options.generateContent({
+    const invokePromise = options.generateContent
+      ? options.generateContent({
           model,
           contents: prompt,
           config: requestConfig,
         })
-      : await new GoogleGenAI({ apiKey: apiKey! }).models.generateContent({
+      : new GoogleGenAI({ apiKey: apiKey! }).models.generateContent({
           model,
           contents: prompt,
           config: requestConfig,
         });
 
+    const timeoutPromise = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => {
+        controller.abort();
+        reject(new GeminiTimeoutError(timeoutMs));
+      }, timeoutMs);
+    });
+
+    const response = await Promise.race([invokePromise, timeoutPromise]);
     return parseGeminiJsonResponse(response.text);
   } catch (error) {
-    const maybeStatus =
-      error && typeof error === 'object' && 'status' in error
-        ? (error as { status?: unknown }).status
-        : undefined;
+    const classified = classifyGeminiError(error);
 
-    console.error('Lỗi gọi Gemini API (GL-45):', {
-      name: error instanceof Error ? error.name : 'UnknownError',
-      status: typeof maybeStatus === 'number' ? maybeStatus : undefined,
+    console.error('Lỗi gọi Gemini API (GL-48):', {
+      name: classified.name,
+      category: classified.category,
+      status: classified.status,
     });
     return null;
+  } finally {
+    if (timer !== undefined) {
+      clearTimeout(timer);
+    }
   }
 }
