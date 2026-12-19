@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "seed": "node scripts/seed.mjs",
-    "test": "node --import ./tests/register-alias.mjs --test tests/enrollments.test.ts tests/enrollments-ui.test.ts tests/payments.test.ts tests/balances.test.ts tests/auth-rls.test.ts tests/seed.test.ts tests/auth-login.test.ts tests/dashboard-shell.test.ts tests/catalog.test.ts tests/teachers.test.ts tests/classes.test.ts tests/students.test.ts tests/guardians.test.ts tests/consultations.test.ts tests/chatbot.test.ts tests/chat-widget.test.ts"
+    "test": "node --import ./tests/register-alias.mjs --test tests/enrollments.test.ts tests/enrollments-ui.test.ts tests/payments.test.ts tests/balances.test.ts tests/auth-rls.test.ts tests/seed.test.ts tests/auth-login.test.ts tests/dashboard-shell.test.ts tests/accounts.test.ts tests/catalog.test.ts tests/teachers.test.ts tests/classes.test.ts tests/students.test.ts tests/guardians.test.ts tests/consultations.test.ts tests/chatbot.test.ts tests/chat-widget.test.ts"
   },
   "dependencies": {
     "@google/genai": "^3.9.0",
