@@ -42,8 +42,17 @@ async function main() {
     return;
   }
 
-  const { createPublicConsultation, validateCreateConsultationPayload } =
-    await import('../src/services/consultations.service.ts');
+  const {
+    ConsultationServiceError,
+    createPublicConsultation,
+    getConsultationById,
+    listConsultations,
+    updateConsultation,
+    validateCreateConsultationPayload,
+  } = await import('../src/services/consultations.service.ts');
+  const { DEFAULT_SEED_PASSWORD, SEED_ACCOUNTS } = await import(
+    '../scripts/seed-data.mjs'
+  );
 
   const anon = createClient(supabaseUrl, anonKey, {
     auth: { persistSession: false, autoRefreshToken: false },
@@ -148,6 +157,165 @@ async function main() {
     assert.equal(hpRows?.length ?? 0, 0);
 
     console.log('[GL-50 Live] Toàn bộ kiểm thử live GL-50 trên Supabase ĐẠT.');
+
+    // 5. Kiểm thử live GL-51 (S20): phân quyền, cập nhật trạng thái/ghi chú & khóa lạc quan
+    async function signInSeedRole(role) {
+      const seedAccount = SEED_ACCOUNTS.find((a) => a.role === role);
+      if (!seedAccount) {
+        return null;
+      }
+      const client = createClient(supabaseUrl, anonKey, {
+        auth: { persistSession: false, autoRefreshToken: false },
+      });
+      const { data, error } = await client.auth.signInWithPassword({
+        email: seedAccount.email,
+        password: process.env.SEED_DEFAULT_PASSWORD || DEFAULT_SEED_PASSWORD,
+      });
+      if (error || !data.user) {
+        return null;
+      }
+      const { data: profile } = await client
+        .from('profiles')
+        .select('id, full_name, role, is_active')
+        .eq('id', data.user.id)
+        .maybeSingle();
+      if (!profile) {
+        return null;
+      }
+      return {
+        client,
+        actor: {
+          id: profile.id,
+          role: profile.role,
+          fullName: profile.full_name,
+          isActive: profile.is_active === true,
+        },
+      };
+    }
+
+    const advisorSession = await signInSeedRole('advisor');
+    const adminSession = await signInSeedRole('admin');
+    const academicSession = await signInSeedRole('academic');
+    const cashierSession = await signInSeedRole('cashier');
+
+    if (!advisorSession || !adminSession || !academicSession || !cashierSession) {
+      console.log(
+        '[GL-51 Live] Bỏ qua phần kiểm thử phiên nội bộ vì thiếu tài khoản mẫu (chạy npm run seed trước).'
+      );
+      return;
+    }
+
+    // 5a. Advisor xem danh sách, chi tiết và cập nhật qua 4 trạng thái
+    const advisorList = await listConsultations(
+      advisorSession.client,
+      advisorSession.actor,
+      { page: 1, pageSize: 50, search: testName }
+    );
+    assert.equal(advisorList.items.length, 1);
+    assert.equal(advisorList.items[0].id, saved.id);
+
+    const initialDetail = await getConsultationById(
+      advisorSession.client,
+      advisorSession.actor,
+      saved.id
+    );
+    const staleTimestamp = initialDetail.updated_at;
+
+    const processingRes = await updateConsultation(
+      advisorSession.client,
+      advisorSession.actor,
+      saved.id,
+      {
+        status: 'processing',
+        staffNote: 'Đã liên hệ khách qua điện thoại.',
+        expectedUpdatedAt: staleTimestamp,
+      }
+    );
+    assert.equal(processingRes.status, 'processing');
+    assert.equal(processingRes.handled_by, advisorSession.actor.id);
+    assert.ok(processingRes.handled_at);
+
+    // Kiểm tra khóa lạc quan với updated_at cũ
+    await assert.rejects(
+      () =>
+        updateConsultation(
+          advisorSession.client,
+          advisorSession.actor,
+          saved.id,
+          {
+            status: 'done',
+            expectedUpdatedAt: staleTimestamp,
+          }
+        ),
+      (err) => err instanceof ConsultationServiceError && err.code === 'CONFLICT'
+    );
+
+    const doneRes = await updateConsultation(
+      advisorSession.client,
+      advisorSession.actor,
+      saved.id,
+      {
+        status: 'done',
+        staffNote: 'Đã gửi lịch khai giảng và học phí.',
+        expectedUpdatedAt: processingRes.updated_at,
+      }
+    );
+    assert.equal(doneRes.status, 'done');
+
+    const closedRes = await updateConsultation(
+      advisorSession.client,
+      advisorSession.actor,
+      saved.id,
+      {
+        status: 'closed',
+        expectedUpdatedAt: doneRes.updated_at,
+      }
+    );
+    assert.equal(closedRes.status, 'closed');
+
+    // 5b. Admin chỉ xem được (thấy tên người xử lý), bị chặn cập nhật ở service và RLS (AU06, TC25)
+    const adminDetail = await getConsultationById(
+      adminSession.client,
+      adminSession.actor,
+      saved.id
+    );
+    assert.equal(adminDetail.status, 'closed');
+    assert.equal(adminDetail.handled_by_name, advisorSession.actor.fullName);
+
+    await assert.rejects(
+      () =>
+        updateConsultation(adminSession.client, adminSession.actor, saved.id, {
+          status: 'processing',
+        }),
+      (err) => err instanceof ConsultationServiceError && err.code === 'FORBIDDEN'
+    );
+
+    const adminDirectUpdate = await adminSession.client
+      .from('consult_requests')
+      .update({ status: 'processing' })
+      .eq('id', saved.id)
+      .select('id');
+    assert.equal(adminDirectUpdate.data?.length ?? 0, 0);
+
+    // 5c. Academic và Cashier bị chặn ở service và RLS (TC25)
+    for (const deniedSession of [academicSession, cashierSession]) {
+      await assert.rejects(
+        () =>
+          listConsultations(deniedSession.client, deniedSession.actor, {
+            page: 1,
+            pageSize: 10,
+          }),
+        (err) =>
+          err instanceof ConsultationServiceError && err.code === 'FORBIDDEN'
+      );
+      const rlsRead = await deniedSession.client
+        .from('consult_requests')
+        .select('id')
+        .eq('id', saved.id);
+      assert.equal(rlsRead.data?.length ?? 0, 0);
+    }
+
+    console.log('[GL-51 Live] Toàn bộ kiểm thử live GL-51 trên Supabase ĐẠT.');
   } finally {
     if (createdIds.length > 0) {
       await admin.from('consult_requests').delete().in('id', createdIds);

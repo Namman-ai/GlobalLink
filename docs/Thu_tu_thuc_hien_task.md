@@ -8,7 +8,7 @@ Tài liệu này tổng hợp hiện trạng dự án và đề xuất **thứ t
 
 Trong tổng số **43 ticket** của toàn bộ backlog (`GL-28` đến `GL-70`):
 
-- **Đã hoàn tất (25/40 ticket trong Sprint):**
+- **Đã hoàn tất (26/40 ticket trong Sprint):**
   - **Tài liệu (E8):** `GL-61` ([S25] Tài liệu yêu cầu), `GL-62` ([S26] Đặc tả Use Case, Activity, Sequence), `GL-63` ([S27] Thiết kế dữ liệu, phân quyền, kiến trúc), `GL-64` ([S28] Wireframe giao diện).
   - **Kỹ thuật:**
     - `GL-28` ([T01] Khởi tạo hạ tầng dự án – Next.js, TypeScript, Tailwind, Supabase).
@@ -31,13 +31,14 @@ Trong tổng số **43 ticket** của toàn bộ backlog (`GL-28` đến `GL-70`
     - `GL-45` ([S14] Chatbot API hỏi đáp bằng Gemini – hoàn thiện kiểm tra đầu vào (`1..500` ký tự, `sessionId` UUID, `recentHistory`) trong `src/app/api/chat/_chatbot/validate.ts`; phân loại câu hỏi theo chủ đề và truy vấn chỉ hai view công khai `public_courses` & `public_open_classes` qua `createPublicClient()` (`anon`) trong `_chatbot/context.ts`; system prompt tiếng Việt chuẩn BR14/BR15/BR16/UC10, dựng `<du_lieu>`/`<lich_su_hoi_thoai>`/`<cau_hoi_khach>` chống thoát thẻ và gọi `@google/genai` (`gemini-3.5-flash-lite`, `temperature: 0.2`, `timeout: 10s`, JSON schema 4 trạng thái `answered`/`no_data`/`out_of_scope`/`refused`) trong `_chatbot/gemini.ts`; kiểm tra fallback/độ dài trong `_chatbot/verify.ts` và điều phối qua `_chatbot/handler.ts` + `POST /api/chat` (`Cache-Control: no-store`); giữ nguyên `session.ts` cho `GL-49` và `ChatWidget.tsx` cho `GL-46`; đã chạy đạt unit test `tests/chatbot.test.ts` kèm bộ 10 câu hỏi chéo `S14.4` (78/78 toàn suite), `lint`, `tsc --noEmit`, `next build` (32/32 route) và bổ sung kịch bản `tests/chatbot-live-integration.mjs`).
     - `GL-46` ([S15] Khung chat trên giao diện – tách mô-đun logic client thuần túy `src/components/chat/chat-client.ts` (quản lý `sessionId` UUID v4 & lưu hội thoại `localStorage` hết hạn sau 30 ngày theo BR18, kiểm tra độ dài 1–500 ký tự A6, gửi `recentHistory` tối đa 4 lượt gần nhất chuẩn hóa cho `GL-45`, xử lý đủ 4 trạng thái phản hồi `answered`/`no_data`/`out_of_scope`/`refused` + `fallback_error`, phân loại lỗi `400`/`429`/`5xx`/timeout/mạng và giữ nguyên nội dung đang soạn khi gửi lỗi); nâng cấp `src/components/chat/ChatWidget.tsx` bám wireframe Figma `M00 / Tư vấn AI` trên hệ màu `blue-600`/`slate`, hiển thị cố định thông báo lưu hội thoại 30 ngày & không nhập thông tin cá nhân trước khi chat (BR18), liên kết nhanh `Liên hệ nhân viên →` / `Đến biểu mẫu tư vấn →` sang `/tu-van`, nút tạo cuộc trò chuyện mới và bố cục responsive NFR09 trên `/` và `/tu-van`; giữ nguyên `session.ts` cho `GL-49`; đã chạy đạt unit test `tests/chat-widget.test.ts` (86/86 toàn suite), `lint`, `tsc --noEmit`, `next build`).
     - `GL-50` ([S19] Biểu mẫu gửi yêu cầu tư vấn – hoàn thiện `src/services/consultations.service.ts` với kiểm tra đầu vào hai chế độ biểu mẫu/API, bắt buộc `consent = true` theo BR18, trường ẩn chống bot `honeypot`, giới hạn tần suất theo IP và ánh xạ lỗi DB không lộ quyền `service_role`; hoàn thiện `POST /api/consultations` dùng `createPublicClient()` (`anon`) giữ nguyên `GET` cho `GL-51`; hoàn thiện trang công khai `/tu-van` (`src/app/tu-van/page.tsx`) và `src/components/consultations/PublicConsultationForm.tsx` bám wireframe Figma `M00 / Liên hệ tư vấn` kèm đủ 4 trạng thái gửi/thành công/lỗi/quá thời gian chờ; đã chạy đạt unit test `tests/consultations.test.ts` (64/64 toàn suite), `lint`, `tsc --noEmit`, `next build` (32/32 route) và kiểm thử live trên Supabase local qua `npx -y supabase db reset`, `npm run seed`, `tests/consultations-live-integration.mjs` và hồi quy `tests/rls-live-integration.mjs`).
+    - `GL-51` ([S20] Xử lý yêu cầu tư vấn – mở rộng `src/services/consultations.service.ts` (`CONSULTATIONS_SERVICE_STATUS = 'ready'`, giữ nguyên toàn bộ luồng công khai `GL-50` và không dùng `createAdminClient`) với `listConsultations`, `getConsultationById`, `updateConsultation`, chuẩn hóa mã `YC-XXXXXXXX`, thống kê theo 4 trạng thái, tìm kiếm/lọc/phân trang, tra cứu tên người xử lý từ `profiles` an toàn theo RLS, phân quyền `advisor` (xem/cập nhật) vs `admin` (chỉ xem, chặn ở service & RLS theo BR17/AU06) và khóa lạc quan `expectedUpdatedAt` (`409 CONFLICT`); hoàn thiện `GET /api/consultations` và `GET`/`PATCH /api/consultations/[id]` (`Cache-Control: no-store`, không có `DELETE`, giữ nguyên `POST` công khai); hoàn thiện giao diện `/consultations` tại `src/components/consultations/*` (`ConsultationsWorkspace`, `ConsultationDetailView`, `format.ts`) bám wireframe Figma `M09` (tổng quan trạng thái, tìm kiếm/lọc/phân trang, xử lý giữ bộ lọc & quay về trang còn dữ liệu, xung đột đồng thời kèm sao chép ghi chú & tải lại, giữ bản nháp khi lỗi lưu, cảnh báo bỏ thay đổi chưa lưu, chế độ chỉ xem cho Admin và liên kết `Tra cứu lớp còn chỗ →`); đã cập nhật `tests/auth-rls.test.ts`, mở rộng `tests/consultations.test.ts` (129/129 toàn suite đạt), `lint`, `tsc --noEmit`, `next build` (32/32 route) và kiểm thử live trên Supabase local qua `tests/consultations-live-integration.mjs` (`GL-50 Live` & `GL-51 Live`) cùng hồi quy `tests/rls-live-integration.mjs`).
     - `GL-52` ([T08] Tài khoản mẫu và dữ liệu mẫu – `scripts/seed-data.mjs`, `scripts/seed.mjs`, `supabase/seed.sql` và kiểm thử `tests/seed.test.ts` / `tests/seed-live-integration.mjs` tạo idempotent 4 tài khoản mẫu `admin`, `academic`, `advisor`, `cashier` và dữ liệu mẫu đầy đủ nghiệp vụ; đã kiểm thử unit & live trên Supabase local qua `supabase db reset`, `npm run seed` 2 lần và `tests/seed-live-integration.mjs`).
-- **Chưa triển khai (15 ticket trong Sprint 2 + 3 ticket Backlog P2):**
-  - Các service, API route và giao diện nghiệp vụ (`consultations` phần xử lý nội bộ `GL-51`) hiện mới là placeholder/scaffold (các route API nội bộ đã có sẵn guard `401`/`403` và khung giao diện dashboard đã nối phiên thật từ `GL-33`); phần chatbot còn lại gồm đối chiếu dữ liệu thật ở `_chatbot/verify.ts` (`GL-47`), lưu hội thoại 30 ngày ở `_chatbot/session.ts` (`GL-49`) và rate-limit/an toàn nâng cao (`GL-48`).
+- **Chưa triển khai (14 ticket trong Sprint 2 + 3 ticket Backlog P2):**
+  - Toàn bộ luồng nghiệp vụ nội bộ và công khai đã hoàn tất; phần còn lại là hoàn thiện chatbot Sprint 2 gồm đối chiếu dữ liệu thật ở `_chatbot/verify.ts` (`GL-47`), lưu hội thoại 30 ngày ở `_chatbot/session.ts` (`GL-49`), rate-limit/an toàn nâng cao (`GL-48`) và nhóm kiểm thử/triển khai/báo cáo (`GL-53`–`GL-60`, `GL-65`–`GL-67`).
 
 ---
 
-## 2. Thứ tự thực hiện chi tiết (15 ticket còn lại)
+## 2. Thứ tự thực hiện chi tiết (14 ticket còn lại)
 
 ### Giai đoạn 1 — Nền tảng mở khóa (Đã hoàn tất)
 
@@ -65,14 +66,13 @@ Trong tổng số **43 ticket** của toàn bộ backlog (`GL-28` đến `GL-70`
 
 ### Giai đoạn 3 — Thu học phí, Quản trị P1 & Hoàn thiện Chatbot (Đầu Sprint 2)
 
-*Mục tiêu: Hoàn thành các chức năng quản trị P1 và gia cố an toàn/lưu trữ cho chatbot. (`GL-31`, `GL-41`, `GL-42` đã hoàn tất — toàn bộ luồng nghiệp vụ P0 và quản trị tài khoản đã sẵn sàng).*
+*Mục tiêu: Hoàn thành các chức năng quản trị P1 và gia cố an toàn/lưu trữ cho chatbot. (`GL-31`, `GL-41`, `GL-42`, `GL-51` đã hoàn tất — toàn bộ luồng nghiệp vụ P0, quản trị tài khoản và xử lý yêu cầu tư vấn đã sẵn sàng).*
 
 | Thứ tự | Mã Jira | Mã tạm | Tên task | Sprint | Phụ trách | Phụ thuộc | Ghi chú triển khai |
 | :---: | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
-| 1 | `GL-51` | `S20` | [S20] Xử lý yêu cầu tư vấn | S2 | Huyền (`S20.1`), Đạt (`S20.2`) | `GL-50`, `GL-33` (đã xong) | `S20.1` [BE] GET/PATCH `/api/consultations*` (Tư vấn cập nhật trạng thái & `staff_note`; Admin chỉ xem); `S20.2` [FE] `/consultations`. |
-| 2 | `GL-47` | `S16` | [S16] Chatbot với dữ liệu thật và xử lý thiếu dữ liệu | S2 | Nhật | `GL-45`, `GL-36` (đã xong) | Hoàn thiện `_chatbot/verify.ts` đối chiếu câu trả lời với dữ liệu thật, xử lý khi thiếu dữ liệu theo BR16 (nêu rõ chưa có thông tin xác nhận và gợi ý gửi yêu cầu tư vấn). |
-| 3 | `GL-49` | `S18` | [S18] Lưu hội thoại và xóa sau 30 ngày | S2 | Huyền | `GL-45`, `GL-46` (đã xong) | Hoàn thiện `_chatbot/session.ts` (`chat_sessions`, `chat_messages`) và cơ chế xóa tự động các phiên quá hạn `expires_at <= now()`. **Nên làm trước hoặc cùng lúc `GL-48`**. |
-| 4 | `GL-48` | `S17` | [S17] Giới hạn tần suất, xử lý lỗi và an toàn chatbot | S2 | Nhật | `GL-47`, `GL-49` | Nối `_chatbot/validate.ts` với `_chatbot/session.ts` để rate-limit; hoàn thiện timeout/fallback khi Gemini lỗi và chặn prompt injection/câu hỏi dữ liệu cá nhân (BR15, NFR10). |
+| 1 | `GL-47` | `S16` | [S16] Chatbot với dữ liệu thật và xử lý thiếu dữ liệu | S2 | Nhật | `GL-45`, `GL-36` (đã xong) | Hoàn thiện `_chatbot/verify.ts` đối chiếu câu trả lời với dữ liệu thật, xử lý khi thiếu dữ liệu theo BR16 (nêu rõ chưa có thông tin xác nhận và gợi ý gửi yêu cầu tư vấn). |
+| 2 | `GL-49` | `S18` | [S18] Lưu hội thoại và xóa sau 30 ngày | S2 | Huyền | `GL-45`, `GL-46` (đã xong) | Hoàn thiện `_chatbot/session.ts` (`chat_sessions`, `chat_messages`) và cơ chế xóa tự động các phiên quá hạn `expires_at <= now()`. **Nên làm trước hoặc cùng lúc `GL-48`**. |
+| 3 | `GL-48` | `S17` | [S17] Giới hạn tần suất, xử lý lỗi và an toàn chatbot | S2 | Nhật | `GL-47`, `GL-49` | Nối `_chatbot/validate.ts` với `_chatbot/session.ts` để rate-limit; hoàn thiện timeout/fallback khi Gemini lỗi và chặn prompt injection/câu hỏi dữ liệu cá nhân (BR15, NFR10). |
 
 ---
 
@@ -82,12 +82,12 @@ Trong tổng số **43 ticket** của toàn bộ backlog (`GL-28` đến `GL-70`
 
 | Thứ tự | Mã Jira | Mã tạm | Tên task | Sprint | Phụ trách | Phụ thuộc | Ghi chú triển khai |
 | :---: | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
-| 5 | `GL-53` | `T09` | [T09] Unit test công thức và trạng thái lớp | S2 | Huyền | `GL-36`, `GL-41`, `GL-42` (đã xong) | Viết unit test công thức học phí/công nợ và bổ sung phần còn lại của quy tắc trạng thái lớp (quy tắc chuyển trạng thái lớp đã có unit test ở `tests/classes.test.ts` thuộc `GL-36`, `S09.4` TC12 tranh chỗ cuối cùng đã kiểm thử live đạt ở `GL-39`/`GL-30`). |
-| 6 | `GL-54` | `T10` | [T10] Đo hiệu năng màn hình danh sách | S2 | Huyền | Giai đoạn 2–3 | Đo thời gian phản hồi các màn hình danh sách với dữ liệu mẫu (mục tiêu NFR05 < 3 giây), ghi lại môi trường đo và số liệu thực tế. |
-| 7 | `GL-55` | `T11` | [T11] Kiểm tra màn hình nhỏ và trình duyệt | S2 | Đạt | Giai đoạn 2–3 | Kiểm tra bố cục responsive trên màn hình nhỏ và các trình duyệt phổ biến (NFR09). |
-| 8 | `GL-57` | `S21` | [S21] Kiểm thử hệ thống P0 (TC01–TC18) | S2 | Phụng, Nhật, Đạt | `GL-53` | Chạy lần lượt: `S21.1` lập test plan (Nhật) → `S21.2` chạy TC01–TC07 theo từng vai trò (Đạt) → `S21.3` chạy TC08–TC18 (Phụng) → `S21.4` tổng hợp lỗi, tạo Bug cho TC Fail, re-test sau khi sửa (Phụng). |
-| 9 | `GL-58` | `S22` | [S22] Kiểm thử chatbot và bảo mật (TC19–TC27) | S2 | Nhật | `GL-47`, `GL-48`, `GL-49` | Song song `GL-57`: kiểm thử độ chính xác dữ liệu chatbot, từ chối ngoài phạm vi, fallback lỗi, bảo mật quyền truy cập bảng nội bộ (`CB01`–`CB03`). |
-| 10 | `GL-59` | `S23` | [S23] Triển khai bản ổn định trên Vercel | S2 | Phụng | `GL-57`, `GL-58` | Deploy bản đã qua kiểm thử lên Vercel; cấu hình đầy đủ biến môi trường phía server (nhấn mạnh `GEMINI_MODEL=gemini-3.5-flash-lite`). |
+| 4 | `GL-53` | `T09` | [T09] Unit test công thức và trạng thái lớp | S2 | Huyền | `GL-36`, `GL-41`, `GL-42` (đã xong) | Viết unit test công thức học phí/công nợ và bổ sung phần còn lại của quy tắc trạng thái lớp (quy tắc chuyển trạng thái lớp đã có unit test ở `tests/classes.test.ts` thuộc `GL-36`, `S09.4` TC12 tranh chỗ cuối cùng đã kiểm thử live đạt ở `GL-39`/`GL-30`). |
+| 5 | `GL-54` | `T10` | [T10] Đo hiệu năng màn hình danh sách | S2 | Huyền | Giai đoạn 2–3 | Đo thời gian phản hồi các màn hình danh sách với dữ liệu mẫu (mục tiêu NFR05 < 3 giây), ghi lại môi trường đo và số liệu thực tế. |
+| 6 | `GL-55` | `T11` | [T11] Kiểm tra màn hình nhỏ và trình duyệt | S2 | Đạt | Giai đoạn 2–3 | Kiểm tra bố cục responsive trên màn hình nhỏ và các trình duyệt phổ biến (NFR09). |
+| 7 | `GL-57` | `S21` | [S21] Kiểm thử hệ thống P0 (TC01–TC18) | S2 | Phụng, Nhật, Đạt | `GL-53` | Chạy lần lượt: `S21.1` lập test plan (Nhật) → `S21.2` chạy TC01–TC07 theo từng vai trò (Đạt) → `S21.3` chạy TC08–TC18 (Phụng) → `S21.4` tổng hợp lỗi, tạo Bug cho TC Fail, re-test sau khi sửa (Phụng). |
+| 8 | `GL-58` | `S22` | [S22] Kiểm thử chatbot và bảo mật (TC19–TC27) | S2 | Nhật | `GL-47`, `GL-48`, `GL-49` | Song song `GL-57`: kiểm thử độ chính xác dữ liệu chatbot, từ chối ngoài phạm vi, fallback lỗi, bảo mật quyền truy cập bảng nội bộ (`CB01`–`CB03`). |
+| 9 | `GL-59` | `S23` | [S23] Triển khai bản ổn định trên Vercel | S2 | Phụng | `GL-57`, `GL-58` | Deploy bản đã qua kiểm thử lên Vercel; cấu hình đầy đủ biến môi trường phía server (nhấn mạnh `GEMINI_MODEL=gemini-3.5-flash-lite`). |
 
 ---
 
@@ -97,11 +97,11 @@ Trong tổng số **43 ticket** của toàn bộ backlog (`GL-28` đến `GL-70`
 
 | Thứ tự | Mã Jira | Mã tạm | Tên task | Sprint | Phụ trách | Phụ thuộc | Ghi chú triển khai |
 | :---: | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
-| 11 | `GL-65` | `S29` | [S29] Báo cáo đồ án và bảng truy vết | S2 | Huyền (kèm `S09.5`: Phụng) | `GL-54`, `GL-57`, `GL-58` | Hoàn thiện báo cáo, bảng truy vết FR/BR/NFR–Test, điền số liệu đo NFR05; thực hiện `S09.5` cập nhật đặc tả UC07 và Sequence đăng ký cho khớp mã nguồn. |
-| 12 | `GL-66` | `S30` | [S30] Slide thuyết trình | S2 | Nhật | `GL-59`, `GL-65` | Tổng hợp nội dung kiến trúc, nghiệp vụ lõi, AI chatbot và kết quả kiểm thử vào slide bảo vệ. |
-| 13 | `GL-56` | `T12` | [T12] Rà soát bí mật trước khi nộp | S2 | Phụng | `GL-59` | Quét toàn repo bảo đảm không lộ `GEMINI_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`; kiểm tra `.env.example` và hoàn thiện `README.md` (NFR08). |
-| 14 | `GL-67` | `S31` | [S31] Minh chứng quản lý dự án | S2 | Huyền | `GL-59` | Chụp/trích xuất minh chứng Jira, Pull Request, lịch sử commit và test log. |
-| 15 | `GL-60` | `S24` | [S24] Chuẩn bị demo | S2 | Phụng | `GL-59`, `GL-56` | Chuẩn bị kịch bản demo luồng P0 (4 vai trò nội bộ + khách hỏi chatbot + gửi tư vấn) trên bản deploy ổn định. |
+| 10 | `GL-65` | `S29` | [S29] Báo cáo đồ án và bảng truy vết | S2 | Huyền (kèm `S09.5`: Phụng) | `GL-54`, `GL-57`, `GL-58` | Hoàn thiện báo cáo, bảng truy vết FR/BR/NFR–Test, điền số liệu đo NFR05; thực hiện `S09.5` cập nhật đặc tả UC07 và Sequence đăng ký cho khớp mã nguồn. |
+| 11 | `GL-66` | `S30` | [S30] Slide thuyết trình | S2 | Nhật | `GL-59`, `GL-65` | Tổng hợp nội dung kiến trúc, nghiệp vụ lõi, AI chatbot và kết quả kiểm thử vào slide bảo vệ. |
+| 12 | `GL-56` | `T12` | [T12] Rà soát bí mật trước khi nộp | S2 | Phụng | `GL-59` | Quét toàn repo bảo đảm không lộ `GEMINI_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`; kiểm tra `.env.example` và hoàn thiện `README.md` (NFR08). |
+| 13 | `GL-67` | `S31` | [S31] Minh chứng quản lý dự án | S2 | Huyền | `GL-59` | Chụp/trích xuất minh chứng Jira, Pull Request, lịch sử commit và test log. |
+| 14 | `GL-60` | `S24` | [S24] Chuẩn bị demo | S2 | Phụng | `GL-59`, `GL-56` | Chuẩn bị kịch bản demo luồng P0 (4 vai trò nội bộ + khách hỏi chatbot + gửi tư vấn) trên bản deploy ổn định. |
 
 ---
 
@@ -123,4 +123,4 @@ Trong tổng số **43 ticket** của toàn bộ backlog (`GL-28` đến `GL-70`
 2. **Cấu hình model Gemini (`GL-43`, `GL-45` → `GL-59`):** `GL-43` và `GL-45` đã đặt mặc định `gemini-3.5-flash-lite` trong `src/app/api/chat/_chatbot/config.ts`; khi cấu hình biến môi trường ở local và Vercel (`GL-59`), giữ nguyên `GEMINI_MODEL=gemini-3.5-flash-lite` (model cũ `gemini-2.5-flash` không khả dụng cho key mới).
 3. **Nhãn vai trò ở trang đăng nhập & trang chủ (`GL-29`, `GL-33`):** Tại `src/components/auth/LoginForm.tsx` (render từ `src/app/(auth)/login/page.tsx`) và `src/app/page.tsx`, đã thống nhất nhãn *"nhân viên học vụ"* (không dùng *"giảng viên"*) theo SRS (`GL-61` mục 2.2.1: giáo viên chỉ là dữ liệu danh mục, không đăng nhập).
 4. **Nguyên tắc cắt giảm khi thiếu thời gian:** Theo `GL-61`, nếu tiến độ gặp rủi ro, chỉ cắt giảm **P2** (`GL-68`–`GL-70`), tuyệt đối **không cắt giảm kiểm thử (`GL-57`, `GL-58`), bảo mật (`GL-30`, `GL-56`) và tài liệu (`GL-65`)**.
-5. **Đối chiếu Wireframe Figma (`GL-64`) cho Giai đoạn 2–3:** Khung `GL-33`, `M02` (`GL-34`), `M03` (`GL-35`), `M04` (`GL-36`), `M05` (`GL-37` hồ sơ học viên & `GL-38` người giám hộ), `M06` (`GL-40` đăng ký lớp & danh sách/chi tiết theo quyền), `M07` (`GL-41` lập phiếu thu/sổ phiếu thu & `GL-42` tra cứu công nợ theo học viên/lượt đăng ký/chi tiết), `M08` (`GL-31` quản lý tài khoản nhân viên, đổi vai trò, đặt lại mật khẩu, khóa/mở khóa), `M00` phần biểu mẫu `/tu-van` (`GL-50`) và `M00` phần khung chat `Tư vấn AI` (`GL-46`) đã bám bố cục wireframe `GL-64` trên hệ màu `blue-600`/`slate` của repo. Khi triển khai chi tiết phần còn lại (`M09`) ở Giai đoạn 3, nên đối chiếu thêm bản Figma gốc (do tệp `docs/GL-64_Wireframe_Giao_Dien.pdf` chỉ chụp minh họa `M00`, `M01`, `M04`, `M06`, `M07`).
+5. **Đối chiếu Wireframe Figma (`GL-64`) cho Giai đoạn 2–3:** Khung `GL-33`, `M02` (`GL-34`), `M03` (`GL-35`), `M04` (`GL-36`), `M05` (`GL-37` hồ sơ học viên & `GL-38` người giám hộ), `M06` (`GL-40` đăng ký lớp & danh sách/chi tiết theo quyền), `M07` (`GL-41` lập phiếu thu/sổ phiếu thu & `GL-42` tra cứu công nợ theo học viên/lượt đăng ký/chi tiết), `M08` (`GL-31` quản lý tài khoản nhân viên, đổi vai trò, đặt lại mật khẩu, khóa/mở khóa), `M09` (`GL-51` danh sách, chi tiết và xử lý yêu cầu tư vấn theo quyền Tư vấn/Admin), `M00` phần biểu mẫu `/tu-van` (`GL-50`) và `M00` phần khung chat `Tư vấn AI` (`GL-46`) đã bám bố cục wireframe Figma `GL-64` trên hệ màu `blue-600`/`slate` của repo.
