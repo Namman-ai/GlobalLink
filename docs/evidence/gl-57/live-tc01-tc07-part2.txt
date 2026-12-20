@@ -1,0 +1,78 @@
+2026-12-20T08:48:38.237Z
+
+=== tests/dashboard-shell-live-integration.mjs ===
+[GL-52 Seed] Hoàn tất nạp 4 tài khoản và dữ liệu mẫu.
+[GL-33 Live] Toàn bộ kiểm thử SSR dashboard shell, Sidebar/Header theo vai trò thật, /forbidden và trang chủ ĐẠT.
+
+dashboard-shell | PASS | exit=0
+
+=== tests/rls-live-integration.mjs ===
+[GL-30 Live] Toàn bộ kiểm thử RLS & 3 view nội bộ ĐẠT.
+
+rls | PASS | exit=0
+
+=== tests/accounts-live-integration.mjs ===
+[GL-31 Live] Toàn bộ kiểm thử quản lý tài khoản ĐẠT.
+
+(node:18296) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///G:/Hutech/C%C3%B4ng%20ngh%E1%BB%87%20ph%E1%BA%A7n%20m%E1%BB%81m/GlobalLink/GlobalLink/src/services/accounts.service.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\G:\Hutech\Công nghệ phần mềm\GlobalLink\GlobalLink\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+accounts | PASS | exit=0
+
+=== tests/catalog-live-integration.mjs ===
+[GL-34 Live] Tất cả kịch bản CRUD & RLS catalog đạt 100%.
+
+(node:1628) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///G:/Hutech/C%C3%B4ng%20ngh%E1%BB%87%20ph%E1%BA%A7n%20m%E1%BB%81m/GlobalLink/GlobalLink/src/services/catalog.service.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\G:\Hutech\Công nghệ phần mềm\GlobalLink\GlobalLink\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+catalog | PASS | exit=0
+
+=== tests/teachers-live-integration.mjs ===
+(node:6672) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///G:/Hutech/C%C3%B4ng%20ngh%E1%BB%87%20ph%E1%BA%A7n%20m%E1%BB%81m/GlobalLink/GlobalLink/src/services/teachers.service.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\G:\Hutech\Công nghệ phần mềm\GlobalLink\GlobalLink\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[GL-35 Live] Lỗi kiểm thử: AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+
+Caught error:
+
+TeacherServiceError: Không tìm thấy giáo viên
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async main (file:///G:/Hutech/C%C3%B4ng%20ngh%E1%BB%87%20ph%E1%BA%A7n%20m%E1%BB%81m/GlobalLink/GlobalLink/tests/teachers-live-integration.mjs:203:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [TeacherServiceError],
+  expected: [Function (anonymous)],
+  operator: 'rejects',
+  diff: 'simple'
+}
+
+teachers | FAIL | exit=1
+
+=== tests/classes-live-integration.mjs ===
+(node:1156) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///G:/Hutech/C%C3%B4ng%20ngh%E1%BB%87%20ph%E1%BA%A7n%20m%E1%BB%81m/GlobalLink/GlobalLink/src/services/classes.service.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\G:\Hutech\Công nghệ phần mềm\GlobalLink\GlobalLink\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[GL-36 Live] Lỗi kiểm thử: AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+
+Caught error:
+
+ClassServiceError: Sĩ số tối đa không thể nhỏ hơn số học viên đã đăng ký
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async main (file:///G:/Hutech/C%C3%B4ng%20ngh%E1%BB%87%20ph%E1%BA%A7n%20m%E1%BB%81m/GlobalLink/GlobalLink/tests/classes-live-integration.mjs:308:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ClassServiceError],
+  expected: [Function (anonymous)],
+  operator: 'rejects',
+  diff: 'simple'
+}
+
+classes | FAIL | exit=1
+
+PASS=4 | FAIL=2 | ERROR=0 | SKIP=0 | CHECK=0

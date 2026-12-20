@@ -1,0 +1,20 @@
+2026-12-20T08:31:09.732Z
+
+=== tests/auth-login-live-integration.mjs ===
+[GL-52 Seed] Hoàn tất nạp 4 tài khoản và dữ liệu mẫu.
+
+[GL-29 Live] Lỗi: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+200 !== 307
+
+    at main (file:///G:/Hutech/C%C3%B4ng%20ngh%E1%BB%87%20ph%E1%BA%A7n%20m%E1%BB%81m/GlobalLink/GlobalLink/tests/auth-login-live-integration.mjs:385:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 200,
+  expected: 307,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+auth-login | ERROR | exit=1
