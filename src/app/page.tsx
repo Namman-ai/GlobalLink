@@ -13,8 +13,8 @@ import { ChatWidget } from '@/components/chat/ChatWidget';
 export default function HomePage() {
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-30 px-3 pt-3 sm:px-6 sm:pt-4">
-        <div className="glass-content mx-auto flex min-h-14 max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-2xl px-4 py-2 sm:h-16 sm:flex-nowrap sm:rounded-full sm:py-0 sm:pr-2.5 sm:pl-4">
+      <header className="sticky top-0 z-30 bg-[#e0e4ec]/75 backdrop-blur-md lg:static lg:bg-transparent lg:backdrop-blur-none">
+        <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2.5 sm:h-20 sm:flex-nowrap sm:px-6 sm:py-0">
           <div className="flex items-center gap-2.5">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-[var(--primary)] text-base font-extrabold text-white shadow-[0_8px_18px_var(--primary-soft)]">
               GL
@@ -41,7 +41,7 @@ export default function HomePage() {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 pt-8 pb-24 sm:px-6 sm:pt-12 sm:pb-24">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 pt-4 pb-24 sm:px-6 sm:pt-6 sm:pb-24">
         <section className="glass-content glass-lift rounded-3xl p-6 sm:p-10 lg:p-12">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
             <div className="space-y-6 lg:col-span-7">
