@@ -1,0 +1,37 @@
+=== [1/5] tests/chatbot-live-integration.mjs ===
+(node:11945) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/src/app/api/chat/_chatbot/context.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[GL-45 Live] Phần 1 (Supabase public_courses/public_open_classes & CB02) ĐẠT.
+[GL-47 Live] Kiểm thử đồng bộ cập nhật giá tức thời ĐẠT.
+[GL-47 Live] Đối chiếu dữ liệu thật & chặn thông tin sai (BR16) ĐẠT.
+[GL-45 Live] Bỏ qua phần 2 (Gemini live 10 câu S14.4) vì chưa cấu hình GEMINI_API_KEY.
+=== [2/5] tests/chatbot-safety-live-integration.mjs ===
+(node:11946) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/src/app/api/chat/_chatbot/session.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chatbot safety guard chặn yêu cầu ngoài quyền hạn (GL-48): { category: 'private_data', reason: 'INTERNAL_RECORD_CODE' }
+Chatbot safety guard chặn yêu cầu ngoài quyền hạn (GL-48): { category: 'prompt_injection', reason: 'OVERRIDE_RULES_EN' }
+[GL-48 Live] Phần 1 (Safety guard & lưu refused DB) ĐẠT.
+[GL-48 Live] Phần 2 (Rate-limit đếm thật qua countSessionMessages) ĐẠT.
+[GL-48 Live] Phần 3 (TC23 fallback_error & biểu mẫu tư vấn độc lập) ĐẠT.
+=== [3/5] tests/chatbot-session-live-integration.mjs ===
+(node:11947) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/src/app/api/chat/_chatbot/session.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[GL-49 Live] Phần 1 (RLS & khóa RPC purge_expired_chat_sessions) ĐẠT.
+[GL-49 Live] Phần 2 (lưu nhiều lượt, đọc lịch sử DB & countSessionMessages) ĐẠT.
+[GL-49 Live] Phần 3 (xoay phiên quá hạn & cascade tin nhắn) ĐẠT.
+[GL-49 Live] Phần 4 (CB03 purge_expired_chat_sessions & cascade) ĐẠT.
+=== [4/5] tests/consultations-live-integration.mjs ===
+(node:11960) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/src/services/consultations.service.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[GL-50 Live] Toàn bộ kiểm thử live GL-50 trên Supabase ĐẠT.
+[GL-51 Live] Toàn bộ kiểm thử live GL-51 trên Supabase ĐẠT.
+=== [5/5] tests/rls-live-integration.mjs ===
+[GL-30 Live] Toàn bộ kiểm thử RLS & 3 view nội bộ ĐẠT.
