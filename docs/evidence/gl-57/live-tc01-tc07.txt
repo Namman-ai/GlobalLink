@@ -1,0 +1,25 @@
+[GL-52 Seed] Hoàn tất nạp 4 tài khoản và dữ liệu mẫu.
+[GL-29 Live] Toàn bộ kiểm thử đăng nhập, điều hướng vai trò, tài khoản khóa, đăng xuất và chặn tự đăng ký trên Supabase local ĐẠT.
+[GL-52 Seed] Hoàn tất nạp 4 tài khoản và dữ liệu mẫu.
+[GL-33 Live] Toàn bộ kiểm thử SSR dashboard shell, Sidebar/Header theo vai trò thật, /forbidden và trang chủ ĐẠT.
+[GL-30 Live] Toàn bộ kiểm thử RLS & 3 view nội bộ ĐẠT.
+(node:7863) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/src/services/accounts.service.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[GL-31 Live] Toàn bộ kiểm thử quản lý tài khoản ĐẠT.
+(node:7868) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/src/services/catalog.service.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[GL-34 Live] Tất cả kịch bản CRUD & RLS catalog đạt 100%.
+(node:7869) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/src/services/teachers.service.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[GL-35 Live] Tất cả kịch bản CRUD & RLS giáo viên đạt 100%.
+(node:7811) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/src/services/classes.service.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[GL-36 Live] Tất cả kịch bản lớp học, class_seats, TC07/BR04 & RLS đạt 100%.

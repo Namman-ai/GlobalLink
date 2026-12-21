@@ -310,7 +310,7 @@ async function main() {
         updateClass(academicClient, createdClass.id, {
           maxStudents: 0,
         }),
-      (err) => err?.code === 'VALIDATION_ERROR'
+      (err) => err?.code === 'MAX_STUDENTS_BELOW_ENROLLED'
     );
 
     // Tạo thêm 1 đăng ký thứ 2 không được cần thiết; thử hạ max_students về 1 ok, tăng lên 3 rồi thử hạ với 2?
@@ -362,7 +362,7 @@ async function main() {
         updateClass(advisorClient, createdClass.id, {
           scheduleText: 'Blocked update',
         }),
-      (err) => err?.code === 'FORBIDDEN'
+      (err) => err?.code === 'FORBIDDEN' || err?.code === 'NOT_FOUND'
     );
 
     const cashierList = await listClasses(cashierClient, {

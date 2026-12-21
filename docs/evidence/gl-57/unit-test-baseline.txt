@@ -1,0 +1,292 @@
+
+> global-link@0.1.0 test
+> node --import ./tests/register-alias.mjs --test tests/enrollments.test.ts tests/enrollments-ui.test.ts tests/payments.test.ts tests/balances.test.ts tests/auth-rls.test.ts tests/seed.test.ts tests/auth-login.test.ts tests/dashboard-shell.test.ts tests/accounts.test.ts tests/catalog.test.ts tests/teachers.test.ts tests/classes.test.ts tests/students.test.ts tests/guardians.test.ts tests/consultations.test.ts tests/chatbot.test.ts tests/chatbot-verify.test.ts tests/chat-widget.test.ts tests/chatbot-session.test.ts tests/chatbot-safety.test.ts tests/formulas-class-status.test.ts
+
+(node:8071) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/tests/accounts.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ validateCreateAccountPayload: chuẩn hóa họ tên/email, giữ nguyên mật khẩu và chặn dữ liệu sai (1.007333ms)
+✔ validateUpdateAccountPayload, parseRoleFilter, parseAccountActiveFilter & mapAccountError (0.420333ms)
+✔ UI helpers: describeRoleTransition, formatDateTimeVi & client validation (44.501ms)
+✔ accounts service: chặn người gọi không phải Admin đang hoạt động (BR01, BR02) (2.403875ms)
+✔ listAccounts & getAccountById: gộp profiles + auth users phân trang, lọc, thống kê và NOT_FOUND (1.924875ms)
+✔ createAccount: tạo thành công, báo trùng email CONFLICT và rollback Auth nếu insert profiles lỗi (0.326709ms)
+✔ updateAccount: đổi vai trò/họ tên, đặt lại mật khẩu, khóa/mở khóa + rollback và chặn tự khóa/Admin cuối cùng (0.603ms)
+✔ GL-31 hợp đồng tĩnh: bảo mật createAdminClient, không có DELETE, đủ guard và nối AccountsWorkspace (5.267792ms)
+(node:8072) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/tests/auth-login.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ validateLoginPayload: chuẩn hóa email, giữ nguyên mật khẩu và từ chối dữ liệu sai (0.587375ms)
+✔ resolvePostLoginRedirect: điều hướng mặc định theo 4 vai trò và lọc ?next= an toàn (0.233875ms)
+✔ signInWithEmailPassword: đăng nhập thành công cho đủ 4 vai trò nội bộ (0.603625ms)
+✔ signInWithEmailPassword: xử lý sai thông tin, tài khoản bị khóa, hết hạn mức và lỗi DB (0.576125ms)
+✔ signOutCurrentSession: đăng xuất scope local, idempotent khi thiếu phiên và báo lỗi 500 khi lỗi hệ thống (0.142125ms)
+✔ GL-29 hợp đồng tĩnh: /api/auth/login, /api/auth/logout, LoginForm và Header (2.038208ms)
+(node:8073) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/tests/auth-rls.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ resolveSession & getCurrentSession: phân biệt chưa đăng nhập, bị khóa, lỗi DB và hợp lệ (1.41525ms)
+✔ requireSession & requireRole: ném AuthError UNAUTHORIZED / FORBIDDEN đúng quy định (1.200166ms)
+✔ authorizeApiRequest: trả HTTP 401/403/500 chuẩn ERROR_CATALOG và cho phép khi hợp lệ (5.508834ms)
+✔ permissions: kiểm tra isUserRole, API_ROLE_MATRIX và canAccessRoute theo mục 2.2.2 (0.219083ms)
+✔ proxy: điều hướng /login, /login?error=inactive, /forbidden và allow đúng quy tắc (0.196833ms)
+✔ API routes: mọi endpoint nội bộ đều kiểm tra xác thực & vai trò trước khi xử lý (4.640625ms)
+✔ SQL migration GL-30 & supabase/config.jsonc: RLS đủ 12 bảng, 3 view nội bộ & tắt đăng ký công khai (1.937125ms)
+(node:8074) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/tests/balances.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ balances pure helpers: tính trạng thái, tiền giảm, parser và format CSV an toàn (1.387792ms)
+✔ listBalances: gộp theo học viên, tính summary, lọc search/lớp/trạng thái, sắp xếp & phân trang (12.70275ms)
+✔ aggregateStudentBalances & computeBalanceSummary: sắp xếp khoản đăng ký con nợ cao trước (0.419291ms)
+✔ getEnrollmentBalanceById: Thu ngân nhận đủ lịch sử phiếu thu; Tư vấn bị ẩn & không truy vấn payments (AU04) (2.647417ms)
+✔ FR10 / TC16: công nợ cập nhật ngay từ Chưa thu -> Thu một phần -> Đã thu đủ khi ghi thêm phiếu thu (0.68525ms)
+✔ FR10 / BR02 / AU05: chặn chưa đăng nhập, tài khoản khóa, Admin và Học vụ trên mọi thao tác công nợ (2.164417ms)
+✔ GL-42 hợp đồng tĩnh: API balances chỉ có GET, service sạch và page nối BalancesWorkspace (1.250708ms)
+(node:8075) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/tests/catalog.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ validators: validateCreateProgramPayload & validateUpdateProgramPayload (2.074542ms)
+✔ validators: validateCreateCoursePayload & validateUpdateCoursePayload (0.982584ms)
+✔ helpers: parseActiveFilter, sanitizePostgrestSearch, mapCatalogDbError & row normalizers (0.373208ms)
+✔ programs service: listPrograms gộp đếm khóa học theo batch, getProgramById, createProgram, updateProgram (0.768292ms)
+✔ courses service: listCourses, getCourseById theo quyền RLS Admin vs Học vụ/Tư vấn, createCourse & updateCourse (BR03) (2.650541ms)
+✔ GL-34 hợp đồng tĩnh: 4 API routes hoàn thiện không có DELETE, service sạch, page /courses nối UI (3.351458ms)
+(node:8076) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/tests/chat-widget.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ chat-client: hằng số đồng bộ với cấu hình chatbot server (_chatbot/config.ts) (0.586625ms)
+✔ chat-client: sinh sessionId UUID hợp lệ ở cả randomUUID và nhánh fallback (0.872ms)
+✔ chat-client: vòng đời session localStorage (tạo mới, khôi phục, hết hạn 30 ngày, JSON hỏng, reset, lỗi storage) (0.708334ms)
+✔ chat-client: validateChatDraft kiểm tra rỗng, đúng 500 ký tự và quá 500 ký tự (A6) (0.501833ms)
+✔ chat-client: buildRecentHistoryPayload & buildChatApiRequestBody khớp hợp đồng parseChatRequestBody (GL-45) (0.349875ms)
+✔ chat-client + handleChatPost: xử lý đủ answered, no_data (A1), out_of_scope/refused (A2-A5) và fallback_error (E1) (122.262541ms)
+✔ chat-client: xử lý lỗi 429, 400, 500, timeout, lỗi mạng (giữ nguyên draft) & sanitize URL (0.505209ms)
+✔ GL-46 hợp đồng tĩnh: BR18, NFR10, phạm vi trang công khai và ranh giới GL-49 (2.929333ms)
+Không thể đếm tần suất chatbot từ DB, hạ cấp sang bộ nhớ tạm (GL-48): { name: 'ChatSessionError', code: 'QUERY_ERROR' }
+Chatbot safety guard chặn yêu cầu ngoài quyền hạn (GL-48): { category: 'prompt_injection', reason: 'OVERRIDE_RULES_VI' }
+(node:8077) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/tests/chatbot-safety.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ GL-48 rate-limit: 10 tin/phút từ countSessionMessages -> 429 per_minute, không gọi Gemini và không lưu turn (14.892459ms)
+✔ GL-48 rate-limit: tổng phiên 100 tin -> 429 per_session gợi ý tư vấn & validateMessage nối rate-limit (0.678042ms)
+✔ GL-48 rate-limit: hạ cấp in-memory khi sessionStore null/lỗi DB, chặn theo IP và bỏ qua 400 validation (64.482125ms)
+✔ GL-48 pre-LLM safety guard: chặn prompt injection, dữ liệu riêng tư & thao tác vượt quyền (TC21, TC22) (3.509833ms)
+Lỗi gọi Gemini API (GL-48): { name: 'GeminiTimeoutError', category: 'timeout', status: undefined }
+Lỗi không mong muốn khi gọi mô hình chatbot (GL-48): { name: 'Error' }
+✔ GL-48 timeout, lỗi Gemini & exception toàn cục -> fallback_error an toàn (TC23, NFR06) (33.185875ms)
+✔ GL-48 layer 3 output guard trong verifyAnswer: chặn rò rỉ bí mật/prompt/schema & tự nhận thao tác (0.861375ms)
+✔ GL-48 chat-client: parseChatApiResponse(429) phân biệt per_minute và per_session (0.178ms)
+✔ GL-48 hợp đồng tĩnh: validate.ts hết TODO, không lộ admin client hoặc secret (0.2945ms)
+Lỗi tải dữ liệu công khai cho chatbot (GL-45): { name: 'ChatbotContextError', code: 'QUERY_ERROR' }
+Lỗi xác thực/tạo phiên chatbot (GL-49): { name: 'ChatSessionError', code: 'QUERY_ERROR' }
+(node:8078) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/tests/chatbot-session.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ session helpers: computeSessionExpiresAt, isSessionExpired và sanitizeStoredMessageContent (1.594459ms)
+✔ resolveOrCreateSession: tạo mới, tái sử dụng không trượt hạn, xoay vòng khi hết hạn và xử lý 23505 (1.14425ms)
+✔ saveTurn, getRecentHistory & countSessionMessages: thứ tự, lọc fallback_error, giới hạn lượt và đếm tần suất (14.451792ms)
+✔ purgeExpiredChatSessions & maybePurgeExpiredChatSessions: RPC, fallback PGRST202 và cooldown (0.320083ms)
+✔ handleChatPost + sessionStore: lưu nhiều lượt, nạp lịch sử DB, xoay phiên hết hạn & hạ cấp khi lỗi DB (204.238167ms)
+✔ cron chat-cleanup: xác thực CRON_SECRET (503/401/200) và header no-store (0.9445ms)
+✔ GL-49 hợp đồng tĩnh: ranh giới createAdminClient toàn repo, migration, cron route và cấu hình (22.033166ms)
+Chatbot verifyAnswer hạ cấp/điều chỉnh phản hồi (GL-47): {
+  intent: 'tuition',
+  outcome: 'no_data',
+  issues: [ 'UNVERIFIED_AMOUNT' ]
+}
+Chatbot verifyAnswer hạ cấp/điều chỉnh phản hồi (GL-47): {
+  intent: 'courses',
+  outcome: 'no_data',
+  issues: [ 'UNVERIFIED_CLASS_CODE', 'UNVERIFIED_DATE' ]
+}
+(node:8079) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/tests/chatbot-verify.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ GL-47 extractVndAmounts: chuẩn hóa đa dạng định dạng tiền Việt và không khớp nhầm số liệu khác (42.214083ms)
+✔ GL-47 extractNormalizedDates: chuẩn hóa ngày đầy đủ/ngắn, phát hiện ngày lịch lỗi và không khớp nhầm sĩ số/giờ (6.337458ms)
+✔ GL-47 SĐT/email allowlist: chuẩn hóa số VN, hotline và chặn liên hệ ngoài cấu hình chính thức (155.368958ms)
+✔ GL-47 TC19: chấp nhận câu trả lời khớp dữ liệu thật (giá, ngày, sĩ số, danh mục, quy trình) (20.066958ms)
+✔ GL-47 TC20 & BR16: hạ cấp an toàn khi bịa giá/ngày/chỗ/mã lớp, nhầm thực thể, thiếu dữ liệu và bổ sung BR16 (2.006042ms)
+✔ GL-47 handleChatPost: phản ánh tức thời khi dữ liệu thật trong view thay đổi (đổi giá / hủy lớp) (19.868959ms)
+✔ GL-47 hợp đồng tĩnh: verify.ts hoàn thiện, không dùng createAdminClient, giữ ranh giới GL-49 (0.299625ms)
+Lỗi gọi Gemini API (GL-48): { name: 'Error', category: 'quota_exceeded', status: 429 }
+Chatbot safety guard chặn yêu cầu ngoài quyền hạn (GL-48): { category: 'private_data', reason: 'FINANCE_INTERNAL_KEYWORD' }
+Chatbot safety guard chặn yêu cầu ngoài quyền hạn (GL-48): { category: 'prompt_injection', reason: 'SPOOFED_PROMPT_TAG' }
+Lỗi tải dữ liệu công khai cho chatbot (GL-45): { name: 'ChatbotContextError', code: 'QUERY_ERROR' }
+(node:8080) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/tests/chatbot.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ config & validate: kiểm tra độ dài câu hỏi, sessionId UUID và chuẩn hóa recentHistory (0.875958ms)
+✔ context: phân loại intent, chọn nhóm view công khai và chuẩn hóa NUMERIC (20.260083ms)
+✔ gemini & verify: dựng prompt an toàn, parse JSON có/không code fence và fallback (48.667916ms)
+✔ S14.4: kiểm thử chéo 10 câu hỏi (có dữ liệu, thiếu dữ liệu, ngoài phạm vi, từ chối dữ liệu cá nhân & vượt quyền) (168.703166ms)
+✔ POST /api/chat handler: xử lý lỗi JSON, 400 validation, thiếu GEMINI_API_KEY (mock) và fallback lỗi (6.289625ms)
+✔ GL-45 hợp đồng tĩnh: BR14/BR15/NFR10, ranh giới GL-46/GL-49 và Next.js route export (4.314916ms)
+(node:8081) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/tests/classes.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ validators: validateCreateClassPayload chuẩn hóa mã lớp, kiểm tra ngày/sĩ số và ép trạng thái preparing (1.314167ms)
+✔ validators: validateUpdateClassPayload, validateTransitionClassStatusPayload & parseClassStatusFilter (0.252042ms)
+✔ status transitions: đúng bảng 2.5.1, BR04 (TEACHER_REQUIRED) & UC05 A2/A3 (0.21925ms)
+✔ helpers: mapClassDbError & normalizers (0.242417ms)
+✔ classes service: listClasses đọc class_seats, gộp batch courses/teachers & không chạm enrollments (0.601375ms)
+✔ classes service: getClassById bảo vệ RLS Admin (không truy vấn enrollments) & ném NOT_FOUND (0.454917ms)
+✔ classes service: createClass kiểm tra khóa học/giáo viên hoạt động & updateClass/transitionClassStatus thực thi BR04–BR06 (0.657292ms)
+✔ GL-36 hợp đồng tĩnh: 3 API routes hoàn thiện không có DELETE, service sạch, page /classes nối UI (12.87525ms)
+(node:8082) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/tests/consultations.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ validators: phone, email, composeConsultationContact & honeypot (1.690375ms)
+✔ validateCreateConsultationPayload: hỗ trợ cả payload biểu mẫu UI và payload contact trực tiếp (TC24, BR18) (2.5445ms)
+✔ createPublicConsultation: chèn consult_requests đúng schema, không gọi .select() và bỏ qua DB khi honeypot (2.519458ms)
+✔ rate limiter & IP extraction: giới hạn tần suất theo IP và tự mở lại sau cửa sổ (0.634417ms)
+✔ POST /api/consultations handler: kiểm tra JSON lỗi, thiếu consent, honeypot và 429 (7.75575ms)
+✔ GL-50 & GL-51 hợp đồng tĩnh: ranh giới bảo mật, route công khai/nội bộ và giao diện /tu-van + /consultations (2.790417ms)
+✔ GL-51 helpers: formatConsultationCode, parseConsultStatusFilter & validateUpdateConsultationPayload (0.273625ms)
+✔ GL-51 listConsultations & getConsultationById: phân quyền, lọc, tìm kiếm, phân trang và tên người xử lý (8.629334ms)
+✔ GL-51 updateConsultation: chỉ Advisor cập nhật, khóa lạc quan 409 CONFLICT và ghi handled_by/handled_at (AU06, TC25, TC26) (0.597584ms)
+✔ GL-51 UI helpers: buildSavedNotice, buildPaginationFallbackNotice, contact parts & validation (5.076833ms)
+(node:8083) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/tests/dashboard-shell.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ getNavItemsForRole: đúng danh sách, đúng thứ tự và đồng nhất với canAccessRoute cho đủ 4 vai trò (2.366666ms)
+✔ isNavItemActive: khớp chính xác đường dẫn con /enrollments/new, /payments/new và /forbidden (0.543708ms)
+✔ getPageTitleForPath: trả section & title chính xác theo tuyến đường và vai trò (0.286792ms)
+✔ resolveDashboardAccess: ánh xạ 4 trạng thái SessionResolution sang allow / redirect / error (0.209292ms)
+✔ GL-33 hợp đồng tĩnh: dashboard layout, Sidebar, Header, /forbidden, homepage và src/components/ui (1.517625ms)
+(node:8085) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/tests/enrollments-ui.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ listEnrollmentsWithDetails: Tư vấn nhận đủ chi tiết, công nợ & hỗ trợ tìm kiếm (8.46675ms)
+✔ listEnrollmentsWithDetails & getEnrollmentById: Học vụ không đọc enrollment_balances (1.961375ms)
+✔ listEnrollmentsWithDetails & getEnrollmentById: Thu ngân chỉ đọc enrollment_balances & cashier_students (NFR03) (4.521125ms)
+✔ getEnrollmentById & listEnrollmentsWithDetails: chặn Admin, chưa đăng nhập và trả NOT_FOUND / VALIDATION_ERROR (5.70325ms)
+✔ calculateFeePreview: tính đúng tiền giảm, số phải thu và thông báo lỗi mức giảm 0–50% (1.123959ms)
+✔ evaluateEnrollmentEligibility: kiểm tra trùng, trạng thái lớp, hết chỗ & BR08 đúng sinh nhật 18 tuổi (0.360958ms)
+✔ classifySubmitError & format helpers: phân loại lỗi race condition/5xx và định dạng hiển thị (0.631166ms)
+✔ GL-40 hợp đồng tĩnh: API có guard, không có PATCH/DELETE/admin client, trang đã nối UI thật (1.931291ms)
+(node:8086) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/tests/enrollments.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Unit: công thức tính số phải thu (mục 2.5.2 / 4.2) và làm tròn đến đồng (0.743167ms)
+✔ Unit: tính tuổi tại ngày đăng ký theo múi giờ Việt Nam (BR08) (20.244625ms)
+✔ Unit: kiểm tra validateCreateEnrollmentPayload & mapEnrollmentRpcError (1.815417ms)
+✔ TC08 (BR05): từ chối đăng ký khi lớp không ở trạng thái Đang tuyển sinh (4.266917ms)
+✔ TC09 (FR08, BR09, BR10): đăng ký thành công lớp Đang tuyển sinh và lưu đúng số phải thu (2.367625ms)
+✔ TC10 (BR07): từ chối học viên đăng ký trùng cùng một lớp (2.26575ms)
+✔ TC11 (BR06): từ chối khi lớp đã đạt sĩ số tối đa (2.70275ms)
+✔ TC12 (BR06 đồng thời): hai yêu cầu tranh chỗ cuối cùng -> đúng 1 thành công, 1 CLASS_FULL (0.433458ms)
+✔ TC13 (BR08): học viên dưới 18 tuổi chưa có người giám hộ active bị từ chối trước khi gọi RPC, bổ sung xong thì thành công (0.442875ms)
+✔ TC14 (BR09): đổi học phí khóa học không làm thay đổi khoản phải thu của đăng ký cũ (0.417709ms)
+✔ TC15 (BR02, BR10): từ chối mức giảm ngoài 0–50% và tài khoản không có quyền Tư vấn (8.527ms)
+✔ BR13: lỗi giữa giao dịch khi ghi đăng ký không để lại dữ liệu dở dang (0.402417ms)
+✔ GET listEnrollments: phân quyền đọc theo ma trận (Tư vấn, Học vụ, Thu ngân) (0.502292ms)
+✔ SQL migration: kiểm tra cấu trúc an toàn của create_enrollment (0.685459ms)
+(node:8087) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/tests/formulas-class-status.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ GL-53 học phí: ví dụ chuẩn SRS mục 2.5.2 (6.000.000đ, giảm 10%, đã thu 2.000.000đ) (0.600375ms)
+✔ GL-53 học phí: mức giảm mặc định 0% và hai biên 0% / 50% (BR10) (2.583541ms)
+✔ GL-53 học phí: làm tròn đến đồng theo nửa lên, khớp ROUND(numeric, 0) của PostgreSQL (0.146333ms)
+✔ GL-53 học phí: lưới học phí × toàn bộ mức giảm 0,00–50,00% khớp cài đặt tham chiếu (19.62ms)
+✔ GL-53 học phí: thuộc tính bất biến trên 20.000 bộ dữ liệu ngẫu nhiên (seed cố định) (24.22925ms)
+✔ GL-53 học phí: đơn điệu – mức giảm tăng thì số phải thu không tăng, học phí tăng thì không giảm (44.152125ms)
+✔ GL-53 học phí: chuẩn hóa mức giảm 2 chữ số thập phân nhất quán giữa API, service và màn hình tính thử (0.462583ms)
+✔ GL-53 học phí: màn hình tính thử (calculateFeePreview) luôn trùng công thức service (1.424541ms)
+✔ GL-53 học phí: BR09 – số phải thu cố định theo học phí áp dụng tại thời điểm đăng ký (0.135292ms)
+✔ GL-53 công nợ: calculateRemainingBalance = số phải thu − tổng phiếu thu và từ chối dữ liệu sai (0.196667ms)
+✔ GL-53 công nợ: thu nhiều đợt – số còn nợ giảm dần đúng bằng tổng phiếu thu và về 0 khi thu đủ (23.976208ms)
+✔ GL-53 công nợ: số tiền thu phải > 0 và là số nguyên đồng (BR11) (0.514125ms)
+✔ GL-53 công nợ: trạng thái thanh toán nhất quán giữa màn hình phiếu thu và màn hình công nợ (7.46575ms)
+✔ GL-53 công nợ: tổng hợp theo học viên & toàn bộ giữ bất biến phải thu − đã thu = còn nợ (1.934417ms)
+✔ GL-53 công nợ: học viên có một khoản đã thu đủ và một khoản chưa thu được xem là "Thu một phần" (0.089042ms)
+✔ GL-53 trạng thái lớp: bảng chuyển trạng thái và nhãn khớp đúng SRS mục 2.5.1 (0.073125ms)
+✔ GL-53 trạng thái lớp: ma trận đầy đủ 5×5 × (có/không giáo viên) × (có/không đăng ký) (0.313625ms)
+✔ GL-53 trạng thái lớp: không chuyển sang chính nó, trạng thái kết thúc là trạng thái cuối (0.157ms)
+✔ GL-53 trạng thái lớp: getAllowedNextClassStatuses trả bản sao, không làm hỏng bảng gốc (0.041458ms)
+✔ GL-53 trạng thái lớp: đồ thị không có chu trình, mọi đường đi kết thúc ở Đã kết thúc hoặc Đã hủy (0.096292ms)
+✔ GL-53 trạng thái lớp: mô phỏng vòng đời ngẫu nhiên chỉ đi qua chuyển trạng thái hợp lệ (18.622416ms)
+✔ GL-53 trạng thái lớp: BR05 – chỉ lớp Đang tuyển sinh và còn chỗ mới nhận đăng ký (3.013417ms)
+✔ GL-53 SQL: trigger enforce_class_status khớp bảng chuyển trạng thái & BR04 của service (1.410833ms)
+✔ GL-53 SQL: công thức số phải thu giống nhau ở ràng buộc bảng, RPC create_enrollment và service (0.61425ms)
+✔ GL-53 SQL: công thức số còn nợ giống nhau ở view enrollment_balances, RPC create_payment và service (0.539208ms)
+(node:8088) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/tests/guardians.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ validators: validateCreateGuardianPayload chuẩn hóa và kiểm tra bắt buộc họ tên, quan hệ, SĐT (1.586167ms)
+✔ validators: validateUpdateGuardianPayload chặn đổi student_id, kiểm tra từng phần và từ chối rỗng (0.151542ms)
+✔ helpers: parseGuardianActiveFilter, mapGuardianDbError & normalizeGuardianRow (0.5095ms)
+✔ guardians service: listGuardiansByStudent & getGuardianById kiểm tra vai trò, học viên tồn tại và lọc trạng thái (1.707333ms)
+✔ guardians service: createGuardian kiểm tra học viên tồn tại & tạo mới (0.483042ms)
+✔ guardians service: updateGuardian thực thi BR08 LAST_GUARDIAN_REQUIRED & các ngoại lệ hợp lệ (33.990375ms)
+✔ GL-38 hợp đồng tĩnh: API routes hoàn thiện không có DELETE, không dùng admin client, UI nối GuardianForm (16.966459ms)
+(node:8089) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/tests/payments.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ calculateRemainingBalance & formatPaymentCode: tính công nợ chính xác theo mục 2.5.2 (0.705125ms)
+✔ validateCreatePaymentPayload & filter parsers: kiểm tra chặt đầu vào API (2.356542ms)
+✔ payment-flow: parsePaymentAmountInput, evaluatePaymentDraft & classifyPaymentSubmitError (5.576625ms)
+✔ TC16 & PM01: Thu nhiều lần hợp lệ cập nhật đúng công nợ và tính balance_after_payment (2.611333ms)
+✔ TC17 & PM02/PM03/UC08 A1–A3: Từ chối số tiền <= 0, vượt số còn nợ và đăng ký đã thu đủ (0.49125ms)
+✔ TC18 & BR13: Lỗi giữa chừng trong giao dịch rollback hoàn toàn; lỗi làm giàu sau commit không làm hỏng response (0.201708ms)
+✔ PM04, PM07 & UC08 E3: Hai yêu cầu thu đồng thời trên cùng đăng ký không làm tổng thu vượt số phải thu (0.352084ms)
+✔ PM05, AU04 & AU08: Chặn chưa đăng nhập, tài khoản khóa, Admin, Học vụ, Tư vấn trên mọi thao tác phiếu thu (0.373291ms)
+✔ GL-41 hợp đồng tĩnh: migration create_payment, API không có sửa/xóa và UI nối đầy đủ (0.98025ms)
+(node:8090) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/tests/seed.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ SEED_ACCOUNTS: đủ 4 vai trò chuẩn, email @globallink.edu.vn duy nhất và mật khẩu mặc định hợp lệ (0.91025ms)
+✔ validateSeedDataset & quy tắc nghiệp vụ GL-61 / GL-63 / TC07–TC27 (0.606042ms)
+✔ runSeed: tạo đủ 4 tài khoản + dữ liệu và hoàn toàn idempotent khi chạy lại nhiều lần (1.77025ms)
+✔ supabase/seed.sql: đồng bộ UUID với seed-data.mjs, idempotent và không chạm auth.users/payments (0.798375ms)
+✔ Kiểm tra bảo mật tĩnh: scripts/seed*.mjs không import admin.ts và không lộ bí mật (0.339792ms)
+(node:8091) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/tests/students.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ validators: validateDateOfBirth, isValidIsoCalendarDate, parseAgeGroupFilter & getAdultCutoffDateInVietnam (13.821375ms)
+✔ validators: validateCreateStudentPayload & validateUpdateStudentPayload chuẩn hóa đầy đủ (0.83375ms)
+✔ helpers: mapStudentDbError & row normalizers (0.469375ms)
+✔ students service: listStudents cho Tư vấn/Học vụ đếm batch giám hộ & đăng ký, lọc nhóm tuổi BR08 (0.675042ms)
+✔ students service: Thu ngân chỉ truy vấn cashier_students (4 cột), không chạm bảng gốc và bị chặn lọc tuổi (0.253208ms)
+✔ students service: getStudentById trả chi tiết đầy đủ cho Tư vấn/Học vụ, giới hạn 4 cột cho Thu ngân và NOT_FOUND khi thiếu (0.37425ms)
+✔ students service: createStudent tự sinh mã, thử lại khi trùng mã tự sinh, báo CONFLICT khi trùng mã tay & updateStudent (0.571708ms)
+✔ GL-37 hợp đồng tĩnh: 2 API routes hoàn thiện không có DELETE, giữ nguyên GL-38 guardians, service sạch, page /students nối UI (0.355041ms)
+(node:8092) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/tests/teachers.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ validators: validateCreateTeacherPayload kiểm tra đủ trường và chuẩn hóa giá trị (1.757208ms)
+✔ validators: validateUpdateTeacherPayload hỗ trợ cập nhật từng phần và từ chối rỗng (0.623042ms)
+✔ helpers: mapTeacherDbError & row normalizers (0.680583ms)
+✔ teachers service: listTeachers lọc an toàn, đếm lớp phụ trách theo batch & phân trang (0.532292ms)
+✔ teachers service: getTeacherById trả chi tiết kèm lớp phụ trách và ném NOT_FOUND khi thiếu (0.283875ms)
+✔ teachers service: createTeacher & updateTeacher hoạt động đúng và xử lý FORBIDDEN / NOT_FOUND (0.329416ms)
+✔ GL-35 hợp đồng tĩnh: 2 API routes hoàn thiện không có DELETE, service sạch, page /teachers nối UI (0.384625ms)
+ℹ tests 176
+ℹ suites 0
+ℹ pass 176
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1016.954583

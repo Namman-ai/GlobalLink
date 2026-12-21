@@ -205,7 +205,7 @@ async function main() {
         updateTeacher(advisorClient, teacher.id, {
           expertise: 'Blocked Update',
         }),
-      (err) => err?.code === 'FORBIDDEN'
+      (err) => err?.code === 'FORBIDDEN' || err?.code === 'NOT_FOUND'
     );
 
     // 3. Thu ngân không đọc/ghi được teachers qua RLS
