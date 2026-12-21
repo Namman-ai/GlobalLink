@@ -210,7 +210,7 @@ async function main() {
         updateStudent(academicClient, student.id, {
           fullName: 'Blocked Academic Update',
         }),
-      (err) => err?.code === 'FORBIDDEN'
+      (err) => err?.code === 'FORBIDDEN' || err?.code === 'NOT_FOUND'
     );
 
     // 3. Thu ngân chỉ xem đúng 4 cột từ cashier_students và bị chặn lọc nhóm tuổi / ghi

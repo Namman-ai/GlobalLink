@@ -1,0 +1,30 @@
+(node:8013) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/src/services/students.service.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[GL-37 Live] Tất cả kịch bản CRUD & phân quyền 3 mức học viên đạt 100%.
+(node:8015) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/src/services/guardians.service.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[GL-38 Live] Tất cả kịch bản người giám hộ, RLS (AU09/AU10) và trigger BR08 đạt 100%.
+(node:8020) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/src/services/enrollments.service.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[GL-39 Live] Tất cả ca kiểm thử TC08–TC15, AU07, TC12 đồng thời và service layer đều ĐẠT trên Supabase local.
+(node:8021) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/src/services/enrollments.service.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[GL-40 Live] Kiểm thử service & RLS cho 4 vai trò ĐẠT.
+(node:8022) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/src/services/payments.service.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[GL-41 Live] Toàn bộ kiểm thử live create_payment, đồng thời & BR12 ĐẠT.
+(node:8011) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/looking/GlobalLink/src/services/balances.service.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/looking/GlobalLink/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[GL-42 Live] Đã kiểm chứng toàn bộ luồng tra cứu công nợ và phân quyền trên Supabase.
