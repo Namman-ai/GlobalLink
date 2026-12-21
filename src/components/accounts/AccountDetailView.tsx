@@ -343,7 +343,7 @@ export function AccountDetailView({
       <button
         type="button"
         onClick={() => requestLeaveSubForm(onBack)}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
+        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[var(--muted-foreground)] transition-colors hover:bg-white/60 hover:text-[var(--foreground)]"
       >
         <ArrowLeft className="h-4 w-4" />
         <span>Về danh sách tài khoản</span>
@@ -361,7 +361,7 @@ export function AccountDetailView({
       )}
 
       {!loading && !error && account && (
-        <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <div className="glass-content space-y-6 rounded-3xl p-6 sm:p-7">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant={ROLE_BADGE_VARIANTS[account.role]}>
@@ -374,11 +374,11 @@ export function AccountDetailView({
                 <Badge variant="info">Tài khoản đang đăng nhập</Badge>
               )}
             </div>
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+            <h2 className="text-xl font-extrabold tracking-[-0.025em] text-[var(--foreground)] sm:text-2xl">
               {headingBySubMode[subMode]}
             </h2>
-            <p className="min-w-0 text-sm text-slate-600">
-              <span className="font-semibold text-slate-900">
+            <p className="min-w-0 text-sm text-[var(--muted-foreground)]">
+              <span className="font-semibold text-[var(--foreground)]">
                 {account.full_name}
               </span>{' '}
               · <span className="font-mono break-all">{account.email || '—'}</span>
@@ -413,47 +413,47 @@ export function AccountDetailView({
 
           {subMode === 'overview' && (
             <>
-              <dl className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-slate-50/70 px-4">
+              <dl className="glass-decorative divide-y divide-[var(--border)]/70 rounded-2xl px-4">
                 <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-                  <dt className="text-sm text-slate-500">Họ và tên</dt>
-                  <dd className="text-sm font-semibold text-slate-900">
+                  <dt className="text-sm text-[var(--muted-foreground)]">Họ và tên</dt>
+                  <dd className="text-sm font-semibold text-[var(--foreground)]">
                     {account.full_name}
                   </dd>
                 </div>
                 <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-                  <dt className="shrink-0 text-sm text-slate-500">Email đăng nhập</dt>
-                  <dd className="min-w-0 break-all font-mono text-sm font-semibold text-slate-900 sm:text-right">
+                  <dt className="shrink-0 text-sm text-[var(--muted-foreground)]">Email đăng nhập</dt>
+                  <dd className="min-w-0 break-all font-mono text-sm font-semibold text-[var(--foreground)] sm:text-right">
                     {account.email || 'Chưa có email'}
                   </dd>
                 </div>
                 <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-start sm:justify-between">
-                  <dt className="text-sm text-slate-500">Vai trò</dt>
+                  <dt className="text-sm text-[var(--muted-foreground)]">Vai trò</dt>
                   <dd className="space-y-1 sm:max-w-md sm:text-right">
-                    <p className="text-sm font-semibold text-slate-900">
+                    <p className="text-sm font-semibold text-[var(--foreground)]">
                       {ROLE_LABELS[account.role]}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[var(--muted-foreground)]">
                       {ROLE_SCOPE_SUMMARIES[account.role]}
                     </p>
                   </dd>
                 </div>
                 <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-                  <dt className="text-sm text-slate-500">Trạng thái</dt>
-                  <dd className="text-sm font-semibold text-slate-900">
+                  <dt className="text-sm text-[var(--muted-foreground)]">Trạng thái</dt>
+                  <dd className="text-sm font-semibold text-[var(--foreground)]">
                     {account.is_active ? 'Đang hoạt động' : 'Đã khóa'}
                   </dd>
                 </div>
                 <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-                  <dt className="text-sm text-slate-500">Ngày tạo</dt>
-                  <dd className="text-sm text-slate-700">
+                  <dt className="text-sm text-[var(--muted-foreground)]">Ngày tạo</dt>
+                  <dd className="text-sm tabular-nums text-[var(--foreground)]/85">
                     {formatDateTimeVi(account.created_at)}
                   </dd>
                 </div>
                 <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-                  <dt className="text-sm text-slate-500">
+                  <dt className="text-sm text-[var(--muted-foreground)]">
                     Đăng nhập gần nhất
                   </dt>
-                  <dd className="text-sm text-slate-700">
+                  <dd className="text-sm tabular-nums text-[var(--foreground)]/85">
                     {formatDateTimeVi(
                       account.last_sign_in_at,
                       'Chưa đăng nhập'
@@ -463,7 +463,7 @@ export function AccountDetailView({
               </dl>
 
               {account.is_active ? (
-                <div className="space-y-3 border-t border-slate-100 pt-5">
+                <div className="space-y-3 border-t border-[var(--border)] pt-5">
                   <div className="flex flex-wrap items-center gap-2">
                     <Button
                       variant="primary"
@@ -495,14 +495,14 @@ export function AccountDetailView({
                     </Button>
                   </div>
                   {isSelf && (
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[var(--muted-foreground)]">
                       Không thể tự đổi vai trò hoặc tự khóa tài khoản quản trị
                       đang đăng nhập.
                     </p>
                   )}
                 </div>
               ) : (
-                <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-5">
+                <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-5">
                   <Button
                     variant="primary"
                     onClick={() => {
@@ -560,7 +560,7 @@ export function AccountDetailView({
                 />
               )}
 
-              <div className="flex flex-col-reverse gap-2 border-t border-slate-100 pt-5 sm:flex-row sm:justify-end">
+              <div className="flex flex-col-reverse gap-2 border-t border-[var(--border)] pt-5 sm:flex-row sm:justify-end">
                 <Button
                   variant="secondary"
                   disabled={saving}
@@ -620,7 +620,7 @@ export function AccountDetailView({
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
                     aria-pressed={showPassword}
-                    className="absolute top-1/2 right-2 inline-flex -translate-y-1/2 items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50"
+                    className="absolute top-1/2 right-2 inline-flex -translate-y-1/2 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold text-[var(--muted-foreground)] transition-colors hover:bg-white/70 hover:text-[var(--foreground)] disabled:opacity-50"
                   >
                     {showPassword ? (
                       <>
@@ -643,7 +643,7 @@ export function AccountDetailView({
                 message="Sau khi đặt lại, nhân viên dùng mật khẩu mới để đăng nhập."
               />
 
-              <div className="flex flex-col-reverse gap-2 border-t border-slate-100 pt-5 sm:flex-row sm:justify-end">
+              <div className="flex flex-col-reverse gap-2 border-t border-[var(--border)] pt-5 sm:flex-row sm:justify-end">
                 <Button
                   variant="secondary"
                   disabled={saving}
@@ -689,7 +689,7 @@ export function AccountDetailView({
                 />
               </FormField>
 
-              <div className="flex flex-col-reverse gap-2 border-t border-slate-100 pt-5 sm:flex-row sm:justify-end">
+              <div className="flex flex-col-reverse gap-2 border-t border-[var(--border)] pt-5 sm:flex-row sm:justify-end">
                 <Button
                   variant="secondary"
                   disabled={saving}

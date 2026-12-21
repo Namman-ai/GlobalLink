@@ -8,7 +8,7 @@ Tài liệu này tổng hợp hiện trạng dự án và đề xuất **thứ t
 
 Trong tổng số **43 ticket** của toàn bộ backlog (`GL-28` đến `GL-70`):
 
-- **Đã hoàn tất (34/40 ticket trong Sprint):**
+- **Đã hoàn tất (35/41 ticket trong Sprint):**
   - **Tài liệu (E8):** `GL-61` ([S25] Tài liệu yêu cầu), `GL-62` ([S26] Đặc tả Use Case, Activity, Sequence), `GL-63` ([S27] Thiết kế dữ liệu, phân quyền, kiến trúc), `GL-64` ([S28] Wireframe giao diện).
   - **Kỹ thuật:**
     - `GL-28` ([T01] Khởi tạo hạ tầng dự án – Next.js, TypeScript, Tailwind, Supabase).
@@ -41,8 +41,9 @@ Trong tổng số **43 ticket** của toàn bộ backlog (`GL-28` đến `GL-70`
     - `GL-55` ([T11] Kiểm tra màn hình nhỏ và trình duyệt – kiểm tra thực tế 2 vòng trên Google Chrome `159.0.8154.108` (`375×667`, `640×800`, `768×1024`, `1280×720`) với bản production build `http://localhost:3001` và Supabase Local: Pass 1 ghi nhận 14 ảnh `before-*` (phát hiện header công khai `/`, `/tu-van` gãy dòng/cắt mép, `Tư vấn AI` đè footer, căn lề zíc-zắc `<dl>` lớp học, rớt `đ`/gãy mã `DK-` ở `NewPaymentFlow`/`StudentBalanceView`, stepper chật, `Chi tiết >` gãy 3 dòng ở `/consultations` `768px`, và lỗi hệ thống `<Button>` icon chồng lên chữ); khắc phục trên 23 tệp UI không đụng logic/API; chạy sạch `lint`, `tsc --noEmit`, `npm test` (176/176) và `next build` (33/33 route); Pass 2 xác nhận đạt với 22 ảnh `after-*` và `0` lỗi JS Console; lưu báo cáo tại `docs/GL-55_Bao_cao_kiem_tra_man_hinh_nho_va_trinh_duyet_NFR09.md` và 36 ảnh minh chứng tại `docs/evidence/gl-55/`).
     - `GL-57` ([S21] Kiểm thử hệ thống P0 (`TC01–TC18`) – hoàn tất kiểm thử 2 lớp (hộp đen thủ công trên trình duyệt + 13/13 script live integration trên Supabase Local), phát hiện và xử lý triệt để Bug `GL-72` (PR `#28`, `2085b58` — lỗi nút `Đang đăng nhập...` xoay vòng sau đăng xuất do `<Activity>` của Next.js `cacheComponents`), đồng bộ assertion ở 3 script live integration (`classes`, `students`, `teachers`), re-test đạt `18/18` TC P0 `PASS`, `npm test` `177/177` pass, `lint`/`tsc --noEmit`/`next build` sạch lỗi; lưu báo cáo tại `docs/GL-57_Bao_cao_kiem_thu_he_thong_P0_TC01_TC18.md`, kịch bản tại `docs/GL-57_Huong_dan_cai_dat_va_Kich_ban_kiem_thu_18TC.md` và minh chứng tại `docs/evidence/gl-57/`).
     - `GL-58` ([S22] Kiểm thử chatbot và bảo mật (`TC19–TC27`) – hoàn tất kiểm thử 2 lớp (`lint`/`tsc --noEmit` 0 lỗi, `npm test` `177/177` pass, `next build` `33/33` route + `5/5` script live integration trên Supabase Local + hộp đen thủ công trên trình duyệt/API/Cron), đạt `9/9` TC `TC19–TC27` `PASS` (0 Bug, kiểm chứng `CB01–CB03`, `AU06`, `BR14–BR18`, `NFR02/06/10`); lưu báo cáo tại `docs/GL-58_Bao_cao_kiem_thu_chatbot_va_bao_mat_TC19_TC27.md`, kịch bản tại `docs/GL-58_Huong_dan_cai_dat_va_Kich_ban_kiem_thu_9TC.md` và 22 tệp minh chứng tại `docs/evidence/gl-58/`).
+    - `GL-73` (Hoàn thiện thẩm mỹ giao diện trước triển khai — UI Polish — Liquid Glass Navy-Slate – áp dụng hệ thống thiết kế Liquid Glass + Deep Navy-Slate trên toàn bộ tầng trình bày gồm `globals.css`, `layout.tsx`, `src/app/page.tsx`, `src/app/tu-van/page.tsx`, bộ UI dùng chung `src/components/ui/*`, khung điều hướng `src/components/layout/*` với thanh tiêu đề không viền thoáng mắt trên cả dashboard & trang chủ, `ChatWidget`, `/login`, `/tu-van`, `/courses`, `/teachers`, `/classes`, `/students`, `/enrollments`, `/payments`, `/balances`, `/consultations` và `/admin/accounts`; giữ nguyên toàn bộ `print:*`, ràng buộc responsive `GL-55`, `instant = false` & cleanup `useLayoutEffect` của `GL-72`, không thay đổi API/service/RLS/lib/package.json; hồi quy sạch `npm run lint`, `npx tsc --noEmit`, `npm test` `177/177` pass và `next build` `33/33` route).
 - **Chưa triển khai (6 ticket trong Sprint 2 + 3 ticket Backlog P2):**
-  - Toàn bộ luồng nghiệp vụ nội bộ, công khai, nhóm Chatbot AI (`GL-43`–`GL-49`), unit test công thức/trạng thái lớp (`GL-53`), đo hiệu năng màn hình danh sách (`GL-54`), kiểm tra màn hình nhỏ/trình duyệt (`GL-55`), kiểm thử hệ thống P0 (`GL-57`) và kiểm thử chatbot/bảo mật (`GL-58`) đã hoàn tất; phần còn lại là nhóm triển khai/báo cáo/rà soát bí mật (`GL-56`, `GL-59`–`GL-60`, `GL-65`–`GL-67`).
+  - Toàn bộ luồng nghiệp vụ nội bộ, công khai, nhóm Chatbot AI (`GL-43`–`GL-49`), unit test công thức/trạng thái lớp (`GL-53`), đo hiệu năng màn hình danh sách (`GL-54`), kiểm tra màn hình nhỏ/trình duyệt (`GL-55`), kiểm thử hệ thống P0 (`GL-57`), kiểm thử chatbot/bảo mật (`GL-58`) và hoàn thiện thẩm mỹ giao diện (`GL-73`) đã hoàn tất; phần còn lại là nhóm triển khai/báo cáo/rà soát bí mật (`GL-56`, `GL-59`–`GL-60`, `GL-65`–`GL-67`).
 
 ---
 
@@ -80,12 +81,11 @@ Trong tổng số **43 ticket** của toàn bộ backlog (`GL-28` đến `GL-70`
 
 ### Giai đoạn 4 — Kiểm thử, Hiệu năng & Triển khai (Epic E7)
 
-*Mục tiêu: Đảm bảo chất lượng toàn hệ thống P0–P1, đo hiệu năng thực tế và đưa bản ổn định lên Vercel. (`GL-53`, `GL-54`, `GL-55`, `GL-57`, `GL-58` đã hoàn tất).*
+*Mục tiêu: Đảm bảo chất lượng toàn hệ thống P0–P1, đo hiệu năng thực tế và đưa bản ổn định lên Vercel. (`GL-53`, `GL-54`, `GL-55`, `GL-57`, `GL-58`, `GL-73` đã hoàn tất).*
 
 | Thứ tự | Mã Jira | Mã tạm | Tên task | Sprint | Phụ trách | Phụ thuộc | Ghi chú triển khai |
 | :---: | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
-| 1 | `GL-73` | — | Hoàn thiện thẩm mỹ giao diện trước triển khai (UI Polish — Liquid Glass) | S2 | Phụng | `GL-58` (đã xong) | Chỉ chỉnh lớp trình bày theo hệ thống thiết kế Liquid Glass Navy-Slate; không đổi API/logic/RLS; chạy đầy đủ hồi quy trước khi sang `GL-59` (đang thực hiện Giai đoạn 1: nền tảng UI/Layout + 2 trang mẫu `/` và `/courses`). |
-| 2 | `GL-59` | `S23` | [S23] Triển khai bản ổn định trên Vercel | S2 | Phụng | `GL-57`, `GL-58` (đã xong), `GL-73` | Deploy bản đã qua kiểm thử lên Vercel; cấu hình đầy đủ biến môi trường phía server (nhấn mạnh `GEMINI_MODEL=gemini-3.5-flash-lite` và `CRON_SECRET` cho `/api/cron/chat-cleanup`). |
+| 1 | `GL-59` | `S23` | [S23] Triển khai bản ổn định trên Vercel | S2 | Phụng | `GL-57`, `GL-58`, `GL-73` (đã xong) | Deploy bản đã qua kiểm thử và hoàn thiện giao diện Liquid Glass lên Vercel; cấu hình đầy đủ biến môi trường phía server (nhấn mạnh `GEMINI_MODEL=gemini-3.5-flash-lite` và `CRON_SECRET` cho `/api/cron/chat-cleanup`). |
 
 ---
 
