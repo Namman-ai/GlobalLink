@@ -268,11 +268,11 @@ export function ClassesWorkspace() {
           <button
             type="button"
             onClick={() => openDetail(row.id)}
-            className="text-left font-semibold text-slate-900 hover:text-blue-600"
+            className="text-left font-semibold text-[var(--foreground)] transition-colors hover:text-[var(--primary)]"
           >
             {row.code}
           </button>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--muted-foreground)]">
             {row.course_name || row.course_code}
           </p>
         </div>
@@ -285,8 +285,8 @@ export function ClassesWorkspace() {
         <span
           className={
             row.teacher_name
-              ? 'text-sm text-slate-800'
-              : 'text-sm font-medium text-amber-700'
+              ? 'text-sm text-[var(--foreground)]'
+              : 'text-sm font-semibold text-[var(--warning-text)]'
           }
         >
           {row.teacher_name ?? 'Chưa phân công'}
@@ -297,7 +297,7 @@ export function ClassesWorkspace() {
       key: 'start_date',
       header: 'Khai giảng',
       cell: (row) => (
-        <span className="whitespace-nowrap text-sm text-slate-700">
+        <span className="whitespace-nowrap text-sm tabular-nums text-[var(--foreground)]/85">
           {formatDateVi(row.start_date)}
         </span>
       ),
@@ -306,7 +306,7 @@ export function ClassesWorkspace() {
       key: 'schedule',
       header: 'Lịch học',
       cell: (row) => (
-        <span className="text-sm text-slate-600">
+        <span className="text-sm text-[var(--muted-foreground)]">
           {row.schedule_text?.trim() || 'Chưa cập nhật'}
         </span>
       ),
@@ -317,13 +317,13 @@ export function ClassesWorkspace() {
       align: 'center',
       cell: (row) => (
         <div className="space-y-0.5">
-          <p className="font-semibold text-slate-900">
+          <p className="font-semibold tabular-nums text-[var(--foreground)]">
             {row.enrolled_count}/{row.max_students}
           </p>
           {row.status === 'enrolling' && (
             <p
-              className={`text-xs font-medium ${
-                row.is_full ? 'text-amber-700' : 'text-emerald-700'
+              className={`text-xs font-semibold tabular-nums ${
+                row.is_full ? 'text-[var(--warning-text)]' : 'text-[var(--success)]'
               }`}
             >
               {row.is_full ? 'Hết chỗ' : `Còn ${row.remaining_seats} chỗ`}
@@ -400,64 +400,66 @@ export function ClassesWorkspace() {
       )}
 
       <div className="space-y-4">
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-          <div className="relative md:col-span-6">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <TextInput
-              aria-label="Tìm theo mã lớp hoặc khóa học"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Tìm theo mã lớp hoặc khóa học..."
-              className="pl-9"
-            />
-          </div>
+        <div className="glass-decorative rounded-2xl p-3.5">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
+            <div className="relative md:col-span-6">
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--muted-foreground)]" />
+              <TextInput
+                aria-label="Tìm theo mã lớp hoặc khóa học"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Tìm theo mã lớp hoặc khóa học..."
+                className="pl-10"
+              />
+            </div>
 
-          <div className="md:col-span-3">
-            <SelectInput
-              aria-label="Lọc theo khóa học"
-              value={courseFilter}
-              onChange={(event) => {
-                setCourseFilter(event.target.value);
-                setPage(1);
-              }}
-            >
-              <option value="all">Tất cả khóa học</option>
-              {courseOptions.map((course) => (
-                <option key={course.id} value={course.id}>
-                  {course.code} · {course.name}
-                </option>
-              ))}
-            </SelectInput>
-          </div>
+            <div className="md:col-span-3">
+              <SelectInput
+                aria-label="Lọc theo khóa học"
+                value={courseFilter}
+                onChange={(event) => {
+                  setCourseFilter(event.target.value);
+                  setPage(1);
+                }}
+              >
+                <option value="all">Tất cả khóa học</option>
+                {courseOptions.map((course) => (
+                  <option key={course.id} value={course.id}>
+                    {course.code} · {course.name}
+                  </option>
+                ))}
+              </SelectInput>
+            </div>
 
-          <div className="md:col-span-3">
-            <SelectInput
-              aria-label="Lọc theo trạng thái lớp"
-              value={statusFilter}
-              onChange={(event) => {
-                setStatusFilter(event.target.value as StatusFilter);
-                setPage(1);
-              }}
-            >
-              <option value="all">Mọi trạng thái</option>
-              <option value="preparing">Chuẩn bị</option>
-              <option value="enrolling">Đang tuyển sinh</option>
-              <option value="in_progress">Đang học</option>
-              <option value="completed">Đã kết thúc</option>
-              <option value="cancelled">Đã hủy</option>
-            </SelectInput>
+            <div className="md:col-span-3">
+              <SelectInput
+                aria-label="Lọc theo trạng thái lớp"
+                value={statusFilter}
+                onChange={(event) => {
+                  setStatusFilter(event.target.value as StatusFilter);
+                  setPage(1);
+                }}
+              >
+                <option value="all">Mọi trạng thái</option>
+                <option value="preparing">Chuẩn bị</option>
+                <option value="enrolling">Đang tuyển sinh</option>
+                <option value="in_progress">Đang học</option>
+                <option value="completed">Đã kết thúc</option>
+                <option value="cancelled">Đã hủy</option>
+              </SelectInput>
+            </div>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
-          <p className="font-medium">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-sm text-[var(--muted-foreground)]">
+          <p className="font-semibold tabular-nums">
             {pagination ? `${pagination.total} lớp học` : ''}
           </p>
           {hasFilter && (
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:text-blue-700"
+              className="inline-flex items-center gap-1 rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-[var(--primary)] transition-colors hover:bg-white"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Xóa bộ lọc</span>
@@ -503,8 +505,8 @@ export function ClassesWorkspace() {
         />
 
         {pagination && pagination.totalPages > 1 && (
-          <div className="flex items-center justify-between border-t border-slate-200 pt-4 text-sm">
-            <span className="text-slate-600">
+          <div className="glass-decorative flex items-center justify-between rounded-2xl px-4 py-3 text-sm">
+            <span className="font-medium tabular-nums text-[var(--muted-foreground)]">
               Trang {pagination.page} / {pagination.totalPages}
             </span>
             <div className="flex items-center gap-2">

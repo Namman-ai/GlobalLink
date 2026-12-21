@@ -334,7 +334,7 @@ export function StudentForm({
       <button
         type="button"
         onClick={requestLeave}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
+        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[var(--muted-foreground)] transition-colors hover:bg-white/60 hover:text-[var(--foreground)]"
       >
         <ArrowLeft className="h-4 w-4" />
         <span>
@@ -342,11 +342,11 @@ export function StudentForm({
         </span>
       </button>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+      <div className="glass-content rounded-3xl p-6 sm:p-7">
+        <h2 className="text-xl font-extrabold tracking-[-0.025em] text-[var(--foreground)] sm:text-2xl">
           {mode === 'create' ? 'Thêm học viên' : 'Chỉnh sửa hồ sơ học viên'}
         </h2>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-[var(--muted-foreground)]">
           {mode === 'create'
             ? 'Nhập thông tin hồ sơ học viên mới. Có thể để trống mã học viên để hệ thống tự sinh.'
             : 'Cập nhật thông tin liên hệ và ngày sinh của học viên.'}
@@ -445,8 +445,8 @@ export function StudentForm({
               />
 
               {mode === 'create' && (
-                <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-                  <label className="flex cursor-pointer items-center gap-2.5 text-sm font-semibold text-slate-900">
+                <div className="glass-decorative rounded-2xl p-4">
+                  <label className="flex cursor-pointer items-center gap-2.5 text-sm font-semibold text-[var(--foreground)]">
                     <input
                       type="checkbox"
                       checked={addGuardianWithStudent}
@@ -454,13 +454,13 @@ export function StudentForm({
                         setAddGuardianWithStudent(event.target.checked)
                       }
                       disabled={submitting}
-                      className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                      className="h-4 w-4 rounded border-[var(--input)] accent-[var(--primary)]"
                     />
                     <span>Thêm ngay thông tin người giám hộ kèm hồ sơ</span>
                   </label>
 
                   {addGuardianWithStudent && (
-                    <div className="mt-4 space-y-4 border-t border-slate-200 pt-4">
+                    <div className="mt-4 space-y-4 border-t border-[var(--border)] pt-4">
                       <FormField
                         htmlFor="student-guardian-full-name"
                         label="Họ và tên người giám hộ"
@@ -599,7 +599,7 @@ export function StudentForm({
             </FormField>
           </div>
 
-          <div className="flex flex-col-reverse gap-2 border-t border-slate-100 pt-5 sm:flex-row sm:justify-end">
+          <div className="flex flex-col-reverse gap-2 border-t border-[var(--border)] pt-5 sm:flex-row sm:justify-end">
             <Button
               variant="secondary"
               onClick={requestLeave}

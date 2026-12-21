@@ -224,11 +224,11 @@ export function TeachersWorkspace() {
           <button
             type="button"
             onClick={() => openDetail(row.id)}
-            className="text-left font-semibold text-slate-900 hover:text-blue-600"
+            className="text-left font-semibold text-[var(--foreground)] transition-colors hover:text-[var(--primary)]"
           >
             {row.full_name}
           </button>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--muted-foreground)]">
             {row.expertise?.trim() || 'Chưa cập nhật chuyên môn'}
           </p>
         </div>
@@ -239,10 +239,10 @@ export function TeachersWorkspace() {
       header: 'Liên hệ',
       cell: (row) => (
         <div className="space-y-0.5">
-          <p className="font-mono text-sm text-slate-800">
+          <p className="font-mono text-sm tabular-nums text-[var(--foreground)]">
             {row.phone?.trim() || '—'}
           </p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--muted-foreground)]">
             {row.email?.trim() || 'Chưa có email'}
           </p>
         </div>
@@ -254,11 +254,11 @@ export function TeachersWorkspace() {
       align: 'center',
       cell: (row) => (
         <div className="space-y-0.5">
-          <p className="font-medium text-slate-800">
+          <p className="font-medium tabular-nums text-[var(--foreground)]">
             {row.active_class_count} lớp đang mở
           </p>
           {row.total_class_count > row.active_class_count && (
-            <p className="text-xs text-slate-500">
+            <p className="text-xs tabular-nums text-[var(--muted-foreground)]">
               Tổng {row.total_class_count} lớp
             </p>
           )}
@@ -333,43 +333,45 @@ export function TeachersWorkspace() {
       )}
 
       <div className="space-y-4">
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-          <div className="relative md:col-span-9">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <TextInput
-              aria-label="Tìm theo tên, chuyên môn, số điện thoại hoặc email"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Tìm theo tên, chuyên môn, số điện thoại hoặc email..."
-              className="pl-9"
-            />
-          </div>
+        <div className="glass-decorative rounded-2xl p-3.5">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
+            <div className="relative md:col-span-9">
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--muted-foreground)]" />
+              <TextInput
+                aria-label="Tìm theo tên, chuyên môn, số điện thoại hoặc email"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Tìm theo tên, chuyên môn, số điện thoại hoặc email..."
+                className="pl-10"
+              />
+            </div>
 
-          <div className="md:col-span-3">
-            <SelectInput
-              aria-label="Lọc theo trạng thái làm việc"
-              value={statusFilter}
-              onChange={(event) => {
-                setStatusFilter(event.target.value as StatusFilter);
-                setPage(1);
-              }}
-            >
-              <option value="all">Mọi trạng thái</option>
-              <option value="active">Đang làm việc</option>
-              <option value="inactive">Đã nghỉ</option>
-            </SelectInput>
+            <div className="md:col-span-3">
+              <SelectInput
+                aria-label="Lọc theo trạng thái làm việc"
+                value={statusFilter}
+                onChange={(event) => {
+                  setStatusFilter(event.target.value as StatusFilter);
+                  setPage(1);
+                }}
+              >
+                <option value="all">Mọi trạng thái</option>
+                <option value="active">Đang làm việc</option>
+                <option value="inactive">Đã nghỉ</option>
+              </SelectInput>
+            </div>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
-          <p className="font-medium">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-sm text-[var(--muted-foreground)]">
+          <p className="font-semibold tabular-nums">
             {pagination ? `${pagination.total} giáo viên` : ''}
           </p>
           {hasFilter && (
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:text-blue-700"
+              className="inline-flex items-center gap-1 rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-[var(--primary)] transition-colors hover:bg-white"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Xóa bộ lọc</span>
@@ -416,8 +418,8 @@ export function TeachersWorkspace() {
         />
 
         {pagination && pagination.totalPages > 1 && (
-          <div className="flex items-center justify-between border-t border-slate-200 pt-4 text-sm">
-            <span className="text-slate-600">
+          <div className="glass-decorative flex items-center justify-between rounded-2xl px-4 py-3 text-sm">
+            <span className="font-medium tabular-nums text-[var(--muted-foreground)]">
               Trang {pagination.page} / {pagination.totalPages}
             </span>
             <div className="flex items-center gap-2">

@@ -92,7 +92,7 @@ export function StudentDetailView({
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
+        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[var(--muted-foreground)] transition-colors hover:bg-white/60 hover:text-[var(--foreground)]"
       >
         <ArrowLeft className="h-4 w-4" />
         <span>Về danh sách học viên</span>
@@ -110,13 +110,13 @@ export function StudentDetailView({
       )}
 
       {!loading && !error && student && (isCashier || !isStudentDetail(student)) && (
-        <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <div className="glass-content space-y-6 rounded-3xl p-6 sm:p-7">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="info">{student.student_code}</Badge>
               <Badge variant="neutral">Phạm vi Thu ngân</Badge>
             </div>
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+            <h2 className="text-xl font-extrabold tracking-[-0.025em] text-[var(--foreground)] sm:text-2xl">
               {student.full_name}
             </h2>
           </div>
@@ -127,38 +127,38 @@ export function StudentDetailView({
             message="Vai trò Thu ngân chỉ xem mã học viên, họ và tên và số điện thoại liên hệ phục vụ lập phiếu thu và tra cứu công nợ."
           />
 
-          <dl className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-slate-50/70 px-4">
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Mã học viên</dt>
-              <dd className="font-mono text-sm font-semibold text-slate-900">
+          <dl className="glass-decorative divide-y divide-[var(--border)]/70 rounded-2xl px-4 sm:px-5">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <dt className="text-sm text-[var(--muted-foreground)]">Mã học viên</dt>
+              <dd className="font-mono text-sm font-semibold text-[var(--foreground)] sm:text-right">
                 {student.student_code}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Họ và tên</dt>
-              <dd className="text-sm font-semibold text-slate-900">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <dt className="text-sm text-[var(--muted-foreground)]">Họ và tên</dt>
+              <dd className="text-sm font-semibold text-[var(--foreground)] sm:text-right">
                 {student.full_name}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Số điện thoại</dt>
-              <dd className="font-mono text-sm font-semibold text-slate-900">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <dt className="text-sm text-[var(--muted-foreground)]">Số điện thoại</dt>
+              <dd className="font-mono text-sm font-semibold tabular-nums text-[var(--foreground)] sm:text-right">
                 {student.phone?.trim() || 'Chưa cập nhật'}
               </dd>
             </div>
           </dl>
 
-          <div className="flex flex-wrap items-center gap-3 border-t border-slate-100 pt-4">
+          <div className="flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-4">
             <Link
               href={`/balances?student_id=${student.id}`}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-white/75 px-4 py-2 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-white"
             >
               <span>Tra cứu công nợ</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href={`/payments/new?student_id=${student.id}`}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-white shadow-[0_8px_18px_var(--primary-soft)] transition-all hover:bg-[var(--primary-hover)]"
             >
               <span>Lập phiếu thu</span>
               <ArrowRight className="h-4 w-4" />
@@ -168,7 +168,7 @@ export function StudentDetailView({
       )}
 
       {!loading && !error && student && !isCashier && isStudentDetail(student) && (
-        <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <div className="glass-content space-y-6 rounded-3xl p-6 sm:p-7">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
             <div className="min-w-0 space-y-2">
               <div className="flex flex-wrap items-center gap-2">
@@ -182,7 +182,7 @@ export function StudentDetailView({
                   <Badge variant="danger">Thiếu người giám hộ</Badge>
                 )}
               </div>
-              <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+              <h2 className="text-xl font-extrabold tracking-[-0.025em] text-[var(--foreground)] sm:text-2xl">
                 {student.full_name}
               </h2>
             </div>
@@ -191,14 +191,14 @@ export function StudentDetailView({
               <div className="flex flex-wrap items-center gap-2 lg:shrink-0">
                 <Link
                   href={`/enrollments/new?student_id=${student.id}`}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-white shadow-[0_8px_18px_var(--primary-soft)] transition-all hover:bg-[var(--primary-hover)]"
                 >
                   <BookOpenCheck className="h-4 w-4" />
                   <span>Đăng ký lớp</span>
                 </Link>
                 <Link
                   href={`/balances?student_id=${student.id}`}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[var(--border)] bg-white/75 px-4 py-2 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-white"
                 >
                   <span>Xem công nợ</span>
                   <ArrowRight className="h-4 w-4" />
@@ -237,42 +237,42 @@ export function StudentDetailView({
             </AlertBanner>
           )}
 
-          <dl className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-slate-50/70 px-4">
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Mã học viên</dt>
-              <dd className="font-mono text-sm font-semibold text-slate-900">
+          <dl className="glass-decorative divide-y divide-[var(--border)]/70 rounded-2xl px-4 sm:px-5">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <dt className="text-sm text-[var(--muted-foreground)]">Mã học viên</dt>
+              <dd className="font-mono text-sm font-semibold text-[var(--foreground)] sm:text-right">
                 {student.student_code}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Ngày sinh</dt>
-              <dd className="text-sm font-semibold text-slate-900">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <dt className="text-sm text-[var(--muted-foreground)]">Ngày sinh</dt>
+              <dd className="text-sm font-semibold tabular-nums text-[var(--foreground)] sm:text-right">
                 {formatDateVi(student.date_of_birth)} ({student.age} tuổi)
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Số điện thoại</dt>
-              <dd className="font-mono text-sm font-semibold text-slate-900">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <dt className="text-sm text-[var(--muted-foreground)]">Số điện thoại</dt>
+              <dd className="font-mono text-sm font-semibold tabular-nums text-[var(--foreground)] sm:text-right">
                 {student.phone?.trim() || 'Chưa cập nhật'}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-              <dt className="shrink-0 text-sm text-slate-500">Email</dt>
-              <dd className="min-w-0 break-all text-sm font-semibold text-slate-900 sm:text-right">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <dt className="shrink-0 text-sm text-[var(--muted-foreground)]">Email</dt>
+              <dd className="min-w-0 break-all text-sm font-semibold text-[var(--foreground)] sm:text-right">
                 {student.email?.trim() || 'Chưa cập nhật'}
               </dd>
             </div>
           </dl>
 
-          <div className="space-y-3 border-t border-slate-100 pt-5">
+          <div className="space-y-3 border-t border-[var(--border)] pt-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-base font-bold text-slate-900">
+                <h3 className="text-base font-extrabold tracking-[-0.015em] tabular-nums text-[var(--foreground)]">
                   Phụ huynh / Người giám hộ ({student.active_guardian_count} đang
                   liên hệ)
                 </h3>
                 {student.is_minor && (
-                  <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--muted-foreground)]">
                     <ShieldAlert className="h-3.5 w-3.5" />
                     <span>Bắt buộc với học viên dưới 18 tuổi</span>
                   </span>
@@ -317,15 +317,15 @@ export function StudentDetailView({
                 }
               />
             ) : (
-              <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
+              <ul className="glass-decorative divide-y divide-[var(--border)]/70 overflow-hidden rounded-2xl">
                 {student.guardians.map((guardian) => (
                   <li
                     key={guardian.id}
-                    className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+                    className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="min-w-0 space-y-0.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold text-slate-900">
+                        <span className="font-semibold text-[var(--foreground)]">
                           {guardian.full_name}
                         </span>
                         <Badge variant="neutral">{guardian.relationship}</Badge>
@@ -337,8 +337,8 @@ export function StudentDetailView({
                             : 'Ngừng hoạt động'}
                         </Badge>
                       </div>
-                      <p className="break-all text-xs text-slate-600">
-                        <span className="font-mono">{guardian.phone}</span>
+                      <p className="break-all text-xs text-[var(--muted-foreground)]">
+                        <span className="font-mono tabular-nums">{guardian.phone}</span>
                         {guardian.email ? ` · ${guardian.email}` : ''}
                       </p>
                     </div>
@@ -373,14 +373,14 @@ export function StudentDetailView({
             )}
           </div>
 
-          <div className="space-y-3 border-t border-slate-100 pt-5">
+          <div className="space-y-3 border-t border-[var(--border)] pt-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-base font-bold text-slate-900">
+              <h3 className="text-base font-extrabold tracking-[-0.015em] tabular-nums text-[var(--foreground)]">
                 Lớp đã đăng ký ({student.enrollments.length})
               </h3>
               <Link
                 href={`/enrollments?student_id=${student.id}`}
-                className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-medium text-blue-600 hover:text-blue-700"
+                className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-[var(--primary)] hover:text-[var(--primary-hover)]"
               >
                 <span>Xem tất cả đăng ký</span>
                 <ArrowRight className="h-4 w-4 shrink-0" />
@@ -397,11 +397,11 @@ export function StudentDetailView({
                 {student.enrollments.map((enrollment) => (
                   <li
                     key={enrollment.id}
-                    className="rounded-xl border border-slate-200 bg-slate-50/60 p-4"
+                    className="glass-decorative rounded-2xl p-4"
                   >
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold text-slate-900">
+                        <span className="font-semibold text-[var(--foreground)]">
                           {enrollment.class_code} ·{' '}
                           {enrollment.course_name || enrollment.course_code}
                         </span>
@@ -414,18 +414,18 @@ export function StudentDetailView({
                         </Badge>
                       </div>
                       <div className="flex shrink-0 flex-wrap items-center gap-3">
-                        <span className="whitespace-nowrap text-sm font-semibold text-slate-900">
+                        <span className="whitespace-nowrap text-sm font-semibold tabular-nums text-[var(--foreground)]">
                           Phải thu: {formatVnd(enrollment.amount_due)}
                         </span>
                         <Link
                           href={`/enrollments?id=${enrollment.id}`}
-                          className="whitespace-nowrap text-xs font-semibold text-blue-600 hover:text-blue-700 hover:underline"
+                          className="whitespace-nowrap text-xs font-semibold text-[var(--primary)] hover:text-[var(--primary-hover)] hover:underline"
                         >
                           Chi tiết
                         </Link>
                       </div>
                     </div>
-                    <p className="mt-1.5 text-xs text-slate-600">
+                    <p className="mt-1.5 text-xs text-[var(--muted-foreground)]">
                       Khai giảng {formatDateVi(enrollment.start_date)}
                       {enrollment.schedule_text
                         ? ` · ${enrollment.schedule_text}`
