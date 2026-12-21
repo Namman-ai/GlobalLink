@@ -1,8 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useState, type FormEvent } from 'react';
+import { useLayoutEffect, useState, type FormEvent } from 'react';
 import { AlertCircle, Eye, EyeOff, Loader2, Lock, Mail } from 'lucide-react';
 
 interface LoginFormProps {
@@ -29,13 +28,23 @@ interface LoginApiResponse {
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function LoginForm({ nextPath, initialError = null }: LoginFormProps) {
-  const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(initialError);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+
+  useLayoutEffect(() => {
+    return () => {
+      setEmail('');
+      setPassword('');
+      setShowPassword(false);
+      setIsSubmitting(false);
+      setFieldErrors({});
+      setFormError(initialError);
+    };
+  }, [initialError]);
 
   function validateInputs(): boolean {
     const nextFieldErrors: FieldErrors = {};
@@ -100,9 +109,16 @@ export function LoginForm({ nextPath, initialError = null }: LoginFormProps) {
         return;
       }
 
-      const redirectTo = payload.data?.redirectTo || '/';
-      router.replace(redirectTo);
-      router.refresh();
+      const rawRedirect = payload.data?.redirectTo;
+      const redirectTo =
+        typeof rawRedirect === 'string' &&
+        rawRedirect.startsWith('/') &&
+        !rawRedirect.startsWith('//')
+          ? rawRedirect
+          : '/';
+      setPassword('');
+      setShowPassword(false);
+      window.location.replace(redirectTo);
     } catch {
       setFormError('Không thể kết nối đến máy chủ, vui lòng thử lại');
       setIsSubmitting(false);

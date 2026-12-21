@@ -1,7 +1,7 @@
 'use client';
 
-import { usePathname, useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { useLayoutEffect, useState } from 'react';
 import { Loader2, LogOut, Menu, UserCircle } from 'lucide-react';
 import { getPageTitleForPath, ROLE_LABELS } from '@/lib/auth/permissions';
 import type { UserRole } from '@/types/database';
@@ -20,10 +20,16 @@ export function Header({
   onOpenMobileMenu,
 }: HeaderProps) {
   const pathname = usePathname();
-  const router = useRouter();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState<string | null>(null);
   const breadcrumb = getPageTitleForPath(pathname, role);
+
+  useLayoutEffect(() => {
+    return () => {
+      setIsLoggingOut(false);
+      setLogoutError(null);
+    };
+  }, []);
 
   async function handleLogout() {
     if (isLoggingOut) {
@@ -44,8 +50,7 @@ export function Header({
         return;
       }
 
-      router.replace('/login');
-      router.refresh();
+      window.location.replace('/login');
     } catch {
       setLogoutError('Không thể đăng xuất, vui lòng thử lại');
       setIsLoggingOut(false);
