@@ -287,14 +287,14 @@ export function ChatWidget() {
           id="global-link-chat-panel"
           role="dialog"
           aria-label="Tư vấn AI Global Link"
-          className="fixed inset-x-3 bottom-3 z-50 flex h-[min(calc(100dvh-1.5rem),560px)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl sm:static sm:h-[min(calc(100dvh-2.5rem),540px)] sm:w-[388px]"
+          className="glass-panel glass-lift fixed inset-x-3 bottom-3 z-50 flex h-[min(calc(100dvh-1.5rem),560px)] flex-col overflow-hidden rounded-3xl sm:static sm:h-[min(calc(100dvh-2.5rem),540px)] sm:w-[388px]"
         >
-          <div className="flex items-center justify-between gap-2 bg-blue-600 px-4 py-3 text-white">
+          <div className="flex items-center justify-between gap-2 bg-gradient-to-r from-[#1f3a68] to-[#294a82] px-4 py-3.5 text-white">
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold sm:text-base">
+              <p className="truncate text-sm font-bold tracking-[-0.01em] sm:text-base">
                 Tư vấn AI Global Link
               </p>
-              <p className="truncate text-xs text-blue-100">
+              <p className="truncate text-xs text-white/80">
                 Hỗ trợ khóa học, học phí &amp; lịch khai giảng
               </p>
             </div>
@@ -306,7 +306,7 @@ export function ChatWidget() {
                   disabled={isLoading}
                   aria-label="Bắt đầu cuộc trò chuyện mới"
                   title="Cuộc trò chuyện mới"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-blue-100 transition-colors hover:bg-blue-700 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white/85 transition-colors hover:bg-white/15 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <RotateCcw className="h-4 w-4" />
                 </button>
@@ -316,7 +316,7 @@ export function ChatWidget() {
                 onClick={handleClose}
                 aria-label="Đóng khung chat"
                 title="Thu gọn"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-blue-100 transition-colors hover:bg-blue-700 hover:text-white"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white/85 transition-colors hover:bg-white/15 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -326,7 +326,7 @@ export function ChatWidget() {
           <div
             role="log"
             aria-live="polite"
-            className="flex-1 space-y-3 overflow-y-auto bg-slate-50 p-4"
+            className="flex-1 space-y-3 overflow-y-auto bg-[#eceef3]/60 p-4"
           >
             {displayedMessages.map((msg) => {
               const isUser = msg.sender === 'user';
@@ -344,14 +344,14 @@ export function ChatWidget() {
                   <div
                     className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                       isUser
-                        ? 'bg-blue-600 text-white'
+                        ? 'bg-[var(--primary)] text-white shadow-[0_6px_16px_var(--primary-soft)]'
                         : isFallback
-                          ? 'border border-amber-200 bg-amber-50 text-slate-800'
-                          : 'border border-slate-200 bg-white text-slate-800'
+                          ? 'border border-[#b07708]/25 bg-[#b07708]/12 text-[var(--foreground)]'
+                          : 'border border-[var(--border)] bg-white/90 text-[var(--foreground)] shadow-xs'
                     }`}
                   >
                     {isFallback && (
-                      <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-amber-800">
+                      <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-[var(--warning-text)]">
                         <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                         <span>Trợ lý AI đang gián đoạn</span>
                       </div>
@@ -360,11 +360,11 @@ export function ChatWidget() {
                       {msg.content}
                     </p>
                     {!isUser && msg.suggestConsultation && (
-                      <div className="mt-2.5 border-t border-slate-200/80 pt-2">
+                      <div className="mt-2.5 border-t border-[var(--border)] pt-2">
                         <Link
                           href={targetUrl}
                           onClick={handleClose}
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary)] underline underline-offset-4 hover:text-[var(--primary-hover)]"
                         >
                           <span>{ctaLabel}</span>
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -378,8 +378,8 @@ export function ChatWidget() {
 
             {isLoading && (
               <div role="status" className="flex justify-start">
-                <div className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-600">
-                  <Loader2 className="h-4 w-4 animate-spin text-blue-600" />
+                <div className="inline-flex items-center gap-2 rounded-2xl border border-[var(--border)] bg-white/90 px-3.5 py-2.5 text-sm text-[var(--muted-foreground)] shadow-xs">
+                  <Loader2 className="h-4 w-4 animate-spin text-[var(--primary)]" />
                   <span>Đang trả lời...</span>
                 </div>
               </div>
@@ -387,12 +387,12 @@ export function ChatWidget() {
             <div ref={messagesEndRef} />
           </div>
 
-          <div className="space-y-2 border-t border-slate-200 bg-white px-3.5 pt-2.5 pb-3.5">
+          <div className="space-y-2 border-t border-[var(--border)] bg-white/80 px-3.5 pt-2.5 pb-3.5 backdrop-blur-md">
             {activeAlertMessage && (
               <div
                 id="chat-composer-alert"
                 role="alert"
-                className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900"
+                className="rounded-xl border border-[#b07708]/25 bg-[#b07708]/12 px-3 py-2 text-xs leading-relaxed text-[#694204]"
               >
                 <p>{activeAlertMessage}</p>
                 {(showAlertConsultationLink ||
@@ -402,7 +402,7 @@ export function ChatWidget() {
                       <Link
                         href={alertConsultationUrl}
                         onClick={handleClose}
-                        className="inline-flex items-center gap-1 font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800"
+                        className="inline-flex items-center gap-1 font-semibold text-[var(--primary)] underline underline-offset-4 hover:text-[var(--primary-hover)]"
                       >
                         <span>Đến biểu mẫu tư vấn</span>
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -412,7 +412,7 @@ export function ChatWidget() {
                       <button
                         type="button"
                         onClick={handleResetConversation}
-                        className="inline-flex items-center gap-1 font-semibold text-slate-800 underline underline-offset-4 hover:text-blue-700"
+                        className="inline-flex items-center gap-1 font-semibold text-[var(--foreground)] underline underline-offset-4 hover:text-[var(--primary)]"
                       >
                         <RotateCcw className="h-3.5 w-3.5" />
                         <span>Bắt đầu cuộc trò chuyện mới</span>
@@ -427,7 +427,7 @@ export function ChatWidget() {
               <Link
                 href={CHAT_WIDGET_CONSULTATION_PATH}
                 onClick={handleClose}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-slate-800 underline underline-offset-4 hover:text-blue-600"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--foreground)] underline underline-offset-4 hover:text-[var(--primary)]"
               >
                 <span>Liên hệ nhân viên</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -435,8 +435,8 @@ export function ChatWidget() {
               <span
                 className={`text-xs tabular-nums ${
                   isOverLimit
-                    ? 'font-semibold text-red-600'
-                    : 'text-slate-400'
+                    ? 'font-semibold text-[var(--danger)]'
+                    : 'text-[var(--muted-foreground)]'
                 }`}
               >
                 {trimmedLength}/{CHAT_WIDGET_MAX_MESSAGE_LENGTH}
@@ -445,7 +445,7 @@ export function ChatWidget() {
 
             <p
               id="chat-privacy-notice"
-              className="text-xs leading-relaxed text-slate-500"
+              className="text-xs leading-relaxed text-[var(--muted-foreground)]"
             >
               {CHAT_PRIVACY_NOTICE}
             </p>
@@ -473,17 +473,17 @@ export function ChatWidget() {
                     ? 'chat-composer-alert chat-privacy-notice'
                     : 'chat-privacy-notice'
                 }
-                className={`min-w-0 flex-1 rounded-lg border px-3 py-2 text-sm text-slate-900 outline-none transition-colors disabled:bg-slate-50 disabled:text-slate-500 ${
+                className={`min-w-0 flex-1 rounded-full border bg-white/90 px-4 py-2 text-sm text-[var(--foreground)] outline-none transition-all placeholder:text-[var(--foreground)]/45 focus:bg-white focus:ring-3 disabled:bg-white/50 disabled:text-[var(--muted-foreground)] ${
                   isOverLimit
-                    ? 'border-red-400 focus:border-red-500'
-                    : 'border-slate-300 focus:border-blue-500'
+                    ? 'border-[var(--danger)]/70 focus:border-[var(--danger)] focus:ring-[var(--danger)]/15'
+                    : 'border-[var(--input)] focus:border-[var(--primary)] focus:ring-[var(--primary)]/15'
                 }`}
               />
               <button
                 type="submit"
                 disabled={isLoading || trimmedLength === 0 || isOverLimit}
                 aria-label="Gửi tin nhắn"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--primary)] text-white shadow-[0_6px_14px_var(--primary-soft)] transition-all hover:bg-[var(--primary-hover)] disabled:cursor-not-allowed disabled:bg-[#1a2130]/15 disabled:text-[var(--muted-foreground)] disabled:shadow-none"
               >
                 <Send className="h-4 w-4" />
               </button>
@@ -497,7 +497,7 @@ export function ChatWidget() {
           aria-label="Mở tư vấn AI Global Link"
           aria-expanded={false}
           aria-controls="global-link-chat-panel"
-          className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-4 py-3 text-sm font-medium text-white shadow-lg transition-transform hover:scale-105 hover:bg-blue-700"
+          className="inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-4 py-3 text-sm font-semibold text-white shadow-[var(--glass-edge),0_14px_32px_var(--primary-soft)] transition-all hover:scale-105 hover:bg-[var(--primary-hover)]"
         >
           <MessageCircle className="h-5 w-5" />
           <span>Tư vấn AI</span>

@@ -59,7 +59,7 @@ export function CourseDetailView({
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
+        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[var(--muted-foreground)] transition-colors hover:bg-white/60 hover:text-[var(--foreground)]"
       >
         <ArrowLeft className="h-4 w-4" />
         <span>Về danh sách khóa học</span>
@@ -77,7 +77,7 @@ export function CourseDetailView({
       )}
 
       {!loading && !error && course && (
-        <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <div className="glass-content space-y-6 rounded-3xl p-6 sm:p-7">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="min-w-0 space-y-2">
               <div className="flex flex-wrap items-center gap-2">
@@ -86,7 +86,7 @@ export function CourseDetailView({
                   {course.is_active ? 'Đang hoạt động' : 'Ngừng hoạt động'}
                 </Badge>
               </div>
-              <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+              <h2 className="text-xl font-extrabold tracking-[-0.025em] text-[var(--foreground)] sm:text-2xl">
                 {course.name}
               </h2>
             </div>
@@ -116,62 +116,62 @@ export function CourseDetailView({
             />
           )}
 
-          <dl className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-slate-50/70 px-4">
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Chương trình</dt>
-              <dd className="text-sm font-semibold text-slate-900">
+          <dl className="glass-decorative divide-y divide-[var(--border)]/70 rounded-2xl px-4 sm:px-5">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <dt className="text-sm text-[var(--muted-foreground)]">Chương trình</dt>
+              <dd className="text-sm font-semibold text-[var(--foreground)]">
                 {course.program_name || '—'}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-              <dt className="shrink-0 text-sm text-slate-500">Mã khóa học</dt>
-              <dd className="min-w-0 break-all font-mono text-sm font-semibold text-slate-900 sm:text-right">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <dt className="shrink-0 text-sm text-[var(--muted-foreground)]">Mã khóa học</dt>
+              <dd className="min-w-0 break-all font-mono text-sm font-semibold text-[var(--foreground)] sm:text-right">
                 {course.code}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Trạng thái</dt>
-              <dd className="text-sm font-semibold text-slate-900">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <dt className="text-sm text-[var(--muted-foreground)]">Trạng thái</dt>
+              <dd className="text-sm font-semibold text-[var(--foreground)]">
                 {course.is_active ? 'Đang hoạt động' : 'Ngừng hoạt động'}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Trình độ</dt>
-              <dd className="text-sm font-semibold text-slate-900">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <dt className="text-sm text-[var(--muted-foreground)]">Trình độ</dt>
+              <dd className="text-sm font-semibold text-[var(--foreground)]">
                 {course.level}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Thời lượng</dt>
-              <dd className="text-sm font-semibold text-slate-900">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <dt className="text-sm text-[var(--muted-foreground)]">Thời lượng</dt>
+              <dd className="text-sm font-semibold tabular-nums text-[var(--foreground)]">
                 {formatDurationWeeks(course.duration_weeks)}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Học phí niêm yết</dt>
-              <dd className="text-sm font-semibold text-slate-900">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <dt className="text-sm text-[var(--muted-foreground)]">Học phí niêm yết</dt>
+              <dd className="text-sm font-semibold tabular-nums text-[var(--foreground)]">
                 {formatVnd(course.list_price)}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Số lớp đã mở</dt>
-              <dd className="text-sm font-semibold text-slate-900">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <dt className="text-sm text-[var(--muted-foreground)]">Số lớp đã mở</dt>
+              <dd className="text-sm font-semibold tabular-nums text-[var(--foreground)]">
                 {course.class_count} lớp
               </dd>
             </div>
             {course.enrollment_count !== null && (
-              <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-                <dt className="text-sm text-slate-500">Số lượt đăng ký</dt>
-                <dd className="text-sm font-semibold text-slate-900">
+              <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+                <dt className="text-sm text-[var(--muted-foreground)]">Số lượt đăng ký</dt>
+                <dd className="text-sm font-semibold tabular-nums text-[var(--foreground)]">
                   {course.enrollment_count} lượt đăng ký
                 </dd>
               </div>
             )}
           </dl>
 
-          <div className="space-y-1.5 border-t border-slate-100 pt-4">
-            <h3 className="text-sm font-semibold text-slate-900">Mô tả</h3>
-            <p className="text-sm leading-relaxed text-slate-600">
+          <div className="space-y-1.5 border-t border-[var(--border)] pt-4">
+            <h3 className="text-sm font-bold text-[var(--foreground)]">Mô tả</h3>
+            <p className="text-sm leading-relaxed text-[var(--muted-foreground)]">
               {course.description?.trim()
                 ? course.description
                 : 'Chưa có mô tả chi tiết cho khóa học này.'}
@@ -179,11 +179,11 @@ export function CourseDetailView({
           </div>
 
           {canWrite && (
-            <div className="flex flex-wrap items-center gap-3 border-t border-slate-100 pt-4">
+            <div className="flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-4">
               {course.is_active && (
                 <Link
                   href="/classes"
-                  className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-white shadow-[0_8px_18px_var(--primary-soft)] transition-all hover:bg-[var(--primary-hover)]"
                 >
                   <CalendarPlus className="h-4 w-4" />
                   <span>Mở lớp học</span>

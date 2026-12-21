@@ -27,10 +27,10 @@ export function DashboardShell({ session, children }: DashboardShellProps) {
 
   return (
     <DashboardSessionContext value={session}>
-      <div className="flex min-h-screen bg-slate-50">
+      <div className="flex min-h-screen lg:gap-4 lg:p-4">
         <a
           href="#dashboard-main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-blue-600 focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[var(--primary)] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-lg"
         >
           Chuyển tới nội dung chính
         </a>
@@ -51,7 +51,7 @@ export function DashboardShell({ session, children }: DashboardShellProps) {
           />
           <main
             id="dashboard-main-content"
-            className="min-w-0 flex-1 p-4 sm:p-6"
+            className="min-w-0 flex-1 px-4 pt-4 pb-8 sm:px-6 lg:px-2 lg:pt-5"
           >
             {children}
           </main>

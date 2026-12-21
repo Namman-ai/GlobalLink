@@ -15,11 +15,11 @@ export function LoadingState({
     <div
       role="status"
       aria-live="polite"
-      className={`flex items-center justify-center gap-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-600 ${
+      className={`glass-content flex items-center justify-center gap-2.5 rounded-3xl text-sm text-[var(--muted-foreground)] ${
         compact ? 'px-4 py-4' : 'px-6 py-10'
       } ${className}`.trim()}
     >
-      <Loader2 className="h-4 w-4 animate-spin text-blue-600" />
+      <Loader2 className="h-4 w-4 animate-spin text-[var(--primary)]" />
       <span>{label}</span>
     </div>
   );
@@ -41,30 +41,30 @@ export function TableSkeleton({
       role="status"
       aria-live="polite"
       aria-label={label}
-      className="overflow-hidden rounded-xl border border-slate-200 bg-white"
+      className="glass-content overflow-hidden rounded-3xl"
     >
-      <div className="border-b border-slate-200 bg-slate-50 px-4 py-3">
+      <div className="border-b border-[var(--border)] bg-white/45 px-5 py-3.5">
         <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
           {Array.from({ length: columns }).map((_, colIdx) => (
             <div
               key={colIdx}
-              className="h-3.5 animate-pulse rounded bg-slate-200"
+              className="h-3.5 animate-pulse rounded-full bg-[#1a2130]/10"
             />
           ))}
         </div>
       </div>
 
-      <div className="divide-y divide-slate-100">
+      <div className="divide-y divide-[var(--border)]/60">
         {Array.from({ length: rows }).map((_, rowIdx) => (
           <div
             key={rowIdx}
-            className="grid gap-4 px-4 py-3.5"
+            className="grid gap-4 px-5 py-4"
             style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
           >
             {Array.from({ length: columns }).map((_, colIdx) => (
               <div
                 key={colIdx}
-                className="h-4 animate-pulse rounded bg-slate-100"
+                className="h-4 animate-pulse rounded-full bg-[#1a2130]/8"
               />
             ))}
           </div>

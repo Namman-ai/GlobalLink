@@ -14,7 +14,7 @@ export function TableScrollContainer({
 }: TableScrollContainerProps) {
   return (
     <div
-      className={`w-full overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs ${className}`.trim()}
+      className={`glass-content w-full overflow-x-auto rounded-3xl ${className}`.trim()}
     >
       {children}
     </div>
@@ -92,7 +92,7 @@ export function DataTable<T>({
     <TableScrollContainer>
       <table className={`w-full border-collapse text-sm ${minWidthClassName}`}>
         {caption && <caption className="sr-only">{caption}</caption>}
-        <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
+        <thead className="border-b border-[var(--border)] bg-white/45 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
           <tr>
             {columns.map((col) => {
               const alignClass = ALIGN_CLASSES[col.align ?? 'left'];
@@ -100,7 +100,7 @@ export function DataTable<T>({
                 <th
                   key={col.key}
                   scope="col"
-                  className={`px-4 py-3 ${alignClass} ${col.headerClassName ?? ''}`.trim()}
+                  className={`px-5 py-3.5 ${alignClass} ${col.headerClassName ?? ''}`.trim()}
                 >
                   {col.header}
                 </th>
@@ -108,18 +108,18 @@ export function DataTable<T>({
             })}
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-100 text-slate-700">
+        <tbody className="divide-y divide-[var(--border)]/70 text-[var(--foreground)]/90">
           {data.map((row, index) => (
             <tr
               key={rowKey(row, index)}
-              className="transition-colors hover:bg-slate-50/70"
+              className="transition-colors hover:bg-white/55"
             >
               {columns.map((col) => {
                 const alignClass = ALIGN_CLASSES[col.align ?? 'left'];
                 return (
                   <td
                     key={col.key}
-                    className={`px-4 py-3 align-middle ${alignClass} ${col.cellClassName ?? ''}`.trim()}
+                    className={`px-5 py-3.5 align-middle ${alignClass} ${col.cellClassName ?? ''}`.trim()}
                   >
                     {col.cell(row, index)}
                   </td>

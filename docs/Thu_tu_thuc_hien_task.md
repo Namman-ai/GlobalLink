@@ -84,7 +84,8 @@ Trong tổng số **43 ticket** của toàn bộ backlog (`GL-28` đến `GL-70`
 
 | Thứ tự | Mã Jira | Mã tạm | Tên task | Sprint | Phụ trách | Phụ thuộc | Ghi chú triển khai |
 | :---: | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
-| 1 | `GL-59` | `S23` | [S23] Triển khai bản ổn định trên Vercel | S2 | Phụng | `GL-57`, `GL-58` (đã xong) | Deploy bản đã qua kiểm thử lên Vercel; cấu hình đầy đủ biến môi trường phía server (nhấn mạnh `GEMINI_MODEL=gemini-3.5-flash-lite` và `CRON_SECRET` cho `/api/cron/chat-cleanup`). |
+| 1 | `GL-73` | — | Hoàn thiện thẩm mỹ giao diện trước triển khai (UI Polish — Liquid Glass) | S2 | Phụng | `GL-58` (đã xong) | Chỉ chỉnh lớp trình bày theo hệ thống thiết kế Liquid Glass Navy-Slate; không đổi API/logic/RLS; chạy đầy đủ hồi quy trước khi sang `GL-59` (đang thực hiện Giai đoạn 1: nền tảng UI/Layout + 2 trang mẫu `/` và `/courses`). |
+| 2 | `GL-59` | `S23` | [S23] Triển khai bản ổn định trên Vercel | S2 | Phụng | `GL-57`, `GL-58` (đã xong), `GL-73` | Deploy bản đã qua kiểm thử lên Vercel; cấu hình đầy đủ biến môi trường phía server (nhấn mạnh `GEMINI_MODEL=gemini-3.5-flash-lite` và `CRON_SECRET` cho `/api/cron/chat-cleanup`). |
 
 ---
 

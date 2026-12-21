@@ -9,11 +9,11 @@ export interface BadgeProps {
 }
 
 const VARIANT_CLASSES: Record<BadgeVariant, string> = {
-  neutral: 'border-slate-200 bg-slate-100 text-slate-700',
-  info: 'border-blue-200 bg-blue-50 text-blue-700',
-  success: 'border-emerald-200 bg-emerald-50 text-emerald-700',
-  warning: 'border-amber-200 bg-amber-50 text-amber-800',
-  danger: 'border-red-200 bg-red-50 text-red-700',
+  neutral: 'border-[var(--border)] bg-white/65 text-[var(--foreground)]/80',
+  info: 'border-[#1f3a68]/20 bg-[#1f3a68]/10 text-[#1f3a68]',
+  success: 'border-[#1f6e59]/25 bg-[#1f6e59]/10 text-[#1f6e59]',
+  warning: 'border-[#b07708]/25 bg-[#b07708]/12 text-[#7a4d05]',
+  danger: 'border-[#9d373d]/25 bg-[#9d373d]/10 text-[#9d373d]',
 };
 
 export function Badge({
@@ -23,7 +23,7 @@ export function Badge({
 }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${VARIANT_CLASSES[variant]} ${className}`.trim()}
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${VARIANT_CLASSES[variant]} ${className}`.trim()}
     >
       {children}
     </span>

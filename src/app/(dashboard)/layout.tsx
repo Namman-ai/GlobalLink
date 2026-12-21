@@ -34,8 +34,8 @@ export default async function DashboardLayout({
 
   if (access.status === 'error') {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 p-4">
-        <div className="w-full max-w-md space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="flex min-h-screen items-center justify-center p-4">
+        <div className="glass-content glass-lift w-full max-w-md space-y-4 rounded-3xl p-6">
           <AlertBanner
             variant="error"
             title="Lỗi xác thực phiên"
@@ -44,13 +44,13 @@ export default async function DashboardLayout({
           <div className="flex flex-wrap gap-2">
             <Link
               href="/login"
-              className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+              className="inline-flex items-center rounded-full bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-white shadow-[0_8px_18px_var(--primary-soft)] transition-colors hover:bg-[var(--primary-hover)]"
             >
               Đăng nhập lại
             </Link>
             <Link
               href="/"
-              className="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center rounded-full border border-[var(--border)] bg-white/75 px-4 py-2 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-white"
             >
               Về trang chủ
             </Link>
