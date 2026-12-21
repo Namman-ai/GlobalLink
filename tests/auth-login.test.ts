@@ -454,3 +454,24 @@ test('GL-29 hợp đồng tĩnh: /api/auth/login, /api/auth/logout, LoginForm v�
   );
   assert.match(header, /\/api\/auth\/logout/);
 });
+
+test('GL-72 hợp đồng tĩnh: Header và LoginForm điều hướng toàn trang và dọn trạng thái Activity', () => {
+  const header = fs.readFileSync(
+    path.join(ROOT_DIR, 'src/components/layout/Header.tsx'),
+    'utf8'
+  );
+  assert.match(header, /window\.location\.replace\(['"]\/login['"]\)/);
+  assert.doesNotMatch(header, /router\.replace\(['"]\/login['"]\)/);
+  assert.match(header, /useLayoutEffect\(/);
+  assert.match(header, /setIsLoggingOut\(false\)/);
+
+  const loginForm = fs.readFileSync(
+    path.join(ROOT_DIR, 'src/components/auth/LoginForm.tsx'),
+    'utf8'
+  );
+  assert.match(loginForm, /window\.location\.replace\(/);
+  assert.doesNotMatch(loginForm, /router\.replace\(/);
+  assert.match(loginForm, /useLayoutEffect\(/);
+  assert.match(loginForm, /setIsSubmitting\(false\)/);
+  assert.match(loginForm, /setPassword\(['"]['"]\)/);
+});

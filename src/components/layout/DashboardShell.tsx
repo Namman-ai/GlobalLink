@@ -43,6 +43,7 @@ export function DashboardShell({ session, children }: DashboardShellProps) {
 
         <div className="flex min-w-0 flex-1 flex-col">
           <Header
+            key={session.id}
             userName={session.fullName}
             userEmail={session.email}
             role={session.role}
