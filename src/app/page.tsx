@@ -5,7 +5,6 @@ import {
   GraduationCap,
   MessageSquareMore,
   ShieldCheck,
-  Sparkles,
   Users,
 } from 'lucide-react';
 import { ChatWidget } from '@/components/chat/ChatWidget';
@@ -39,11 +38,6 @@ export default function HomePage() {
         <section className="glass-content glass-lift rounded-3xl p-6 sm:p-10 lg:p-12">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
             <div className="space-y-6 lg:col-span-7">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1f3a68]/20 bg-[#1f3a68]/10 px-3.5 py-1 text-xs font-semibold text-[var(--primary)]">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Trung tâm Anh ngữ Global Link</span>
-              </span>
-
               <h1 className="text-3xl font-extrabold leading-[1.12] tracking-[-0.035em] text-[var(--foreground)] sm:text-5xl">
                 Hệ thống quản lý trung tâm tiếng Anh &amp; AI Chatbot tư vấn
               </h1>
