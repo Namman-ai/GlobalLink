@@ -6,20 +6,18 @@ import {
   MessageSquareMore,
 } from 'lucide-react';
 import { ChatWidget } from '@/components/chat/ChatWidget';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 
 export default function HomePage() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-30 bg-[#e0e4ec]/75 backdrop-blur-md lg:static lg:bg-transparent lg:backdrop-blur-none">
         <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2.5 sm:h-20 sm:flex-nowrap sm:px-6 sm:py-0">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-[var(--primary)] text-base font-extrabold text-white shadow-[0_8px_18px_var(--primary-soft)]">
-              GL
-            </span>
-            <span className="whitespace-nowrap text-base font-extrabold tracking-[-0.03em] text-[var(--foreground)] sm:text-xl">
-              Global Link
-            </span>
-          </div>
+          <BrandLogo
+            variant="horizontal"
+            size="md"
+            titleClassName="whitespace-nowrap text-base font-extrabold tracking-[-0.03em] text-[var(--foreground)] sm:text-xl"
+          />
 
           <nav className="flex items-center gap-1.5 sm:gap-2">
             <Link

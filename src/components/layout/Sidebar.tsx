@@ -26,6 +26,7 @@ import {
   isNavItemActive,
   type NavItemKey,
 } from '@/lib/auth/permissions';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import type { UserRole } from '@/types/database';
 
 const NAV_ICONS: Record<NavItemKey, LucideIcon> = {
@@ -69,19 +70,9 @@ function SidebarContent({
         <Link
           href={homeRoute}
           onClick={onNavigate}
-          className="flex items-center gap-2.5"
+          className="flex items-center"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-[var(--primary)] text-base font-extrabold text-white shadow-[0_8px_18px_var(--primary-soft)]">
-            GL
-          </span>
-          <div>
-            <p className="text-sm font-extrabold tracking-[-0.03em] text-[var(--foreground)]">
-              Global Link
-            </p>
-            <p className="text-[11px] font-medium text-[var(--muted-foreground)]">
-              English Center
-            </p>
-          </div>
+          <BrandLogo variant="horizontal" size="md" subtitle="English Center" />
         </Link>
 
         {showCloseButton && (

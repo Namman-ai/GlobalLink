@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useLayoutEffect, useState, type FormEvent } from 'react';
 import { AlertCircle, Eye, EyeOff, Loader2, Lock, Mail } from 'lucide-react';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 
 interface LoginFormProps {
   nextPath?: string;
@@ -131,9 +132,10 @@ export function LoginForm({ nextPath, initialError = null }: LoginFormProps) {
         <div className="mb-6 text-center">
           <Link
             href="/"
-            className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-[16px] bg-[var(--primary)] text-lg font-extrabold text-white shadow-[0_10px_22px_var(--primary-soft)] transition-all hover:bg-[var(--primary-hover)]"
+            aria-label="Về trang chủ Global Link"
+            className="mx-auto mb-4 inline-flex items-center justify-center rounded-2xl p-1 transition-transform hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
           >
-            GL
+            <BrandLogo variant="mark" size="lg" alt="Global Link" />
           </Link>
           <h1 className="text-2xl font-extrabold tracking-[-0.025em] text-[var(--foreground)]">
             Đăng nhập Global Link
