@@ -237,40 +237,40 @@ export function PublicConsultationForm() {
     return (
       <section
         aria-live="polite"
-        className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+        className="glass-content glass-lift rounded-3xl p-6 sm:p-8"
       >
         <div className="space-y-5">
           <div className="flex items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#1f6e59]/12 text-[var(--success)]">
               <CheckCircle2 className="h-6 w-6" />
             </span>
             <div className="space-y-1.5">
-              <h2 className="text-xl font-semibold text-slate-900">
+              <h2 className="text-xl font-extrabold tracking-[-0.02em] text-[var(--foreground)]">
                 Đã nhận yêu cầu tư vấn
               </h2>
-              <p className="text-sm leading-relaxed text-slate-600">
+              <p className="text-sm leading-relaxed text-[var(--muted-foreground)]">
                 Global Link sẽ liên hệ qua thông tin bạn đã cung cấp. Yêu cầu này
                 chưa giữ chỗ trong lớp.
               </p>
             </div>
           </div>
 
-          <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm">
+          <div className="glass-decorative space-y-2 rounded-2xl p-4 text-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-slate-500">Họ và tên</span>
-              <span className="min-w-0 break-words text-right font-medium text-slate-900">
+              <span className="text-[var(--muted-foreground)]">Họ và tên</span>
+              <span className="min-w-0 break-words text-right font-semibold text-[var(--foreground)]">
                 {submittedSummary.fullName}
               </span>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-slate-500">Thông tin liên hệ</span>
-              <span className="min-w-0 break-all text-right font-medium text-slate-900">
+              <span className="text-[var(--muted-foreground)]">Thông tin liên hệ</span>
+              <span className="min-w-0 break-all text-right font-semibold text-[var(--foreground)]">
                 {submittedSummary.contact}
               </span>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-slate-500">Trạng thái</span>
-              <span className="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700">
+              <span className="text-[var(--muted-foreground)]">Trạng thái</span>
+              <span className="inline-flex items-center rounded-full border border-[#1f3a68]/20 bg-[#1f3a68]/10 px-2.5 py-0.5 text-xs font-semibold text-[var(--primary)]">
                 Mới
               </span>
             </div>
@@ -279,7 +279,7 @@ export function PublicConsultationForm() {
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link
               href="/"
-              className="inline-flex flex-1 items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+              className="inline-flex flex-1 items-center justify-center rounded-full bg-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_18px_var(--primary-soft)] transition-all hover:bg-[var(--primary-hover)]"
             >
               Quay lại trang chủ
             </Link>
@@ -299,12 +299,12 @@ export function PublicConsultationForm() {
   }
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <section className="glass-content glass-lift rounded-3xl p-6 sm:p-8">
       <div className="mb-6 space-y-1.5">
-        <h2 className="text-xl font-semibold text-slate-900 sm:text-2xl">
+        <h2 className="text-xl font-extrabold tracking-[-0.025em] text-[var(--foreground)] sm:text-2xl">
           Thông tin liên hệ
         </h2>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-[var(--muted-foreground)]">
           {hasValidationErrors
             ? 'Vui lòng kiểm tra những mục được đánh dấu bên dưới.'
             : 'Hãy viết điều bạn muốn trao đổi với nhân viên.'}
@@ -315,9 +315,9 @@ export function PublicConsultationForm() {
         <div
           role="status"
           aria-live="polite"
-          className="mb-5 flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-800"
+          className="mb-5 flex items-start gap-3 rounded-2xl border border-[#1f3a68]/20 bg-[#1f3a68]/10 px-4 py-3 text-sm text-[var(--primary)]"
         >
-          <Loader2 className="mt-0.5 h-4 w-4 shrink-0 animate-spin text-blue-600" />
+          <Loader2 className="mt-0.5 h-4 w-4 shrink-0 animate-spin text-[var(--primary)]" />
           <div className="space-y-0.5">
             <p className="font-semibold">Đang gửi yêu cầu…</p>
             <p>Vui lòng chờ trong giây lát.</p>
@@ -475,10 +475,10 @@ export function PublicConsultationForm() {
         <div className="space-y-1.5 pt-1">
           <label
             htmlFor={FIELD_ELEMENT_IDS.consent}
-            className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 text-sm transition-colors ${
+            className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 text-sm transition-colors ${
               fieldErrors.consent
-                ? 'border-red-300 bg-red-50/50'
-                : 'border-slate-200 bg-slate-50 hover:border-slate-300'
+                ? 'border-[#9d373d]/40 bg-[#9d373d]/8'
+                : 'glass-decorative hover:bg-white/60'
             }`}
           >
             <input
@@ -497,9 +497,9 @@ export function PublicConsultationForm() {
                 setConsent(event.target.checked);
                 clearFieldError('consent');
               }}
-              className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+              className="mt-0.5 h-4 w-4 shrink-0 rounded border-[var(--input)] accent-[var(--primary)]"
             />
-            <span className="leading-relaxed text-slate-700">
+            <span className="leading-relaxed text-[var(--foreground)]/85">
               Tôi đồng ý để Global Link liên hệ lại về yêu cầu tư vấn này.
             </span>
           </label>
@@ -508,7 +508,7 @@ export function PublicConsultationForm() {
             <p
               id={`${FIELD_ELEMENT_IDS.consent}-error`}
               role="alert"
-              className="text-xs font-medium text-red-600"
+              className="text-xs font-medium text-[var(--danger)]"
             >
               {fieldErrors.consent}
             </p>
