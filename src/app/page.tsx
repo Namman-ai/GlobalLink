@@ -62,12 +62,6 @@ export default function HomePage() {
                   <span>Gửi yêu cầu tư vấn</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
-                <Link
-                  href="/login"
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-white/75 px-6 py-3 text-sm font-semibold text-[var(--foreground)] backdrop-blur-sm transition-all hover:bg-white"
-                >
-                  Đăng nhập tài khoản nội bộ
-                </Link>
               </div>
             </div>
 
