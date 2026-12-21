@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowLeft, PhoneCall, ShieldCheck } from 'lucide-react';
 import { ChatWidget } from '@/components/chat/ChatWidget';
 import { PublicConsultationForm } from '@/components/consultations/PublicConsultationForm';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 
 export const metadata: Metadata = {
   title: 'Liên hệ tư vấn | Global Link',
@@ -12,33 +13,34 @@ export const metadata: Metadata = {
 
 export default function PublicConsultationPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2.5 sm:h-16 sm:flex-nowrap sm:px-6 sm:py-0">
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-sm font-bold text-white">
-              GL
-            </span>
-            <span className="whitespace-nowrap text-base font-bold text-slate-900 sm:text-lg">Global Link</span>
+    <div className="flex min-h-screen flex-col">
+      <header className="sticky top-0 z-30 bg-[#e0e4ec]/75 backdrop-blur-md lg:static lg:bg-transparent lg:backdrop-blur-none">
+        <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2.5 sm:h-20 sm:flex-nowrap sm:px-6 sm:py-0">
+          <Link href="/" className="flex items-center">
+            <BrandLogo
+              variant="horizontal"
+              size="md"
+              titleClassName="whitespace-nowrap text-base font-extrabold tracking-[-0.03em] text-[var(--foreground)] sm:text-xl"
+            />
           </Link>
 
-          <nav className="flex items-center gap-1.5 sm:gap-3">
+          <nav className="flex items-center gap-1.5 sm:gap-2">
             <Link
               href="/"
-              className="whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 sm:px-3 sm:py-2 sm:text-sm"
+              className="whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold text-[var(--foreground)]/80 transition-colors hover:bg-white/65 hover:text-[var(--foreground)] sm:px-4 sm:py-2 sm:text-sm"
             >
               Trang chủ
             </Link>
             <Link
               href="/tu-van"
               aria-current="page"
-              className="hidden whitespace-nowrap rounded-lg bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-700 sm:inline-flex"
+              className="hidden whitespace-nowrap rounded-full bg-[var(--primary-soft)] px-4 py-2 text-sm font-semibold text-[var(--primary)] sm:inline-flex"
             >
               Tư vấn
             </Link>
             <Link
               href="/login"
-              className="whitespace-nowrap rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-blue-700 sm:px-4 sm:py-2 sm:text-sm"
+              className="whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[var(--primary)] transition-colors hover:bg-white/65 hover:text-[var(--primary-hover)] sm:px-4 sm:py-2 sm:text-sm"
             >
               Đăng nhập nội bộ
             </Link>
@@ -46,37 +48,37 @@ export default function PublicConsultationPage() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-10">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="space-y-6 lg:col-span-5">
             <div className="space-y-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1f3a68]/20 bg-[#1f3a68]/10 px-3.5 py-1 text-xs font-semibold text-[var(--primary)]">
                 <PhoneCall className="h-3.5 w-3.5" />
                 Hỗ trợ tuyển sinh
               </span>
-              <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              <h1 className="text-3xl font-extrabold tracking-[-0.03em] text-[var(--foreground)] sm:text-4xl">
                 Liên hệ tư vấn
               </h1>
-              <p className="text-base leading-relaxed text-slate-600">
+              <p className="text-base leading-relaxed text-[var(--muted-foreground)]">
                 Nhân viên Global Link sẽ liên hệ lại theo số điện thoại hoặc
                 email bạn cung cấp để hỗ trợ chọn lớp phù hợp.
               </p>
             </div>
 
-            <div className="space-y-4 border-t border-slate-200 pt-5">
+            <div className="space-y-4 border-t border-[var(--border)] pt-5">
               <div className="space-y-1.5">
-                <h2 className="text-base font-semibold text-slate-900">
+                <h2 className="text-base font-bold text-[var(--foreground)]">
                   Bạn chưa chọn khóa học?
                 </h2>
-                <p className="text-sm leading-relaxed text-slate-600">
+                <p className="text-sm leading-relaxed text-[var(--muted-foreground)]">
                   Bạn vẫn có thể gửi câu hỏi để nhân viên tư vấn lộ trình học
                   tiếng Anh giao tiếp, thiếu nhi, IELTS hoặc TOEIC theo mục tiêu
                   của bạn.
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
-                <p className="font-semibold text-slate-900">
+              <div className="glass-decorative rounded-2xl p-4 text-sm text-[var(--muted-foreground)]">
+                <p className="font-bold text-[var(--foreground)]">
                   Gợi ý nội dung nên chia sẻ
                 </p>
                 <ul className="mt-2 list-disc space-y-1 pl-4">
@@ -89,7 +91,7 @@ export default function PublicConsultationPage() {
               <div>
                 <Link
                   href="/"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:underline"
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[var(--primary)] transition-colors hover:bg-white/60 hover:text-[var(--primary-hover)]"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   <span>Quay lại trang chủ</span>
@@ -103,22 +105,22 @@ export default function PublicConsultationPage() {
           </div>
         </div>
 
-        <p className="mt-8 flex items-center gap-2 text-xs text-slate-500">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-slate-400" />
+        <p className="mt-8 flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+          <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--primary)]/70" />
           <span>
             Trung tâm chỉ liên hệ để tư vấn. Bạn chưa đăng ký lớp hay giữ chỗ.
           </span>
         </p>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 pt-6 pb-20 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:pb-6">
+      <footer className="border-t border-[var(--border)]/70 bg-transparent">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 pt-6 pb-20 text-xs text-[var(--muted-foreground)] sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:pb-6">
           <p>© 2026 Global Link · Trung tâm Anh ngữ Global Link</p>
-          <div className="flex items-center gap-4 font-medium text-slate-700">
-            <Link href="/" className="hover:text-blue-600 hover:underline">
+          <div className="flex items-center gap-4 font-semibold text-[var(--foreground)]/80">
+            <Link href="/" className="hover:text-[var(--primary)] hover:underline">
               Trang chủ
             </Link>
-            <Link href="/login" className="hover:text-blue-600 hover:underline">
+            <Link href="/login" className="hover:text-[var(--primary)] hover:underline">
               Đăng nhập nội bộ
             </Link>
           </div>

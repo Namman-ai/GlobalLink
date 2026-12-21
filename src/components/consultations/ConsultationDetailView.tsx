@@ -234,7 +234,7 @@ export function ConsultationDetailView({
     <button
       type="button"
       onClick={() => requestLeave(onBack)}
-      className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-blue-600"
+      className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[var(--muted-foreground)] transition-colors hover:bg-white/60 hover:text-[var(--foreground)]"
     >
       <ArrowLeft className="h-4 w-4" />
       <span>Về danh sách yêu cầu</span>
@@ -277,7 +277,7 @@ export function ConsultationDetailView({
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-extrabold tracking-[-0.025em] text-[var(--foreground)]">
             Yêu cầu {consultation.request_code}
           </h1>
           <Badge variant={CONSULT_STATUS_BADGE_VARIANTS[consultation.status]}>
@@ -312,7 +312,7 @@ export function ConsultationDetailView({
               >
                 {copiedNote ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-emerald-600" />
+                    <Check className="h-3.5 w-3.5 text-[var(--success)]" />
                     <span>Đã sao chép</span>
                   </>
                 ) : (
@@ -348,37 +348,37 @@ export function ConsultationDetailView({
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Thông tin khách hàng */}
-        <section className="space-y-5 rounded-xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-7">
-          <div className="border-b border-slate-100 pb-3">
-            <h2 className="text-base font-semibold text-slate-900">
+        <section className="glass-content space-y-5 rounded-3xl p-6 sm:p-7 lg:col-span-7">
+          <div className="border-b border-[var(--border)] pb-3">
+            <h2 className="text-base font-bold text-[var(--foreground)]">
               Thông tin khách hàng
             </h2>
           </div>
 
           <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
+              <dt className="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
                 Khách
               </dt>
-              <dd className="mt-1 text-sm font-semibold text-slate-900">
+              <dd className="mt-1 text-sm font-semibold text-[var(--foreground)]">
                 {consultation.full_name}
               </dd>
             </div>
 
             <div>
-              <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
+              <dt className="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
                 Liên hệ
               </dt>
-              <dd className="mt-1 space-y-1 text-sm text-slate-900">
+              <dd className="mt-1 space-y-1 text-sm text-[var(--foreground)]">
                 {contactParts.phone && (
                   <div className="flex items-center gap-1.5 font-medium">
-                    <Phone className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                    <Phone className="h-3.5 w-3.5 shrink-0 text-[var(--muted-foreground)]" />
                     <span>{contactParts.phone}</span>
                   </div>
                 )}
                 {contactParts.email && (
-                  <div className="flex items-center gap-1.5 text-slate-700">
-                    <Mail className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                  <div className="flex items-center gap-1.5 text-[var(--foreground)]/85">
+                    <Mail className="h-3.5 w-3.5 shrink-0 text-[var(--muted-foreground)]" />
                     <span className="break-all">{contactParts.email}</span>
                   </div>
                 )}
@@ -389,7 +389,7 @@ export function ConsultationDetailView({
             </div>
 
             <div>
-              <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
+              <dt className="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
                 Đồng ý liên hệ lại
               </dt>
               <dd className="mt-1">
@@ -400,29 +400,29 @@ export function ConsultationDetailView({
             </div>
 
             <div>
-              <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
+              <dt className="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
                 Thời điểm gửi
               </dt>
-              <dd className="mt-1 text-sm text-slate-700">
+              <dd className="mt-1 text-sm tabular-nums text-[var(--foreground)]/85">
                 {formatDateTimeVi(consultation.created_at)}
               </dd>
             </div>
           </dl>
 
-          <div className="border-t border-slate-100 pt-4">
-            <h3 className="text-xs font-medium uppercase tracking-wide text-slate-500">
+          <div className="border-t border-[var(--border)] pt-4">
+            <h3 className="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
               Nội dung
             </h3>
-            <p className="mt-2 whitespace-pre-wrap break-words rounded-lg border border-slate-200 bg-slate-50/70 p-4 text-sm leading-relaxed text-slate-800">
+            <p className="glass-decorative mt-2 whitespace-pre-wrap break-words rounded-2xl p-4 text-sm leading-relaxed text-[var(--foreground)]">
               {consultation.content}
             </p>
           </div>
 
           {canEdit && (
-            <div className="border-t border-slate-100 pt-4">
+            <div className="border-t border-[var(--border)] pt-4">
               <Link
                 href="/classes"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#1f3a68]/10 px-4 py-2 text-sm font-semibold text-[var(--primary)] transition-colors hover:bg-[#1f3a68]/16"
               >
                 <span>Tra cứu lớp còn chỗ</span>
                 <ArrowRight className="h-4 w-4" />
@@ -432,14 +432,16 @@ export function ConsultationDetailView({
         </section>
 
         {/* Xử lý nội bộ */}
-        <section className="space-y-5 rounded-xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-5">
-          <div className="space-y-1 border-b border-slate-100 pb-3">
-            <h2 className="text-base font-semibold text-slate-900">
+        <section className="glass-content space-y-5 rounded-3xl p-6 sm:p-7 lg:col-span-5">
+          <div className="space-y-1 border-b border-[var(--border)] pb-3">
+            <h2 className="text-base font-bold text-[var(--foreground)]">
               Xử lý yêu cầu
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[var(--muted-foreground)]">
               Người xử lý ·{' '}
-              <span className="font-medium text-slate-700">{handlerLabel}</span>
+              <span className="font-semibold text-[var(--foreground)]">
+                {handlerLabel}
+              </span>
               {consultation.handled_at && (
                 <span>
                   {' '}
@@ -452,7 +454,7 @@ export function ConsultationDetailView({
           {!editing ? (
             <div className="space-y-5">
               <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
                   Trạng thái
                 </p>
                 <div className="mt-1.5">
@@ -465,15 +467,15 @@ export function ConsultationDetailView({
               </div>
 
               <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
                   Ghi chú nội bộ
                 </p>
                 {consultation.staff_note ? (
-                  <p className="mt-1.5 whitespace-pre-wrap break-words rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 text-sm leading-relaxed text-slate-800">
+                  <p className="glass-decorative mt-1.5 whitespace-pre-wrap break-words rounded-2xl p-3.5 text-sm leading-relaxed text-[var(--foreground)]">
                     {consultation.staff_note}
                   </p>
                 ) : (
-                  <p className="mt-1.5 rounded-lg border border-dashed border-slate-200 bg-slate-50/50 p-3.5 text-sm italic text-slate-500">
+                  <p className="mt-1.5 rounded-2xl border border-dashed border-[var(--border)] bg-white/40 p-3.5 text-sm italic text-[var(--muted-foreground)]">
                     Chưa có ghi chú
                   </p>
                 )}
@@ -492,7 +494,7 @@ export function ConsultationDetailView({
                   </Button>
                 </div>
               ) : (
-                <div className="rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600">
+                <div className="rounded-2xl border border-[var(--border)] bg-white/50 px-3.5 py-2.5 text-xs text-[var(--muted-foreground)]">
                   Tài khoản Quản trị viên chỉ có quyền xem yêu cầu tư vấn
                   (BR17).
                 </div>

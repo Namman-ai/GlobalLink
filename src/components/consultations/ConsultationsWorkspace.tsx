@@ -281,18 +281,18 @@ export function ConsultationsWorkspace() {
           <button
             type="button"
             onClick={() => openDetail(row.id)}
-            className="text-left text-sm font-semibold text-slate-900 hover:text-blue-600"
+            className="text-left text-sm font-semibold text-[var(--foreground)] transition-colors hover:text-[var(--primary)] hover:underline"
           >
             {row.full_name}
           </button>
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500">
-            <span className="font-mono font-medium text-slate-600">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--muted-foreground)]">
+            <span className="font-mono font-medium text-[var(--foreground)]/80">
               {row.request_code}
             </span>
             <span aria-hidden="true">·</span>
             <span>{formatDateTimeVi(row.created_at)}</span>
           </div>
-          <p className="text-xs text-slate-500">{row.contact}</p>
+          <p className="text-xs text-[var(--muted-foreground)]">{row.contact}</p>
         </div>
       ),
     },
@@ -301,9 +301,13 @@ export function ConsultationsWorkspace() {
       header: 'Nội dung',
       cell: (row) => (
         <div className="max-w-md space-y-1">
-          <p className="line-clamp-2 text-sm text-slate-700">{row.content}</p>
+          <p className="line-clamp-2 text-sm text-[var(--foreground)]/85">
+            {row.content}
+          </p>
           {row.staff_note && (
-            <p className="text-xs text-slate-500">Đã có ghi chú nội bộ</p>
+            <p className="text-xs text-[var(--muted-foreground)]">
+              Đã có ghi chú nội bộ
+            </p>
           )}
         </div>
       ),
@@ -318,7 +322,9 @@ export function ConsultationsWorkspace() {
         return (
           <span
             className={
-              row.handled_by ? 'text-sm text-slate-700' : 'text-sm text-slate-400'
+              row.handled_by
+                ? 'text-sm text-[var(--foreground)]/85'
+                : 'text-sm text-[var(--muted-foreground)]/75'
             }
           >
             {label}
@@ -399,7 +405,7 @@ export function ConsultationsWorkspace() {
       )}
 
       {summary && (
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
           {summaryCards.map((card) => {
             const active = statusFilter === card.key;
             return (
@@ -407,16 +413,28 @@ export function ConsultationsWorkspace() {
                 key={card.key}
                 type="button"
                 onClick={() => handleSelectStatus(card.key)}
-                className={`rounded-xl border px-4 py-3 text-left transition-colors ${
+                className={`rounded-2xl border px-4 py-3 text-left transition-all ${
                   active
-                    ? 'border-blue-500 bg-blue-50/70 text-blue-900'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+                    ? 'border-[var(--primary)]/40 bg-[#1f3a68]/10 text-[var(--primary)] shadow-[0_6px_16px_var(--primary-soft)] backdrop-blur-md'
+                    : 'glass-content text-[var(--foreground)] hover:bg-white/75'
                 }`}
               >
-                <p className="text-xs font-medium text-slate-500">
+                <p
+                  className={`text-xs font-semibold ${
+                    active
+                      ? 'text-[var(--primary)]'
+                      : 'text-[var(--muted-foreground)]'
+                  }`}
+                >
                   {card.label}
                 </p>
-                <p className="mt-1 text-xl font-bold tabular-nums text-slate-900">
+                <p
+                  className={`mt-1 text-xl font-extrabold tracking-[-0.02em] tabular-nums ${
+                    active
+                      ? 'text-[var(--primary)]'
+                      : 'text-[var(--foreground)]'
+                  }`}
+                >
                   {card.count}
                 </p>
               </button>
@@ -426,16 +444,16 @@ export function ConsultationsWorkspace() {
       )}
 
       <div className="space-y-4">
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
+        <div className="glass-decorative grid grid-cols-1 gap-3 rounded-2xl p-4 md:grid-cols-12">
           <div className="relative md:col-span-5 lg:col-span-6">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--muted-foreground)]" />
             <TextInput
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Tìm theo mã yêu cầu, tên khách hoặc liên hệ"
               aria-label="Tìm kiếm yêu cầu tư vấn"
-              className="pl-9"
+              className="pl-10"
             />
           </div>
 
@@ -458,7 +476,7 @@ export function ConsultationsWorkspace() {
 
           <div className="flex items-center justify-between gap-2 md:col-span-3 md:justify-end lg:col-span-3">
             {pagination && !error && !loading && (
-              <span className="whitespace-nowrap text-xs font-medium text-slate-500">
+              <span className="whitespace-nowrap text-xs font-semibold tabular-nums text-[var(--muted-foreground)]">
                 {pagination.total} yêu cầu
               </span>
             )}
@@ -514,10 +532,10 @@ export function ConsultationsWorkspace() {
         )}
 
         {pagination && pagination.totalPages > 1 && !loading && !error && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600">
-            <span>
+          <div className="glass-decorative flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm text-[var(--muted-foreground)]">
+            <span className="tabular-nums">
               Trang{' '}
-              <strong className="font-semibold text-slate-900">
+              <strong className="font-semibold text-[var(--foreground)]">
                 {pagination.page}
               </strong>{' '}
               / {pagination.totalPages} · {pagination.total} yêu cầu

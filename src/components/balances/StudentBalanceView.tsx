@@ -128,7 +128,7 @@ export function StudentBalanceView({
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 print:hidden"
+        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[var(--muted-foreground)] transition-colors hover:bg-white/60 hover:text-[var(--foreground)] print:hidden"
       >
         <ArrowLeft className="h-4 w-4" />
         <span>Về danh sách công nợ</span>
@@ -147,16 +147,16 @@ export function StudentBalanceView({
 
       {!loading && !error && (
         <div className="space-y-5">
-          <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:flex-row sm:items-start sm:justify-between">
+          <div className="glass-content flex flex-col gap-3 rounded-3xl p-5 sm:flex-row sm:items-start sm:justify-between sm:p-6">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+                <h2 className="text-xl font-extrabold tracking-[-0.025em] text-[var(--foreground)] sm:text-2xl">
                   Học phí và công nợ
                 </h2>
                 {isAdvisor && <Badge variant="info">Chỉ xem</Badge>}
               </div>
-              <p className="text-sm text-slate-600 sm:text-base">
-                <span className="font-semibold text-slate-900">
+              <p className="text-sm text-[var(--muted-foreground)] sm:text-base">
+                <span className="font-semibold text-[var(--foreground)]">
                   {displayStudentName}
                 </span>
                 {displayStudentCode ? (
@@ -173,15 +173,17 @@ export function StudentBalanceView({
                 ) : null}
               </p>
               <p
-                className={`pt-1 text-xl font-bold ${
-                  totals.balance > 0 ? 'text-amber-700' : 'text-emerald-700'
+                className={`pt-1 text-xl font-extrabold tabular-nums ${
+                  totals.balance > 0
+                    ? 'text-[var(--warning-text)]'
+                    : 'text-[var(--success)]'
                 }`}
               >
                 {totals.balance > 0
                   ? `Còn nợ ${formatVnd(totals.balance)}`
                   : 'Đã thu đủ học phí'}
               </p>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-[var(--muted-foreground)]">
                 {isCashier
                   ? 'Chọn mã đăng ký để xem chi tiết hoặc thu học phí từng lớp.'
                   : 'Chỉ xem · Liên hệ Thu ngân để lập phiếu thu.'}
@@ -221,7 +223,7 @@ export function StudentBalanceView({
             />
           ) : (
             <>
-              <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs lg:flex-row lg:items-center lg:justify-between print:hidden">
+              <div className="glass-decorative flex flex-col gap-3 rounded-2xl p-4 lg:flex-row lg:items-center lg:justify-between print:hidden">
                 <div className="grid min-w-0 flex-1 grid-cols-1 gap-3 sm:grid-cols-2 lg:max-w-xl">
                   <SelectInput
                     value={classFilter}
@@ -251,7 +253,7 @@ export function StudentBalanceView({
                   </SelectInput>
                 </div>
 
-                <p className="text-xs text-slate-500 sm:text-sm">
+                <p className="text-xs tabular-nums text-[var(--muted-foreground)] sm:text-sm">
                   {filteredRows.length} đăng ký · VND · Giá gốc khi đăng ký
                 </p>
               </div>
@@ -278,7 +280,7 @@ export function StudentBalanceView({
                     <caption className="sr-only">
                       Bảng công nợ từng lượt đăng ký của {displayStudentName}
                     </caption>
-                    <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
+                    <thead className="border-b border-[var(--border)] bg-white/55 text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
                       <tr>
                         <th scope="col" className="px-4 py-3 text-left">
                           Đăng ký / Lớp
@@ -309,11 +311,11 @@ export function StudentBalanceView({
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 text-slate-700">
+                    <tbody className="divide-y divide-[var(--border)]/70 text-[var(--foreground)]">
                       {filteredRows.map((row) => (
                         <tr
                           key={row.enrollment_id}
-                          className="transition-colors hover:bg-slate-50/70"
+                          className="transition-colors hover:bg-white/45"
                         >
                           <td className="px-4 py-3 align-middle">
                             <button
@@ -321,33 +323,33 @@ export function StudentBalanceView({
                               onClick={() =>
                                 onSelectEnrollment(row.enrollment_id)
                               }
-                              className="text-left group"
+                              className="group text-left"
                             >
-                              <span className="inline-flex items-center gap-0.5 whitespace-nowrap font-mono text-xs font-semibold text-blue-700 group-hover:underline">
+                              <span className="inline-flex items-center gap-0.5 whitespace-nowrap font-mono text-xs font-semibold text-[var(--primary)] group-hover:underline">
                                 <span>
                                   {formatEnrollmentCode(row.enrollment_id)}
                                 </span>
                                 <ChevronRight className="h-3.5 w-3.5 shrink-0" />
                               </span>
-                              <span className="mt-0.5 block whitespace-nowrap font-semibold text-slate-900">
+                              <span className="mt-0.5 block whitespace-nowrap font-semibold text-[var(--foreground)]">
                                 {row.class_code}
                               </span>
-                              <span className="block text-xs text-slate-500">
+                              <span className="block text-xs text-[var(--muted-foreground)]">
                                 {row.course_name} ·{' '}
                                 {formatDateVi(row.created_at)}
                               </span>
                             </button>
                           </td>
-                          <td className="whitespace-nowrap px-4 py-3 text-right align-middle font-medium text-slate-800">
+                          <td className="whitespace-nowrap px-4 py-3 text-right align-middle font-medium tabular-nums text-[var(--muted-foreground)]">
                             {formatVndDigits(row.applied_fee)}
                           </td>
-                          <td className="whitespace-nowrap px-4 py-3 text-right align-middle text-slate-700">
+                          <td className="whitespace-nowrap px-4 py-3 text-right align-middle tabular-nums text-[var(--muted-foreground)]">
                             {row.discount_amount > 0 ? (
                               <div>
                                 <span>
                                   {formatVndDigits(row.discount_amount)}
                                 </span>
-                                <span className="block text-xs text-slate-500">
+                                <span className="block text-xs text-[var(--muted-foreground)]">
                                   {row.discount_percent}%
                                 </span>
                               </div>
@@ -355,17 +357,17 @@ export function StudentBalanceView({
                               '0'
                             )}
                           </td>
-                          <td className="whitespace-nowrap px-4 py-3 text-right align-middle font-semibold text-slate-900">
+                          <td className="whitespace-nowrap px-4 py-3 text-right align-middle font-semibold tabular-nums text-[var(--foreground)]">
                             {formatVndDigits(row.amount_due)}
                           </td>
-                          <td className="whitespace-nowrap px-4 py-3 text-right align-middle font-medium text-emerald-700">
+                          <td className="whitespace-nowrap px-4 py-3 text-right align-middle font-medium tabular-nums text-[var(--success)]">
                             {formatVndDigits(row.total_paid)}
                           </td>
                           <td
-                            className={`whitespace-nowrap px-4 py-3 text-right align-middle font-bold ${
+                            className={`whitespace-nowrap px-4 py-3 text-right align-middle font-bold tabular-nums ${
                               row.balance > 0
-                                ? 'text-amber-700'
-                                : 'text-emerald-700'
+                                ? 'text-[var(--warning-text)]'
+                                : 'text-[var(--success)]'
                             }`}
                           >
                             {formatVndDigits(row.balance)}
@@ -386,7 +388,7 @@ export function StudentBalanceView({
                               {isCashier && row.balance > 0 && (
                                 <Link
                                   href={`/payments/new?enrollment_id=${row.enrollment_id}&student_id=${row.student_id}`}
-                                  className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg bg-blue-600 px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
+                                  className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-[var(--primary)] px-3 py-1.5 text-xs font-semibold text-white shadow-[0_6px_14px_var(--primary-soft)] transition-colors hover:bg-[var(--primary-hover)]"
                                 >
                                   <Receipt className="h-3.5 w-3.5 shrink-0" />
                                   <span>Thu tiền</span>
@@ -397,7 +399,7 @@ export function StudentBalanceView({
                                 onClick={() =>
                                   onSelectEnrollment(row.enrollment_id)
                                 }
-                                className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700"
+                                className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold text-[var(--primary)] transition-colors hover:bg-[#1f3a68]/10 hover:text-[var(--primary-hover)]"
                               >
                                 <span>Chi tiết</span>
                                 <ChevronRight className="h-3.5 w-3.5 shrink-0" />
@@ -407,26 +409,26 @@ export function StudentBalanceView({
                         </tr>
                       ))}
                     </tbody>
-                    <tfoot className="border-t-2 border-slate-200 bg-slate-50 font-bold text-slate-900">
+                    <tfoot className="border-t-2 border-[var(--border)] bg-white/60 font-bold text-[var(--foreground)]">
                       <tr>
                         <td className="px-4 py-3">Tổng</td>
-                        <td className="px-4 py-3 text-right">
+                        <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">
                           {formatVndDigits(totals.appliedFee)}
                         </td>
-                        <td className="px-4 py-3 text-right">
+                        <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">
                           {formatVndDigits(totals.discountAmount)}
                         </td>
-                        <td className="px-4 py-3 text-right">
+                        <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">
                           {formatVndDigits(totals.amountDue)}
                         </td>
-                        <td className="px-4 py-3 text-right text-emerald-700">
+                        <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-[var(--success)]">
                           {formatVndDigits(totals.totalPaid)}
                         </td>
                         <td
-                          className={`px-4 py-3 text-right ${
+                          className={`whitespace-nowrap px-4 py-3 text-right tabular-nums ${
                             totals.balance > 0
-                              ? 'text-amber-700'
-                              : 'text-emerald-700'
+                              ? 'text-[var(--warning-text)]'
+                              : 'text-[var(--success)]'
                           }`}
                         >
                           {formatVndDigits(totals.balance)}
@@ -439,7 +441,7 @@ export function StudentBalanceView({
                 </TableScrollContainer>
               )}
 
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[var(--muted-foreground)]">
                 Đơn vị: VND. Học phí áp dụng được lưu cố định tại thời điểm đăng
                 ký (BR09). Số còn nợ được tính bằng Số phải thu trừ Tổng các
                 phiếu thu hợp lệ (BR11).

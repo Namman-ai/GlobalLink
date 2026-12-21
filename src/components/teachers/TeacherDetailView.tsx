@@ -73,7 +73,7 @@ export function TeacherDetailView({
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
+        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[var(--muted-foreground)] transition-colors hover:bg-white/60 hover:text-[var(--foreground)]"
       >
         <ArrowLeft className="h-4 w-4" />
         <span>Về danh sách giáo viên</span>
@@ -91,7 +91,7 @@ export function TeacherDetailView({
       )}
 
       {!loading && !error && teacher && (
-        <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <div className="glass-content space-y-6 rounded-3xl p-6 sm:p-7">
           <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
             <div className="min-w-0 space-y-2">
               <div className="flex flex-wrap items-center gap-2">
@@ -102,7 +102,7 @@ export function TeacherDetailView({
                   <Badge variant="info">{teacher.expertise}</Badge>
                 )}
               </div>
-              <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+              <h2 className="text-xl font-extrabold tracking-[-0.025em] text-[var(--foreground)] sm:text-2xl">
                 {teacher.full_name}
               </h2>
             </div>
@@ -137,42 +137,42 @@ export function TeacherDetailView({
             />
           )}
 
-          <dl className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-slate-50/70 px-4">
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Trạng thái làm việc</dt>
-              <dd className="text-sm font-semibold text-slate-900">
+          <dl className="glass-decorative divide-y divide-[var(--border)]/70 rounded-2xl px-4 sm:px-5">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <dt className="text-sm text-[var(--muted-foreground)]">Trạng thái làm việc</dt>
+              <dd className="text-sm font-semibold text-[var(--foreground)]">
                 {teacher.is_active ? 'Đang làm việc' : 'Đã nghỉ'}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-              <dt className="shrink-0 text-sm text-slate-500">Chuyên môn giảng dạy</dt>
-              <dd className="min-w-0 break-words text-sm font-semibold text-slate-900 sm:text-right">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <dt className="shrink-0 text-sm text-[var(--muted-foreground)]">Chuyên môn giảng dạy</dt>
+              <dd className="min-w-0 break-words text-sm font-semibold text-[var(--foreground)] sm:text-right">
                 {teacher.expertise?.trim() || 'Chưa cập nhật'}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-              <dt className="shrink-0 text-sm text-slate-500">Số điện thoại</dt>
-              <dd className="font-mono text-sm font-semibold text-slate-900 sm:text-right">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <dt className="shrink-0 text-sm text-[var(--muted-foreground)]">Số điện thoại</dt>
+              <dd className="font-mono text-sm font-semibold tabular-nums text-[var(--foreground)] sm:text-right">
                 {teacher.phone?.trim() || 'Chưa cập nhật'}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-              <dt className="shrink-0 text-sm text-slate-500">Email</dt>
-              <dd className="min-w-0 break-all text-sm font-semibold text-slate-900 sm:text-right">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <dt className="shrink-0 text-sm text-[var(--muted-foreground)]">Email</dt>
+              <dd className="min-w-0 break-all text-sm font-semibold text-[var(--foreground)] sm:text-right">
                 {teacher.email?.trim() || 'Chưa cập nhật'}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-sm text-slate-500">Tài khoản đăng nhập</dt>
-              <dd className="text-sm text-slate-600">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <dt className="text-sm text-[var(--muted-foreground)]">Tài khoản đăng nhập</dt>
+              <dd className="text-sm text-[var(--muted-foreground)]">
                 Không có — dữ liệu danh mục
               </dd>
             </div>
           </dl>
 
-          <div className="space-y-3 border-t border-slate-100 pt-5">
+          <div className="space-y-3 border-t border-[var(--border)] pt-5">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-base font-bold text-slate-900">
+              <h3 className="text-base font-extrabold tracking-[-0.015em] tabular-nums text-[var(--foreground)]">
                 Lớp đang phụ trách ({activeClasses.length})
               </h3>
             </div>
@@ -187,11 +187,11 @@ export function TeacherDetailView({
                 {activeClasses.map((cls) => (
                   <li
                     key={cls.id}
-                    className="rounded-xl border border-slate-200 bg-slate-50/60 p-4"
+                    className="glass-decorative rounded-2xl p-4"
                   >
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold text-slate-900">
+                        <span className="font-semibold text-[var(--foreground)]">
                           {cls.code} · {cls.course_name || cls.course_code}
                         </span>
                         <Badge variant={CLASS_STATUS_BADGE_VARIANTS[cls.status]}>
@@ -200,13 +200,13 @@ export function TeacherDetailView({
                       </div>
                       <Link
                         href="/classes"
-                        className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700"
+                        className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--primary)] hover:text-[var(--primary-hover)]"
                       >
                         <span>Xem lớp học</span>
                         <ArrowRight className="h-4 w-4" />
                       </Link>
                     </div>
-                    <p className="mt-1.5 text-xs text-slate-600">
+                    <p className="mt-1.5 text-xs text-[var(--muted-foreground)]">
                       Khai giảng {formatDateVi(cls.start_date)}
                       {cls.schedule_text ? ` · ${cls.schedule_text}` : ''}
                       {` · Sĩ số tối đa ${cls.max_students} học viên`}
@@ -218,20 +218,20 @@ export function TeacherDetailView({
 
             {pastClasses.length > 0 && (
               <div className="pt-2">
-                <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide tabular-nums text-[var(--muted-foreground)]">
                   Lớp đã kết thúc / đã hủy ({pastClasses.length})
                 </h4>
-                <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
+                <ul className="glass-decorative divide-y divide-[var(--border)]/70 overflow-hidden rounded-2xl">
                   {pastClasses.map((cls) => (
                     <li
                       key={cls.id}
                       className="flex flex-col gap-1 px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="min-w-0">
-                        <span className="font-medium text-slate-800">
+                        <span className="font-semibold text-[var(--foreground)]">
                           {cls.code} · {cls.course_name || cls.course_code}
                         </span>
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-[var(--muted-foreground)]">
                           Khai giảng {formatDateVi(cls.start_date)}
                           {cls.schedule_text ? ` · ${cls.schedule_text}` : ''}
                         </p>

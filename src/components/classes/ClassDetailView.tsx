@@ -91,7 +91,7 @@ export function ClassDetailView({
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
+        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[var(--muted-foreground)] transition-colors hover:bg-white/60 hover:text-[var(--foreground)]"
       >
         <ArrowLeft className="h-4 w-4" />
         <span>Về danh sách lớp học</span>
@@ -109,7 +109,7 @@ export function ClassDetailView({
       )}
 
       {!loading && !error && classDetail && (
-        <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <div className="glass-content space-y-6 rounded-3xl p-6 sm:p-7">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="min-w-0 space-y-2">
               <div className="flex flex-wrap items-center gap-2">
@@ -125,10 +125,10 @@ export function ClassDetailView({
                   <Badge variant="warning">Hết chỗ</Badge>
                 )}
               </div>
-              <h2 className="break-words text-xl font-bold text-slate-900 sm:text-2xl">
+              <h2 className="break-words text-xl font-extrabold tracking-[-0.025em] text-[var(--foreground)] sm:text-2xl">
                 {classDetail.code}
               </h2>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-[var(--muted-foreground)]">
                 {classDetail.course_name}
                 {classDetail.program_name
                   ? ` · ${classDetail.program_name}`
@@ -148,7 +148,7 @@ export function ClassDetailView({
                 !classDetail.is_full && (
                   <Link
                     href={`/enrollments/new?class_id=${classDetail.id}`}
-                    className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+                    className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[var(--primary)] px-5 text-sm font-semibold text-white shadow-[0_8px_18px_var(--primary-soft)] transition-all hover:bg-[var(--primary-hover)]"
                   >
                     <UserPlus className="h-4 w-4" />
                     <span>Đăng ký học viên</span>
@@ -166,46 +166,46 @@ export function ClassDetailView({
             />
           )}
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+          <div className="glass-decorative rounded-2xl p-4">
             <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-              <span className="font-medium text-slate-700">
+              <span className="font-semibold text-[var(--foreground)]/85">
                 Sĩ số lớp (theo BR06)
               </span>
-              <span className="font-semibold text-slate-900">
+              <span className="font-semibold tabular-nums text-[var(--foreground)]">
                 {classDetail.enrolled_count}/{classDetail.max_students} học viên
                 {' · '}
                 {classDetail.remaining_seats > 0 ? (
-                  <span className="text-emerald-700">
+                  <span className="text-[var(--success)]">
                     Còn {classDetail.remaining_seats} chỗ
                   </span>
                 ) : (
-                  <span className="text-amber-700">Đã đủ sĩ số</span>
+                  <span className="text-[var(--warning-text)]">Đã đủ sĩ số</span>
                 )}
               </span>
             </div>
-            <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-200">
+            <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[#1a2130]/10">
               <div
                 className={`h-full rounded-full transition-all ${
-                  classDetail.is_full ? 'bg-amber-500' : 'bg-blue-600'
+                  classDetail.is_full ? 'bg-[var(--warning)]' : 'bg-[var(--primary)]'
                 }`}
                 style={{ width: `${seatPercent}%` }}
               />
             </div>
           </div>
 
-          <dl className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-slate-50/70 px-4">
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-              <dt className="shrink-0 text-sm text-slate-500">Khóa học</dt>
-              <dd className="min-w-0 break-words text-sm font-semibold text-slate-900 sm:text-right">
+          <dl className="glass-decorative divide-y divide-[var(--border)]/70 rounded-2xl px-4 sm:px-5">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <dt className="shrink-0 text-sm text-[var(--muted-foreground)]">Khóa học</dt>
+              <dd className="min-w-0 break-words text-sm font-semibold text-[var(--foreground)] sm:text-right">
                 {classDetail.course_code} · {classDetail.course_name}
                 {classDetail.course_level
                   ? ` (${classDetail.course_level} · ${classDetail.course_duration_weeks} tuần · ${formatVnd(classDetail.course_list_price)})`
                   : ''}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-              <dt className="shrink-0 text-sm text-slate-500">Giáo viên phụ trách</dt>
-              <dd className="min-w-0 break-words text-sm font-semibold text-slate-900 sm:text-right">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <dt className="shrink-0 text-sm text-[var(--muted-foreground)]">Giáo viên phụ trách</dt>
+              <dd className="min-w-0 break-words text-sm font-semibold text-[var(--foreground)] sm:text-right">
                 {classDetail.teacher_name ? (
                   <span>
                     {classDetail.teacher_name}
@@ -217,31 +217,31 @@ export function ClassDetailView({
                       : ''}
                   </span>
                 ) : (
-                  <span className="font-medium text-amber-700">
+                  <span className="font-semibold text-[var(--warning-text)]">
                     Chưa phân công
                   </span>
                 )}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-              <dt className="shrink-0 text-sm text-slate-500">Ngày khai giảng</dt>
-              <dd className="min-w-0 break-words text-sm font-semibold text-slate-900 sm:text-right">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <dt className="shrink-0 text-sm text-[var(--muted-foreground)]">Ngày khai giảng</dt>
+              <dd className="min-w-0 break-words text-sm font-semibold tabular-nums text-[var(--foreground)] sm:text-right">
                 {formatDateVi(classDetail.start_date)}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-              <dt className="shrink-0 text-sm text-slate-500">Lịch học</dt>
-              <dd className="min-w-0 break-words text-sm font-semibold text-slate-900 sm:text-right">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <dt className="shrink-0 text-sm text-[var(--muted-foreground)]">Lịch học</dt>
+              <dd className="min-w-0 break-words text-sm font-semibold text-[var(--foreground)] sm:text-right">
                 {classDetail.schedule_text?.trim() || 'Chưa cập nhật'}
               </dd>
             </div>
-            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-              <dt className="shrink-0 text-sm text-slate-500">Trạng thái lớp</dt>
-              <dd className="min-w-0 break-words text-sm text-slate-700 sm:text-right">
-                <span className="font-semibold text-slate-900">
+            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <dt className="shrink-0 text-sm text-[var(--muted-foreground)]">Trạng thái lớp</dt>
+              <dd className="min-w-0 break-words text-sm text-[var(--muted-foreground)] sm:text-right">
+                <span className="font-semibold text-[var(--foreground)]">
                   {CLASS_STATUS_LABELS[classDetail.status]}
                 </span>
-                <span className="block text-xs text-slate-500">
+                <span className="block text-xs text-[var(--muted-foreground)]">
                   {CLASS_STATUS_DESCRIPTIONS[classDetail.status]}
                 </span>
               </dd>
@@ -249,9 +249,9 @@ export function ClassDetailView({
           </dl>
 
           {classDetail.status === 'preparing' && !classDetail.teacher_id && (
-            <div className="flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 rounded-2xl border border-[#b07708]/25 bg-[#b07708]/12 px-4 py-3 text-sm text-[#694204] sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-2">
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--warning-text)]" />
                 <span>
                   Lớp chưa có giáo viên phụ trách. Cần gán giáo viên trước khi
                   chuyển sang trạng thái Đang tuyển sinh (BR04).
@@ -271,13 +271,13 @@ export function ClassDetailView({
           )}
 
           {canWrite && (
-            <div className="space-y-3 border-t border-slate-100 pt-5">
-              <h3 className="text-base font-bold text-slate-900">
+            <div className="space-y-3 border-t border-[var(--border)] pt-5">
+              <h3 className="text-base font-extrabold tracking-[-0.015em] text-[var(--foreground)]">
                 Chuyển trạng thái lớp
               </h3>
 
               {isTerminalStatus ? (
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-[var(--muted-foreground)]">
                   Lớp đang ở trạng thái cuối ({CLASS_STATUS_LABELS[classDetail.status]}
                   ), không thể chuyển sang trạng thái khác.
                 </p>
@@ -314,7 +314,7 @@ export function ClassDetailView({
 
                   {classDetail.status === 'enrolling' &&
                     classDetail.enrolled_count > 0 && (
-                      <p className="text-xs text-amber-700">
+                      <p className="text-xs font-medium text-[var(--warning-text)]">
                         Không thể hủy lớp đang tuyển sinh đã có học viên đăng ký
                         ({classDetail.enrolled_count} học viên).
                       </p>
@@ -324,9 +324,9 @@ export function ClassDetailView({
             </div>
           )}
 
-          <div className="space-y-3 border-t border-slate-100 pt-5">
+          <div className="space-y-3 border-t border-[var(--border)] pt-5">
             {classDetail.enrollments === null ? (
-              <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
+              <div className="glass-decorative rounded-2xl px-4 py-3 text-sm text-[var(--muted-foreground)]">
                 Số liệu sĩ số ({classDetail.enrolled_count}/
                 {classDetail.max_students}) được tổng hợp từ hệ thống. Thông
                 tin chi tiết từng học viên đăng ký thuộc phạm vi của Nhân viên
@@ -334,7 +334,7 @@ export function ClassDetailView({
               </div>
             ) : (
               <>
-                <h3 className="text-base font-bold text-slate-900">
+                <h3 className="text-base font-extrabold tracking-[-0.015em] tabular-nums text-[var(--foreground)]">
                   Học viên đã đăng ký ({classDetail.enrollments.length})
                 </h3>
 
@@ -344,25 +344,25 @@ export function ClassDetailView({
                     description="Danh sách học viên ghi danh vào lớp này sẽ hiển thị tại đây."
                   />
                 ) : (
-                  <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
+                  <ul className="glass-decorative divide-y divide-[var(--border)]/70 overflow-hidden rounded-2xl">
                     {classDetail.enrollments.map((enrollment) => (
                       <li
                         key={enrollment.id}
                         className="flex flex-col gap-1 px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between"
                       >
                         <div className="min-w-0">
-                          <p className="font-semibold text-slate-900">
+                          <p className="font-semibold text-[var(--foreground)]">
                             {enrollment.student_code} ·{' '}
                             {enrollment.student_name}
                           </p>
-                          <p className="text-xs text-slate-500">
+                          <p className="text-xs text-[var(--muted-foreground)]">
                             Đăng ký ngày {formatDateVi(enrollment.created_at)}
                             {enrollment.discount_percent > 0
                               ? ` · Giảm ${enrollment.discount_percent}%`
                               : ''}
                           </p>
                         </div>
-                        <span className="shrink-0 font-semibold text-slate-800">
+                        <span className="shrink-0 whitespace-nowrap font-semibold tabular-nums text-[var(--foreground)]">
                           {formatVnd(enrollment.amount_due)}
                         </span>
                       </li>

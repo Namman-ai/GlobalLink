@@ -26,6 +26,7 @@ import {
   isNavItemActive,
   type NavItemKey,
 } from '@/lib/auth/permissions';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import type { UserRole } from '@/types/database';
 
 const NAV_ICONS: Record<NavItemKey, LucideIcon> = {
@@ -64,20 +65,14 @@ function SidebarContent({
   const homeRoute = DEFAULT_ROUTE_BY_ROLE[role];
 
   return (
-    <div className="flex h-full flex-col bg-white">
-      <div className="flex h-16 items-center justify-between border-b border-slate-200 px-5">
+    <div className="flex h-full flex-col">
+      <div className="flex h-16 items-center justify-between border-b border-[var(--border)] px-5">
         <Link
           href={homeRoute}
           onClick={onNavigate}
-          className="flex items-center gap-2.5"
+          className="flex items-center"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-sm font-bold text-white">
-            GL
-          </span>
-          <div>
-            <p className="text-sm font-bold text-slate-900">Global Link</p>
-            <p className="text-xs text-slate-500">English Center</p>
-          </div>
+          <BrandLogo variant="horizontal" size="md" subtitle="English Center" />
         </Link>
 
         {showCloseButton && (
@@ -85,15 +80,15 @@ function SidebarContent({
             type="button"
             onClick={onCloseMobile}
             aria-label="Đóng menu điều hướng"
-            className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700"
+            className="rounded-full p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-white/70 hover:text-[var(--foreground)]"
           >
             <X className="h-5 w-5" />
           </button>
         )}
       </div>
 
-      <div className="border-b border-slate-100 px-5 py-3">
-        <span className="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700">
+      <div className="border-b border-[var(--border)]/70 px-5 py-3">
+        <span className="inline-flex items-center rounded-full bg-[var(--primary-soft)] px-3 py-1 text-xs font-semibold text-[var(--primary)]">
           Vai trò: {ROLE_LABELS[role]}
         </span>
       </div>
@@ -112,10 +107,10 @@ function SidebarContent({
               href={item.href}
               onClick={onNavigate}
               aria-current={isActive ? 'page' : undefined}
-              className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+              className={`flex items-center gap-3 rounded-full px-3.5 py-2.5 text-sm transition-all ${
                 isActive
-                  ? 'bg-blue-50 text-blue-700'
-                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                  ? 'bg-[var(--primary)]/12 font-semibold text-[var(--primary)] shadow-[inset_0_0_0_1px_rgba(31,58,104,0.16)]'
+                  : 'font-medium text-[var(--foreground)]/72 hover:bg-white/60 hover:text-[var(--foreground)]'
               }`}
             >
               <Icon className="h-4 w-4 shrink-0" />
@@ -125,13 +120,13 @@ function SidebarContent({
         })}
       </nav>
 
-      <div className="border-t border-slate-200 p-3">
+      <div className="border-t border-[var(--border)] p-3">
         <Link
           href="/"
           onClick={onNavigate}
-          className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900"
+          className="flex items-center gap-2.5 rounded-full px-3.5 py-2 text-xs font-semibold text-[var(--muted-foreground)] transition-colors hover:bg-white/60 hover:text-[var(--foreground)]"
         >
-          <Home className="h-4 w-4 shrink-0 text-slate-400" />
+          <Home className="h-4 w-4 shrink-0 opacity-75" />
           <span>Về trang chủ công khai</span>
         </Link>
       </div>
@@ -167,8 +162,10 @@ export function Sidebar({
 
   return (
     <>
-      <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white lg:flex lg:flex-col">
-        <SidebarContent role={role} />
+      <aside className="hidden w-64 shrink-0 lg:flex lg:flex-col">
+        <div className="glass-content sticky top-4 flex h-[calc(100dvh-2rem)] flex-col overflow-hidden rounded-3xl">
+          <SidebarContent role={role} />
+        </div>
       </aside>
 
       {mobileOpen && (
@@ -179,10 +176,10 @@ export function Sidebar({
           aria-label="Menu điều hướng"
         >
           <div
-            className="fixed inset-0 bg-slate-900/50"
+            className="fixed inset-0 bg-[#1a2130]/40 backdrop-blur-xs"
             onClick={() => onCloseMobile?.()}
           />
-          <aside className="relative z-10 flex w-72 max-w-[82vw] flex-col border-r border-slate-200 bg-white shadow-xl">
+          <aside className="glass-panel relative z-10 flex w-72 max-w-[82vw] flex-col overflow-hidden rounded-r-3xl">
             <SidebarContent
               role={role}
               showCloseButton

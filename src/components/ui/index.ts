@@ -9,6 +9,12 @@ export const UI_COMPONENTS_STATUS = 'ready' as const;
 export { AlertBanner, type AlertBannerProps, type AlertVariant } from './AlertBanner';
 export { Badge, type BadgeProps, type BadgeVariant } from './Badge';
 export {
+  BrandLogo,
+  type BrandLogoProps,
+  type BrandLogoSize,
+  type BrandLogoVariant,
+} from './BrandLogo';
+export {
   Button,
   type ButtonProps,
   type ButtonSize,

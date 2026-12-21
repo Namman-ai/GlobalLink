@@ -28,11 +28,11 @@ export function FormField({
     <div className={`space-y-1.5 ${className}`.trim()}>
       <label
         htmlFor={htmlFor}
-        className="block text-sm font-medium text-slate-700"
+        className="block text-sm font-semibold text-[var(--foreground)]"
       >
         <span>{label}</span>
         {required && (
-          <span className="ml-1 text-red-600" aria-hidden="true">
+          <span className="ml-1 text-[var(--danger)]" aria-hidden="true">
             *
           </span>
         )}
@@ -41,7 +41,7 @@ export function FormField({
       {children}
 
       {hint && !error && (
-        <p id={`${htmlFor}-hint`} className="text-xs text-slate-500">
+        <p id={`${htmlFor}-hint`} className="text-xs text-[var(--muted-foreground)]">
           {hint}
         </p>
       )}
@@ -50,7 +50,7 @@ export function FormField({
         <p
           id={`${htmlFor}-error`}
           role="alert"
-          className="text-xs font-medium text-red-600"
+          className="text-xs font-medium text-[var(--danger)]"
         >
           {error}
         </p>
@@ -60,10 +60,10 @@ export function FormField({
 }
 
 function getControlClasses(hasError: boolean): string {
-  return `w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500 ${
+  return `w-full rounded-xl border bg-white/80 px-3.5 py-2 text-sm text-[var(--foreground)] outline-none transition-all placeholder:text-[var(--foreground)]/45 focus:bg-white focus:ring-3 disabled:cursor-not-allowed disabled:bg-white/45 disabled:text-[var(--muted-foreground)] ${
     hasError
-      ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-100'
-      : 'border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100'
+      ? 'border-[var(--danger)]/70 focus:border-[var(--danger)] focus:ring-[var(--danger)]/15'
+      : 'border-[var(--input)] focus:border-[var(--primary)] focus:ring-[var(--primary)]/15'
   }`;
 }
 

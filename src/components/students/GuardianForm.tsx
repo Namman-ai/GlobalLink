@@ -223,23 +223,23 @@ export function GuardianForm({
       <button
         type="button"
         onClick={requestLeave}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
+        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[var(--muted-foreground)] transition-colors hover:bg-white/60 hover:text-[var(--foreground)]"
       >
         <ArrowLeft className="h-4 w-4" />
         <span>Về hồ sơ học viên</span>
       </button>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <div className="glass-content rounded-3xl p-6 sm:p-7">
         <div className="space-y-2">
-          <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+          <h2 className="text-xl font-extrabold tracking-[-0.025em] text-[var(--foreground)] sm:text-2xl">
             {mode === 'create' ? 'Thêm người giám hộ' : 'Sửa người giám hộ'}
           </h2>
-          <div className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
-            <span className="font-mono font-semibold text-slate-800">
+          <div className="flex flex-wrap items-center gap-2 text-sm text-[var(--muted-foreground)]">
+            <span className="font-mono font-semibold text-[var(--foreground)]">
               {student.student_code}
             </span>
             <span>·</span>
-            <span className="font-semibold text-slate-800">
+            <span className="font-semibold text-[var(--foreground)]">
               {student.full_name}
             </span>
             {student.is_minor && (
@@ -387,7 +387,7 @@ export function GuardianForm({
             </div>
           )}
 
-          <div className="flex flex-col-reverse gap-2 border-t border-slate-100 pt-5 sm:flex-row sm:justify-end">
+          <div className="flex flex-col-reverse gap-2 border-t border-[var(--border)] pt-5 sm:flex-row sm:justify-end">
             <Button
               variant="secondary"
               onClick={requestLeave}

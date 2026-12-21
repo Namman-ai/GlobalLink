@@ -224,7 +224,7 @@ export function AccountsWorkspace() {
           <button
             type="button"
             onClick={() => openDetail(row.id)}
-            className="font-mono text-sm font-semibold text-slate-900 hover:text-blue-600"
+            className="break-all text-left font-mono text-sm font-semibold text-[var(--foreground)] transition-colors hover:text-[var(--primary)] hover:underline"
           >
             {row.email || 'Chưa có email'}
           </button>
@@ -236,7 +236,9 @@ export function AccountsWorkspace() {
       key: 'full_name',
       header: 'Họ và tên',
       cell: (row) => (
-        <span className="font-medium text-slate-900">{row.full_name}</span>
+        <span className="font-medium text-[var(--foreground)]">
+          {row.full_name}
+        </span>
       ),
     },
     {
@@ -297,15 +299,15 @@ export function AccountsWorkspace() {
       />
 
       <div className="space-y-4">
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
+        <div className="glass-decorative grid grid-cols-1 gap-3 rounded-2xl p-4 md:grid-cols-12">
           <div className="relative md:col-span-6">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--muted-foreground)]" />
             <TextInput
               aria-label="Tìm theo họ tên hoặc email tài khoản"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Tìm theo họ tên hoặc email tài khoản..."
-              className="pl-9"
+              className="pl-10"
             />
           </div>
 
@@ -343,13 +345,13 @@ export function AccountsWorkspace() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-[var(--muted-foreground)]">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <p className="font-medium">
+            <p className="font-semibold tabular-nums text-[var(--foreground)]">
               {pagination ? `${pagination.total} nhân viên` : ''}
             </p>
             {summary && (
-              <p className="text-xs text-slate-500">
+              <p className="text-xs tabular-nums text-[var(--muted-foreground)]">
                 Đang hoạt động: {summary.activeAccounts} · Đã khóa:{' '}
                 {summary.lockedAccounts}
               </p>
@@ -360,7 +362,7 @@ export function AccountsWorkspace() {
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:text-blue-700"
+              className="inline-flex items-center gap-1 rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-[var(--primary)] transition-colors hover:bg-white"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Xóa tìm kiếm</span>
@@ -405,9 +407,13 @@ export function AccountsWorkspace() {
         />
 
         {pagination && pagination.totalPages > 1 && (
-          <div className="flex items-center justify-between border-t border-slate-200 pt-4 text-sm">
-            <span className="text-slate-600">
-              Trang {pagination.page} / {pagination.totalPages}
+          <div className="glass-decorative flex items-center justify-between rounded-2xl px-4 py-3 text-sm">
+            <span className="tabular-nums text-[var(--muted-foreground)]">
+              Trang{' '}
+              <strong className="font-semibold text-[var(--foreground)]">
+                {pagination.page}
+              </strong>{' '}
+              / {pagination.totalPages}
             </span>
             <div className="flex items-center gap-2">
               <Button

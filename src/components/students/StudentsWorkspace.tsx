@@ -290,7 +290,7 @@ export function StudentsWorkspace() {
       key: 'student_code',
       header: 'Mã học viên',
       cell: (row) => (
-        <span className="font-mono text-sm font-medium text-slate-800">
+        <span className="whitespace-nowrap font-mono text-sm font-medium text-[var(--foreground)]">
           {row.student_code}
         </span>
       ),
@@ -302,7 +302,7 @@ export function StudentsWorkspace() {
         <button
           type="button"
           onClick={() => openDetail(row.id)}
-          className="text-left font-semibold text-slate-900 hover:text-blue-600"
+          className="text-left font-semibold text-[var(--foreground)] transition-colors hover:text-[var(--primary)]"
         >
           {row.full_name}
         </button>
@@ -312,7 +312,7 @@ export function StudentsWorkspace() {
       key: 'phone',
       header: 'Số điện thoại',
       cell: (row) => (
-        <span className="font-mono text-sm text-slate-700">
+        <span className="font-mono text-sm tabular-nums text-[var(--foreground)]/85">
           {row.phone?.trim() || '—'}
         </span>
       ),
@@ -340,7 +340,7 @@ export function StudentsWorkspace() {
       key: 'student_code',
       header: 'Mã học viên',
       cell: (row) => (
-        <span className="font-mono text-sm font-medium text-slate-800">
+        <span className="whitespace-nowrap font-mono text-sm font-medium text-[var(--foreground)]">
           {row.student_code}
         </span>
       ),
@@ -353,11 +353,11 @@ export function StudentsWorkspace() {
           <button
             type="button"
             onClick={() => openDetail(row.id)}
-            className="text-left font-semibold text-slate-900 hover:text-blue-600"
+            className="text-left font-semibold text-[var(--foreground)] transition-colors hover:text-[var(--primary)]"
           >
             {row.full_name}
           </button>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--muted-foreground)]">
             {row.is_minor
               ? `${row.age} tuổi · Dưới 18 tuổi`
               : `${row.age} tuổi`}
@@ -369,7 +369,7 @@ export function StudentsWorkspace() {
       key: 'date_of_birth',
       header: 'Ngày sinh',
       cell: (row) => (
-        <span className="text-sm text-slate-700">
+        <span className="whitespace-nowrap text-sm tabular-nums text-[var(--foreground)]/85">
           {formatDateVi(row.date_of_birth)}
         </span>
       ),
@@ -379,10 +379,10 @@ export function StudentsWorkspace() {
       header: 'Liên hệ',
       cell: (row) => (
         <div className="space-y-0.5">
-          <p className="font-mono text-sm text-slate-800">
+          <p className="font-mono text-sm tabular-nums text-[var(--foreground)]">
             {row.phone?.trim() || '—'}
           </p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--muted-foreground)]">
             {row.email?.trim() || 'Chưa có email'}
           </p>
         </div>
@@ -403,7 +403,7 @@ export function StudentsWorkspace() {
           ) : (
             <Badge variant="neutral">Đủ 18 tuổi</Badge>
           )}
-          <span className="text-xs text-slate-500">
+          <span className="text-xs tabular-nums text-[var(--muted-foreground)]">
             {row.enrollment_count} lớp đã đăng ký
           </span>
         </div>
@@ -484,57 +484,59 @@ export function StudentsWorkspace() {
       )}
 
       <div className="space-y-4">
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-          <div
-            className={
-              isCashier ? 'relative md:col-span-12' : 'relative md:col-span-9'
-            }
-          >
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <TextInput
-              aria-label={
-                isCashier
-                  ? 'Tìm theo mã học viên, họ tên hoặc số điện thoại'
-                  : 'Tìm theo mã học viên, họ tên, số điện thoại hoặc email'
+        <div className="glass-decorative rounded-2xl p-3.5">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
+            <div
+              className={
+                isCashier ? 'relative md:col-span-12' : 'relative md:col-span-9'
               }
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder={
-                isCashier
-                  ? 'Tìm theo mã học viên, họ tên hoặc số điện thoại...'
-                  : 'Tìm theo mã học viên, họ tên, số điện thoại hoặc email...'
-              }
-              className="pl-9"
-            />
-          </div>
-
-          {!isCashier && (
-            <div className="md:col-span-3">
-              <SelectInput
-                aria-label="Lọc theo nhóm tuổi"
-                value={ageGroupFilter}
-                onChange={(event) => {
-                  setAgeGroupFilter(event.target.value as AgeGroupUiFilter);
-                  setPage(1);
-                }}
-              >
-                <option value="all">Mọi nhóm tuổi</option>
-                <option value="minor">Dưới 18 tuổi (BR08)</option>
-                <option value="adult">Từ 18 tuổi trở lên</option>
-              </SelectInput>
+            >
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--muted-foreground)]" />
+              <TextInput
+                aria-label={
+                  isCashier
+                    ? 'Tìm theo mã học viên, họ tên hoặc số điện thoại'
+                    : 'Tìm theo mã học viên, họ tên, số điện thoại hoặc email'
+                }
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder={
+                  isCashier
+                    ? 'Tìm theo mã học viên, họ tên hoặc số điện thoại...'
+                    : 'Tìm theo mã học viên, họ tên, số điện thoại hoặc email...'
+                }
+                className="pl-10"
+              />
             </div>
-          )}
+
+            {!isCashier && (
+              <div className="md:col-span-3">
+                <SelectInput
+                  aria-label="Lọc theo nhóm tuổi"
+                  value={ageGroupFilter}
+                  onChange={(event) => {
+                    setAgeGroupFilter(event.target.value as AgeGroupUiFilter);
+                    setPage(1);
+                  }}
+                >
+                  <option value="all">Mọi nhóm tuổi</option>
+                  <option value="minor">Dưới 18 tuổi (BR08)</option>
+                  <option value="adult">Từ 18 tuổi trở lên</option>
+                </SelectInput>
+              </div>
+            )}
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
-          <p className="font-medium">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-sm text-[var(--muted-foreground)]">
+          <p className="font-semibold tabular-nums">
             {pagination ? `${pagination.total} học viên` : ''}
           </p>
           {hasFilter && (
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:text-blue-700"
+              className="inline-flex items-center gap-1 rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-[var(--primary)] transition-colors hover:bg-white"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Xóa bộ lọc</span>
@@ -611,8 +613,8 @@ export function StudentsWorkspace() {
         )}
 
         {pagination && pagination.totalPages > 1 && (
-          <div className="flex items-center justify-between border-t border-slate-200 pt-4 text-sm">
-            <span className="text-slate-600">
+          <div className="glass-decorative flex items-center justify-between rounded-2xl px-4 py-3 text-sm">
+            <span className="font-medium tabular-nums text-[var(--muted-foreground)]">
               Trang {pagination.page} / {pagination.totalPages}
             </span>
             <div className="flex items-center gap-2">

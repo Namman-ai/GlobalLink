@@ -569,11 +569,11 @@ export function NewPaymentFlow({
       header: 'Đăng ký / Lớp',
       cell: (row) => (
         <div>
-          <p className="whitespace-nowrap font-mono text-xs font-semibold text-blue-700">
+          <p className="whitespace-nowrap font-mono text-xs font-semibold text-[var(--primary)]">
             {formatEnrollmentCode(row.id)}
           </p>
-          <p className="whitespace-nowrap font-semibold text-slate-900">{row.class_code}</p>
-          <p className="text-xs text-slate-500">{row.course_name}</p>
+          <p className="whitespace-nowrap font-semibold text-[var(--foreground)]">{row.class_code}</p>
+          <p className="text-xs text-[var(--muted-foreground)]">{row.course_name}</p>
         </div>
       ),
     },
@@ -583,9 +583,9 @@ export function NewPaymentFlow({
       align: 'right',
       cell: (row) => (
         <div className="text-right">
-          <span className="whitespace-nowrap text-slate-700">{formatVnd(row.applied_fee)}</span>
+          <span className="whitespace-nowrap tabular-nums text-[var(--foreground)]/85">{formatVnd(row.applied_fee)}</span>
           {row.discount_percent > 0 && (
-            <span className="mt-0.5 block text-xs text-slate-500">
+            <span className="mt-0.5 block text-xs tabular-nums text-[var(--muted-foreground)]">
               Giảm {row.discount_percent}%
             </span>
           )}
@@ -597,7 +597,7 @@ export function NewPaymentFlow({
       header: 'Phải thu',
       align: 'right',
       cell: (row) => (
-        <span className="whitespace-nowrap font-medium text-slate-900">
+        <span className="whitespace-nowrap font-semibold tabular-nums text-[var(--foreground)]">
           {formatVnd(row.amount_due)}
         </span>
       ),
@@ -607,7 +607,7 @@ export function NewPaymentFlow({
       header: 'Đã thu',
       align: 'right',
       cell: (row) => (
-        <span className="whitespace-nowrap font-medium text-emerald-700">
+        <span className="whitespace-nowrap font-semibold tabular-nums text-[var(--success)]">
           {formatVnd(row.total_paid ?? 0)}
         </span>
       ),
@@ -620,8 +620,8 @@ export function NewPaymentFlow({
         const bal = row.balance ?? row.amount_due;
         return (
           <span
-            className={`whitespace-nowrap font-bold ${
-              bal > 0 ? 'text-amber-700' : 'text-emerald-700'
+            className={`whitespace-nowrap font-bold tabular-nums ${
+              bal > 0 ? 'text-[var(--warning-text)]' : 'text-[var(--success)]'
             }`}
           >
             {formatVnd(bal)}
@@ -660,7 +660,7 @@ export function NewPaymentFlow({
         return (
           <Link
             href={`/payments?enrollment_id=${row.id}`}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-white/75 px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] transition-colors hover:bg-white"
           >
             <span>Xem phiếu</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -706,7 +706,7 @@ export function NewPaymentFlow({
           actions={
             <Link
               href="/payments"
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-white/75 px-4 py-2 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-white"
             >
               <ListChecks className="h-4 w-4" />
               <span>Sổ phiếu thu</span>
@@ -718,7 +718,7 @@ export function NewPaymentFlow({
       {/* Thanh chỉ dẫn 3 bước */}
       <nav
         aria-label="Các bước lập phiếu thu"
-        className="grid grid-cols-1 gap-2 rounded-xl border border-slate-200 bg-white p-3 shadow-xs md:grid-cols-3 print:hidden"
+        className="glass-decorative grid grid-cols-1 gap-2 rounded-2xl p-2 md:grid-cols-3 print:hidden"
       >
         {[
           { num: 1 as StepNumber, label: '1. Chọn học viên' },
@@ -730,21 +730,21 @@ export function NewPaymentFlow({
           return (
             <div
               key={item.num}
-              className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium ${
+              className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${
                 isCurrent
-                  ? 'bg-blue-50 text-blue-700 ring-1 ring-blue-200'
+                  ? 'bg-white text-[var(--primary)] shadow-xs'
                   : isDone
-                    ? 'bg-emerald-50/70 text-emerald-700'
-                    : 'bg-slate-50 text-slate-500'
+                    ? 'bg-[#1f6e59]/12 text-[var(--success)]'
+                    : 'text-[var(--muted-foreground)]'
               }`}
             >
               <span
                 className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                   isCurrent
-                    ? 'bg-blue-600 text-white'
+                    ? 'bg-[var(--primary)] text-white'
                     : isDone
-                      ? 'bg-emerald-600 text-white'
-                      : 'bg-slate-200 text-slate-600'
+                      ? 'bg-[var(--success)] text-white'
+                      : 'bg-[#1a2130]/10 text-[var(--muted-foreground)]'
                 }`}
               >
                 {item.num}
@@ -758,18 +758,18 @@ export function NewPaymentFlow({
       {/* BƯỚC 1: Tìm và chọn học viên */}
       {step === 1 && (
         <div className="space-y-4">
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+          <div className="glass-decorative rounded-2xl p-4">
             <div className="relative">
-              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--muted-foreground)]" />
               <TextInput
                 value={studentSearch}
                 onChange={(e) => setStudentSearch(e.target.value)}
                 placeholder="Tìm theo mã học viên (HV-...), họ tên hoặc số điện thoại..."
                 aria-label="Tìm học viên để lập phiếu thu"
-                className="pl-9"
+                className="pl-10"
               />
             </div>
-            <p className="mt-2 text-xs text-slate-500">
+            <p className="mt-2 text-xs text-[var(--muted-foreground)]">
               Hiển thị thông tin tra cứu giới hạn (mã học viên, họ tên, số điện
               thoại) theo phạm vi Thu ngân (NFR03).
             </p>
@@ -811,20 +811,20 @@ export function NewPaymentFlow({
           )}
 
           {!studentsLoading && !studentsError && students.length > 0 && (
-            <div className="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+            <div className="glass-content divide-y divide-[var(--border)]/70 overflow-hidden rounded-3xl">
               {students.map((student) => (
                 <div
                   key={student.id}
-                  className="flex flex-col gap-3 px-4 py-3.5 transition-colors hover:bg-slate-50/70 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-3 px-5 py-3.5 transition-colors hover:bg-white/50 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0 space-y-0.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-semibold text-slate-900">
+                      <span className="font-semibold text-[var(--foreground)]">
                         {student.full_name}
                       </span>
                       <Badge variant="info">{student.student_code}</Badge>
                     </div>
-                    <p className="font-mono text-xs text-slate-500">
+                    <p className="font-mono text-xs tabular-nums text-[var(--muted-foreground)]">
                       SĐT: {student.phone?.trim() || 'Chưa cập nhật'}
                     </p>
                   </div>
@@ -832,7 +832,7 @@ export function NewPaymentFlow({
                   <div className="flex shrink-0 items-center gap-2">
                     <Link
                       href={`/payments?student_id=${student.id}`}
-                      className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                      className="rounded-full border border-[var(--border)] bg-white/75 px-3.5 py-1.5 text-xs font-semibold text-[var(--foreground)] transition-colors hover:bg-white"
                     >
                       Phiếu đã lập
                     </Link>
@@ -857,55 +857,55 @@ export function NewPaymentFlow({
           <button
             type="button"
             onClick={handleBackToStudentSearch}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[var(--muted-foreground)] transition-colors hover:bg-white/60 hover:text-[var(--foreground)]"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Chọn học viên khác</span>
           </button>
 
           {selectedStudent && (
-            <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs md:flex-row md:items-center md:justify-between">
+            <div className="glass-content flex flex-col gap-4 rounded-3xl p-5 md:flex-row md:items-center md:justify-between">
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="info">{selectedStudent.student_code}</Badge>
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs tabular-nums text-[var(--muted-foreground)]">
                     SĐT: {selectedStudent.phone?.trim() || 'Chưa cập nhật'}
                   </span>
                 </div>
-                <h3 className="text-lg font-bold text-slate-900">
+                <h3 className="text-lg font-extrabold tracking-[-0.02em] text-[var(--foreground)]">
                   {selectedStudent.full_name}
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[var(--muted-foreground)]">
                   Chọn một đăng ký còn nợ để lập phiếu thu học phí.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-left sm:grid-cols-3 sm:gap-3 sm:text-right">
+              <div className="glass-decorative grid grid-cols-1 gap-2.5 rounded-2xl px-4 py-3 text-left sm:grid-cols-3 sm:gap-3 sm:text-right">
                 <div className="min-w-0">
-                  <p className="text-[11px] font-medium text-slate-500">
+                  <p className="text-[11px] font-semibold text-[var(--muted-foreground)]">
                     Phải thu
                   </p>
-                  <p className="whitespace-nowrap text-sm font-semibold text-slate-900">
+                  <p className="whitespace-nowrap text-sm font-semibold tabular-nums text-[var(--foreground)]">
                     {formatVnd(totalStudentDue)}
                   </p>
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[11px] font-medium text-slate-500">
+                  <p className="text-[11px] font-semibold text-[var(--muted-foreground)]">
                     Đã thu
                   </p>
-                  <p className="whitespace-nowrap text-sm font-semibold text-emerald-700">
+                  <p className="whitespace-nowrap text-sm font-semibold tabular-nums text-[var(--success)]">
                     {formatVnd(totalStudentPaid)}
                   </p>
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[11px] font-medium text-slate-500">
+                  <p className="text-[11px] font-semibold text-[var(--muted-foreground)]">
                     Còn nợ
                   </p>
                   <p
-                    className={`whitespace-nowrap text-sm font-bold ${
+                    className={`whitespace-nowrap text-sm font-extrabold tabular-nums ${
                       totalStudentBalance > 0
-                        ? 'text-amber-700'
-                        : 'text-emerald-700'
+                        ? 'text-[var(--warning-text)]'
+                        : 'text-[var(--success)]'
                     }`}
                   >
                     {formatVnd(totalStudentBalance)}
@@ -946,7 +946,7 @@ export function NewPaymentFlow({
             <button
               type="button"
               onClick={handleBackToStudentEnrollments}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[var(--muted-foreground)] transition-colors hover:bg-white/60 hover:text-[var(--foreground)]"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Về công nợ học viên</span>
@@ -955,7 +955,7 @@ export function NewPaymentFlow({
             <button
               type="button"
               onClick={handleBackToStudentSearch}
-              className="text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline"
+              className="text-sm font-semibold text-[var(--primary)] hover:text-[var(--primary-hover)] hover:underline"
             >
               Tìm học viên khác
             </button>
@@ -982,7 +982,7 @@ export function NewPaymentFlow({
             <>
               {/* Trạng thái thành công (Figma 39:647) */}
               {subState === 'success' && createdPayment && (
-                <div className="space-y-5 rounded-2xl border border-emerald-200 bg-white p-6 shadow-xs print:border-slate-300 print:shadow-none">
+                <div className="glass-content glass-lift space-y-5 rounded-3xl border-[#1f6e59]/25 p-6 sm:p-7 print:border-slate-300 print:shadow-none">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center gap-2">
@@ -997,10 +997,10 @@ export function NewPaymentFlow({
                           <Badge variant="success">Đã thu đủ</Badge>
                         )}
                       </div>
-                      <h3 className="text-xl font-bold text-slate-900">
+                      <h3 className="text-xl font-extrabold tracking-[-0.02em] text-[var(--foreground)]">
                         Đã lập phiếu thu thành công
                       </h3>
-                      <p className="text-sm text-slate-600">
+                      <p className="text-sm text-[var(--muted-foreground)]">
                         {selectedEnrollment.student_name} ·{' '}
                         {selectedEnrollment.student_code} ·{' '}
                         {formatEnrollmentCode(selectedEnrollment.id)} ·{' '}
@@ -1020,54 +1020,54 @@ export function NewPaymentFlow({
                     </div>
                   </div>
 
-                  <dl className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-slate-50/70 px-4">
+                  <dl className="glass-decorative divide-y divide-[var(--border)]/70 rounded-2xl px-4 sm:px-5">
                     <div className="flex items-center justify-between gap-3 py-3 text-sm">
-                      <dt className="text-slate-600">Mã phiếu</dt>
-                      <dd className="font-mono font-semibold text-slate-900">
+                      <dt className="text-[var(--muted-foreground)]">Mã phiếu</dt>
+                      <dd className="font-mono font-semibold text-[var(--foreground)]">
                         {formatPaymentCode(createdPayment.id)}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between gap-3 py-3 text-sm">
-                      <dt className="text-slate-600">Thời điểm</dt>
-                      <dd className="font-semibold text-slate-900">
+                      <dt className="text-[var(--muted-foreground)]">Thời điểm</dt>
+                      <dd className="font-semibold tabular-nums text-[var(--foreground)]">
                         {formatDateTimeVi(createdPayment.paid_at)}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between gap-3 py-3 text-sm">
-                      <dt className="text-slate-600">Người lập</dt>
-                      <dd className="font-semibold text-slate-900">
+                      <dt className="text-[var(--muted-foreground)]">Người lập</dt>
+                      <dd className="font-semibold text-[var(--foreground)]">
                         {createdPayment.created_by_name ?? 'Thu ngân'}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between gap-3 py-3 text-sm">
-                      <dt className="text-slate-600">Phương thức</dt>
-                      <dd className="font-semibold text-slate-900">
+                      <dt className="text-[var(--muted-foreground)]">Phương thức</dt>
+                      <dd className="font-semibold text-[var(--foreground)]">
                         {PAYMENT_METHOD_LABELS[createdPayment.method]}
                       </dd>
                     </div>
                     <div className="flex items-start justify-between gap-3 py-3 text-sm">
-                      <dt className="shrink-0 text-slate-600">Ghi chú</dt>
-                      <dd className="min-w-0 break-words text-right font-medium text-slate-800">
+                      <dt className="shrink-0 text-[var(--muted-foreground)]">Ghi chú</dt>
+                      <dd className="min-w-0 break-words text-right font-medium text-[var(--foreground)]/85">
                         {createdPayment.note ?? 'Không có ghi chú'}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between gap-3 py-3.5 text-sm">
-                      <dt className="font-semibold text-slate-900">
+                      <dt className="font-semibold text-[var(--foreground)]">
                         Số tiền thu
                       </dt>
-                      <dd className="text-lg font-bold text-blue-700">
+                      <dd className="whitespace-nowrap text-lg font-extrabold tabular-nums text-[var(--primary)]">
                         {formatVnd(createdPayment.amount)}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between gap-3 py-3.5 text-sm">
-                      <dt className="font-semibold text-slate-900">
+                      <dt className="font-semibold text-[var(--foreground)]">
                         Nợ lớp này sau lần thu
                       </dt>
                       <dd
-                        className={`shrink-0 whitespace-nowrap text-lg font-bold ${
+                        className={`shrink-0 whitespace-nowrap text-lg font-extrabold tabular-nums ${
                           (createdPayment.balance ?? currentBalance) > 0
-                            ? 'text-amber-700'
-                            : 'text-emerald-700'
+                            ? 'text-[var(--warning-text)]'
+                            : 'text-[var(--success)]'
                         }`}
                       >
                         {formatVnd(createdPayment.balance ?? currentBalance)}
@@ -1075,11 +1075,11 @@ export function NewPaymentFlow({
                     </div>
                   </dl>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 print:hidden">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4 print:hidden">
                     <div className="flex flex-wrap gap-2">
                       <Link
                         href={`/payments?id=${createdPayment.id}`}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-white/75 px-4 py-2 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-white"
                       >
                         <span>Xem trong sổ phiếu thu</span>
                         <ArrowRight className="h-4 w-4" />
@@ -1109,7 +1109,7 @@ export function NewPaymentFlow({
 
               {/* Các trạng thái nhập / xác nhận / đối chiếu / dư nợ thay đổi */}
               {subState !== 'success' && (
-                <div className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+                <div className="glass-content space-y-5 rounded-3xl p-6 sm:p-7">
                   {/* Đầu thẻ: học viên & đăng ký + tổng hợp công nợ */}
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-start justify-between gap-3">
@@ -1136,13 +1136,13 @@ export function NewPaymentFlow({
                             }
                           </Badge>
                         </div>
-                        <h3 className="mt-2 text-lg font-bold text-slate-900">
+                        <h3 className="mt-2 text-lg font-extrabold tracking-[-0.02em] text-[var(--foreground)]">
                           {selectedEnrollment.student_name} ·{' '}
-                          <span className="font-mono text-base font-semibold text-slate-700">
+                          <span className="font-mono text-base font-semibold text-[var(--muted-foreground)]">
                             {selectedEnrollment.student_code}
                           </span>
                         </h3>
-                        <p className="text-sm text-slate-600">
+                        <p className="text-sm text-[var(--muted-foreground)]">
                           {selectedEnrollment.class_code} ·{' '}
                           {selectedEnrollment.course_name}
                           {selectedEnrollment.student_phone
@@ -1152,28 +1152,28 @@ export function NewPaymentFlow({
                       </div>
                     </div>
 
-                    <dl className="grid grid-cols-1 gap-2 rounded-xl border border-slate-200 bg-slate-50/80 p-4 sm:grid-cols-3">
+                    <dl className="glass-decorative grid grid-cols-1 gap-2 rounded-2xl p-4 sm:grid-cols-3">
                       <div>
-                        <dt className="text-xs text-slate-500">Phải thu</dt>
-                        <dd className="mt-0.5 text-base font-semibold text-slate-900">
+                        <dt className="text-xs font-semibold text-[var(--muted-foreground)]">Phải thu</dt>
+                        <dd className="mt-0.5 whitespace-nowrap text-base font-semibold tabular-nums text-[var(--foreground)]">
                           {formatVnd(selectedEnrollment.amount_due)}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-xs text-slate-500">Đã thu</dt>
-                        <dd className="mt-0.5 text-base font-semibold text-emerald-700">
+                        <dt className="text-xs font-semibold text-[var(--muted-foreground)]">Đã thu</dt>
+                        <dd className="mt-0.5 whitespace-nowrap text-base font-semibold tabular-nums text-[var(--success)]">
                           {formatVnd(currentTotalPaid)}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-xs font-medium text-slate-600">
+                        <dt className="text-xs font-semibold text-[var(--muted-foreground)]">
                           Còn nợ lớp này
                         </dt>
                         <dd
-                          className={`mt-0.5 text-lg font-bold ${
+                          className={`mt-0.5 whitespace-nowrap text-lg font-extrabold tabular-nums ${
                             currentBalance > 0
-                              ? 'text-amber-700'
-                              : 'text-emerald-700'
+                              ? 'text-[var(--warning-text)]'
+                              : 'text-[var(--success)]'
                           }`}
                         >
                           {formatVnd(currentBalance)}
@@ -1199,7 +1199,7 @@ export function NewPaymentFlow({
                         </Button>
                         <Link
                           href={`/payments?enrollment_id=${selectedEnrollment.id}`}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-white shadow-[0_8px_18px_var(--primary-soft)] hover:bg-[var(--primary-hover)]"
                         >
                           <span>Xem phiếu thu của đăng ký</span>
                           <ArrowRight className="h-4 w-4" />
@@ -1210,7 +1210,7 @@ export function NewPaymentFlow({
 
                   {/* Trạng thái Dư nợ vừa thay đổi (Figma 39:1524) */}
                   {subState === 'balance_changed' && balanceChangeNotice && (
-                    <div className="space-y-4 border-t border-slate-100 pt-4">
+                    <div className="space-y-4 border-t border-[var(--border)] pt-4">
                       <AlertBanner
                         variant="warning"
                         title="Dư nợ vừa thay đổi"
@@ -1237,7 +1237,7 @@ export function NewPaymentFlow({
 
                   {/* Trạng thái Mất phản hồi / Chờ đối chiếu (Figma 39:2353) */}
                   {subState === 'uncertain' && (
-                    <div className="space-y-4 border-t border-slate-100 pt-4">
+                    <div className="space-y-4 border-t border-[var(--border)] pt-4">
                       <AlertBanner
                         variant="warning"
                         title="Chưa rõ kết quả thu — Cần kiểm tra giao dịch"
@@ -1245,16 +1245,16 @@ export function NewPaymentFlow({
                       />
 
                       {pendingSubmit && (
-                        <dl className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm">
+                        <dl className="glass-decorative divide-y divide-[var(--border)]/70 rounded-2xl px-4 text-sm">
                           <div className="flex items-center justify-between py-2.5">
-                            <dt className="text-slate-600">Số tiền vừa gửi</dt>
-                            <dd className="font-bold text-slate-900">
+                            <dt className="text-[var(--muted-foreground)]">Số tiền vừa gửi</dt>
+                            <dd className="whitespace-nowrap font-bold tabular-nums text-[var(--foreground)]">
                               {formatVnd(pendingSubmit.amount)}
                             </dd>
                           </div>
                           <div className="flex items-center justify-between py-2.5">
-                            <dt className="text-slate-600">Phương thức</dt>
-                            <dd className="font-semibold text-slate-900">
+                            <dt className="text-[var(--muted-foreground)]">Phương thức</dt>
+                            <dd className="font-semibold text-[var(--foreground)]">
                               {PAYMENT_METHOD_LABELS[pendingSubmit.method]}
                             </dd>
                           </div>
@@ -1298,7 +1298,7 @@ export function NewPaymentFlow({
                         e.preventDefault();
                         handleCheckDraft();
                       }}
-                      className="space-y-4 border-t border-slate-100 pt-5"
+                      className="space-y-4 border-t border-[var(--border)] pt-5"
                     >
                       {formError && (
                         <AlertBanner
@@ -1376,10 +1376,10 @@ export function NewPaymentFlow({
                                 type="button"
                                 onClick={() => setMethod(opt.value)}
                                 aria-pressed={active}
-                                className={`flex items-center gap-2.5 rounded-xl border px-4 py-3 text-left text-sm font-medium transition-colors ${
+                                className={`flex items-center gap-2.5 rounded-2xl border px-4 py-3 text-left text-sm font-semibold transition-all ${
                                   active
-                                    ? 'border-blue-500 bg-blue-50 text-blue-700 ring-2 ring-blue-100'
-                                    : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                                    ? 'border-[var(--primary)] bg-[var(--primary-soft)] text-[var(--primary)] ring-2 ring-[var(--primary)]/15'
+                                    : 'border-[var(--border)] bg-white/75 text-[var(--foreground)]/80 hover:bg-white'
                                 }`}
                               >
                                 <Icon className="h-4 w-4 shrink-0" />
@@ -1428,25 +1428,25 @@ export function NewPaymentFlow({
                       </FormField>
 
                       {liveDraftPreview && liveDraftPreview.valid && (
-                        <div className="flex items-center justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-3 text-sm">
-                          <span className="font-medium text-blue-900">
+                        <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#1f3a68]/20 bg-[#1f3a68]/10 px-4 py-3 text-sm">
+                          <span className="font-semibold text-[var(--primary)]">
                             Dự kiến còn nợ lớp này sau khi thu
                           </span>
-                          <span className="shrink-0 whitespace-nowrap text-base font-bold text-blue-700">
+                          <span className="shrink-0 whitespace-nowrap text-base font-extrabold tabular-nums text-[var(--primary)]">
                             {formatVnd(liveDraftPreview.projectedBalance)}
                           </span>
                         </div>
                       )}
 
-                      <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs text-amber-900">
-                        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                      <div className="flex items-start gap-2 rounded-2xl border border-[#b07708]/25 bg-[#b07708]/12 px-3.5 py-2.5 text-xs text-[#694204]">
+                        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--warning-text)]" />
                         <span>
                           Phiếu thu đã lập không thể sửa hoặc xóa (BR12). Vui
                           lòng kiểm tra kỹ số tiền trước khi xác nhận.
                         </span>
                       </div>
 
-                      <div className="flex flex-col-reverse gap-2 border-t border-slate-100 pt-4 sm:flex-row sm:justify-end">
+                      <div className="flex flex-col-reverse gap-2 border-t border-[var(--border)] pt-4 sm:flex-row sm:justify-end">
                         <Button
                           variant="secondary"
                           onClick={handleBackToStudentEnrollments}
@@ -1460,43 +1460,43 @@ export function NewPaymentFlow({
 
                   {/* Bước xác nhận thu học phí (Figma 39:415) */}
                   {subState === 'confirm' && pendingSubmit && (
-                    <div className="space-y-4 border-t border-slate-100 pt-5">
+                    <div className="space-y-4 border-t border-[var(--border)] pt-5">
                       <div>
-                        <h4 className="text-base font-bold text-slate-900">
+                        <h4 className="text-base font-extrabold tracking-[-0.015em] text-[var(--foreground)]">
                           Xác nhận thu học phí
                         </h4>
-                        <p className="mt-0.5 text-sm text-slate-600">
+                        <p className="mt-0.5 text-sm text-[var(--muted-foreground)]">
                           Kiểm tra lại học viên, lớp học và số tiền trước khi
                           ghi phiếu thu chính thức.
                         </p>
                       </div>
 
-                      <dl className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-slate-50/70 px-4 text-sm">
+                      <dl className="glass-decorative divide-y divide-[var(--border)]/70 rounded-2xl px-4 text-sm">
                         <div className="flex items-center justify-between gap-3 py-3">
-                          <dt className="text-slate-600">Phương thức</dt>
-                          <dd className="font-semibold text-slate-900">
+                          <dt className="text-[var(--muted-foreground)]">Phương thức</dt>
+                          <dd className="font-semibold text-[var(--foreground)]">
                             {PAYMENT_METHOD_LABELS[pendingSubmit.method]}
                           </dd>
                         </div>
                         <div className="flex items-start justify-between gap-3 py-3">
-                          <dt className="shrink-0 text-slate-600">Ghi chú</dt>
-                          <dd className="min-w-0 break-words text-right font-medium text-slate-800">
+                          <dt className="shrink-0 text-[var(--muted-foreground)]">Ghi chú</dt>
+                          <dd className="min-w-0 break-words text-right font-medium text-[var(--foreground)]/85">
                             {pendingSubmit.note ?? 'Không có ghi chú'}
                           </dd>
                         </div>
                         <div className="flex items-center justify-between gap-3 py-3">
-                          <dt className="font-semibold text-slate-900">
+                          <dt className="font-semibold text-[var(--foreground)]">
                             Thu lần này
                           </dt>
-                          <dd className="text-lg font-bold text-blue-700">
+                          <dd className="whitespace-nowrap text-lg font-extrabold tabular-nums text-[var(--primary)]">
                             {formatVnd(pendingSubmit.amount)}
                           </dd>
                         </div>
                         <div className="flex items-center justify-between gap-3 py-3">
-                          <dt className="font-semibold text-slate-900">
+                          <dt className="font-semibold text-[var(--foreground)]">
                             Dự kiến còn nợ lớp này
                           </dt>
-                          <dd className="shrink-0 whitespace-nowrap text-base font-bold text-slate-900">
+                          <dd className="shrink-0 whitespace-nowrap text-base font-extrabold tabular-nums text-[var(--foreground)]">
                             {formatVnd(
                               Math.max(
                                 0,
@@ -1507,15 +1507,15 @@ export function NewPaymentFlow({
                         </div>
                       </dl>
 
-                      <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs text-amber-900">
-                        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                      <div className="flex items-start gap-2 rounded-2xl border border-[#b07708]/25 bg-[#b07708]/12 px-3.5 py-2.5 text-xs text-[#694204]">
+                        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--warning-text)]" />
                         <span>
                           Phiếu đã lập không thể sửa hoặc xóa (BR12). Giao dịch
                           được ghi nguyên tử trong cơ sở dữ liệu (BR13).
                         </span>
                       </div>
 
-                      <div className="flex flex-col-reverse gap-2 border-t border-slate-100 pt-4 sm:flex-row sm:justify-end">
+                      <div className="flex flex-col-reverse gap-2 border-t border-[var(--border)] pt-4 sm:flex-row sm:justify-end">
                         <Button
                           variant="secondary"
                           disabled={submitting}
@@ -1537,26 +1537,26 @@ export function NewPaymentFlow({
               )}
 
               {/* Lịch sử các phiếu thu trước đó của đăng ký này */}
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs print:hidden">
+              <div className="glass-content rounded-3xl p-5 print:hidden">
                 <div className="mb-3 flex items-center justify-between gap-2">
-                  <h4 className="text-sm font-bold text-slate-900">
+                  <h4 className="text-sm font-extrabold text-[var(--foreground)]">
                     Lịch sử phiếu thu của đăng ký này
                   </h4>
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs tabular-nums text-[var(--muted-foreground)]">
                     {historyPayments.length} phiếu
                   </span>
                 </div>
 
                 {historyLoading ? (
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[var(--muted-foreground)]">
                     Đang tải lịch sử phiếu thu...
                   </p>
                 ) : historyPayments.length === 0 ? (
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[var(--muted-foreground)]">
                     Chưa có phiếu thu nào cho đăng ký này.
                   </p>
                 ) : (
-                  <div className="divide-y divide-slate-100">
+                  <div className="divide-y divide-[var(--border)]/70">
                     {historyPayments.map((item) => (
                       <div
                         key={item.id}
@@ -1565,11 +1565,11 @@ export function NewPaymentFlow({
                         <div className="flex flex-wrap items-center gap-2">
                           <Link
                             href={`/payments?id=${item.id}`}
-                            className="font-mono text-xs font-semibold text-blue-700 hover:underline"
+                            className="font-mono text-xs font-semibold text-[var(--primary)] hover:underline"
                           >
                             {formatPaymentCode(item.id)}
                           </Link>
-                          <span className="text-xs text-slate-500">
+                          <span className="text-xs tabular-nums text-[var(--muted-foreground)]">
                             {formatDateVi(item.paid_at)} ·{' '}
                             {formatTimeVi(item.paid_at)}
                           </span>
@@ -1579,12 +1579,12 @@ export function NewPaymentFlow({
                             {PAYMENT_METHOD_LABELS[item.method]}
                           </Badge>
                           {item.note && (
-                            <span className="min-w-0 break-words text-xs text-slate-500">
+                            <span className="min-w-0 break-words text-xs text-[var(--muted-foreground)]">
                               — {item.note}
                             </span>
                           )}
                         </div>
-                        <span className="font-semibold text-slate-900">
+                        <span className="whitespace-nowrap font-semibold tabular-nums text-[var(--foreground)]">
                           {formatVnd(item.amount)}
                         </span>
                       </div>

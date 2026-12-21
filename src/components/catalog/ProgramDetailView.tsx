@@ -63,7 +63,7 @@ export function ProgramDetailView({
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
+        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[var(--muted-foreground)] transition-colors hover:bg-white/60 hover:text-[var(--foreground)]"
       >
         <ArrowLeft className="h-4 w-4" />
         <span>Về danh sách chương trình</span>
@@ -81,16 +81,16 @@ export function ProgramDetailView({
       )}
 
       {!loading && !error && program && (
-        <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <div className="glass-content space-y-6 rounded-3xl p-6 sm:p-7">
           <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
             <div className="min-w-0 space-y-2">
               <Badge variant={program.is_active ? 'success' : 'neutral'}>
                 {program.is_active ? 'Đang hoạt động' : 'Ngừng hoạt động'}
               </Badge>
-              <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+              <h2 className="text-xl font-extrabold tracking-[-0.025em] text-[var(--foreground)] sm:text-2xl">
                 {program.name}
               </h2>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-[var(--muted-foreground)]">
                 {program.description?.trim()
                   ? program.description
                   : 'Chưa có mô tả cho chương trình đào tạo này.'}
@@ -125,9 +125,9 @@ export function ProgramDetailView({
             />
           )}
 
-          <div className="border-t border-slate-200 pt-5">
+          <div className="border-t border-[var(--border)] pt-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <h3 className="text-lg font-bold text-slate-900">
+              <h3 className="text-lg font-extrabold tracking-[-0.02em] tabular-nums text-[var(--foreground)]">
                 {program.course_count} khóa học
               </h3>
 
@@ -167,17 +167,17 @@ export function ProgramDetailView({
                 />
               </div>
             ) : (
-              <ul className="mt-4 divide-y divide-slate-100 rounded-xl border border-slate-200">
+              <ul className="glass-decorative mt-4 divide-y divide-[var(--border)]/70 overflow-hidden rounded-2xl">
                 {program.courses.map((course) => (
                   <li key={course.id}>
                     <button
                       type="button"
                       onClick={() => onSelectCourse(course)}
-                      className="flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left transition-colors hover:bg-slate-50"
+                      className="flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left transition-colors hover:bg-white/60"
                     >
                       <div className="min-w-0 space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-semibold text-slate-900">
+                          <span className="font-semibold text-[var(--foreground)]">
                             {course.name}
                           </span>
                           <Badge variant="info">{course.code}</Badge>
@@ -185,12 +185,12 @@ export function ProgramDetailView({
                             <Badge variant="neutral">Ngừng hoạt động</Badge>
                           )}
                         </div>
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs tabular-nums text-[var(--muted-foreground)]">
                           {course.level} · {formatDurationWeeks(course.duration_weeks)} ·{' '}
                           {formatVnd(course.list_price)}
                         </p>
                       </div>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
+                      <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted-foreground)]" />
                     </button>
                   </li>
                 ))}

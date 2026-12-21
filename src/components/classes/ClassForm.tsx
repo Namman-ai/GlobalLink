@@ -332,17 +332,17 @@ export function ClassForm({
       <button
         type="button"
         onClick={requestLeave}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
+        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[var(--muted-foreground)] transition-colors hover:bg-white/60 hover:text-[var(--foreground)]"
       >
         <ArrowLeft className="h-4 w-4" />
         <span>Về danh sách lớp học</span>
       </button>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+      <div className="glass-content rounded-3xl p-6 sm:p-7">
+        <h2 className="text-xl font-extrabold tracking-[-0.025em] text-[var(--foreground)] sm:text-2xl">
           {mode === 'create' ? 'Tạo lớp học mới' : 'Cập nhật lớp học'}
         </h2>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-[var(--muted-foreground)]">
           {mode === 'create'
             ? 'Lớp mới tạo sẽ mặc định ở trạng thái Chuẩn bị (BR04). Bạn có thể gán giáo viên ngay hoặc bổ sung trước khi mở tuyển sinh.'
             : 'Cập nhật thông tin lớp học, gán giáo viên phụ trách hoặc điều chỉnh sĩ số tối đa.'}
@@ -550,7 +550,7 @@ export function ClassForm({
               </FormField>
             </div>
 
-            <div className="flex flex-col-reverse gap-2 border-t border-slate-100 pt-5 sm:flex-row sm:justify-end">
+            <div className="flex flex-col-reverse gap-2 border-t border-[var(--border)] pt-5 sm:flex-row sm:justify-end">
               <Button
                 variant="secondary"
                 onClick={requestLeave}

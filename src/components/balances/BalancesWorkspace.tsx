@@ -404,14 +404,14 @@ export function BalancesWorkspace({
               <>
                 <Link
                   href="/payments"
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-white/75 px-4 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-white"
                 >
                   <ReceiptText className="h-4 w-4" />
                   <span>Sổ phiếu thu</span>
                 </Link>
                 <Link
                   href="/payments/new"
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[var(--primary)] px-4 text-sm font-semibold text-white shadow-[0_8px_18px_var(--primary-soft)] transition-colors hover:bg-[var(--primary-hover)]"
                 >
                   <Plus className="h-4 w-4" />
                   <span>Lập phiếu thu</span>
@@ -440,59 +440,67 @@ export function BalancesWorkspace({
       )}
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3.5 shadow-xs">
-          <p className="text-xs font-medium text-slate-500">Tổng phải thu</p>
-          <p className="mt-1 text-xl font-bold text-slate-900">
+        <div className="glass-content rounded-2xl px-4 py-3.5">
+          <p className="text-xs font-semibold text-[var(--muted-foreground)]">
+            Tổng phải thu
+          </p>
+          <p className="mt-1 text-xl font-extrabold tracking-[-0.02em] tabular-nums text-[var(--foreground)]">
             {formatVnd(summary.total_amount_due)}
           </p>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-0.5 text-xs text-[var(--muted-foreground)] tabular-nums">
             {summary.enrollment_count} lượt đăng ký
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3.5 shadow-xs">
-          <p className="text-xs font-medium text-slate-500">Tổng đã thu</p>
-          <p className="mt-1 text-xl font-bold text-emerald-700">
+        <div className="glass-content rounded-2xl px-4 py-3.5">
+          <p className="text-xs font-semibold text-[var(--muted-foreground)]">
+            Tổng đã thu
+          </p>
+          <p className="mt-1 text-xl font-extrabold tracking-[-0.02em] tabular-nums text-[var(--success)]">
             {formatVnd(summary.total_paid)}
           </p>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-0.5 text-xs text-[var(--muted-foreground)]">
             Đã ghi nhận từ phiếu thu
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3.5 shadow-xs">
-          <p className="text-xs font-medium text-slate-500">Tổng còn nợ</p>
+        <div className="glass-content rounded-2xl px-4 py-3.5">
+          <p className="text-xs font-semibold text-[var(--muted-foreground)]">
+            Tổng còn nợ
+          </p>
           <p
-            className={`mt-1 text-xl font-bold ${
-              summary.total_balance > 0 ? 'text-amber-700' : 'text-emerald-700'
+            className={`mt-1 text-xl font-extrabold tracking-[-0.02em] tabular-nums ${
+              summary.total_balance > 0
+                ? 'text-[var(--warning-text)]'
+                : 'text-[var(--success)]'
             }`}
           >
             {formatVnd(summary.total_balance)}
           </p>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-0.5 text-xs text-[var(--muted-foreground)]">
             Còn nợ = Phải thu − Đã thu
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3.5 shadow-xs">
-          <p className="text-xs font-medium text-slate-500">
+        <div className="glass-content rounded-2xl px-4 py-3.5">
+          <p className="text-xs font-semibold text-[var(--muted-foreground)]">
             Học viên còn nợ
           </p>
-          <p className="mt-1 text-xl font-bold text-blue-700">
+          <p className="mt-1 text-xl font-extrabold tracking-[-0.02em] tabular-nums text-[var(--primary)]">
             {summary.unpaid_student_count} / {summary.student_count}
           </p>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-0.5 text-xs text-[var(--muted-foreground)] tabular-nums">
             {summary.open_enrollment_count} đăng ký chưa thu đủ
           </p>
         </div>
       </div>
 
-      <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+      <div className="glass-decorative space-y-3 rounded-2xl p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div
             role="tablist"
             aria-label="Chế độ xem công nợ"
-            className="inline-flex w-full rounded-lg border border-slate-200 bg-slate-100 p-1 sm:w-auto"
+            className="inline-flex w-full rounded-full border border-[var(--border)] bg-white/55 p-1 sm:w-auto"
           >
             <button
               type="button"
@@ -502,10 +510,10 @@ export function BalancesWorkspace({
                 setViewMode('students');
                 setPage(1);
               }}
-              className={`flex-1 rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors sm:flex-initial ${
+              className={`flex-1 rounded-full px-4 py-1.5 text-sm font-semibold transition-colors sm:flex-initial ${
                 viewMode === 'students'
-                  ? 'bg-white text-blue-700 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[var(--primary)] text-white shadow-[0_6px_14px_var(--primary-soft)]'
+                  : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
               }`}
             >
               Theo học viên
@@ -518,10 +526,10 @@ export function BalancesWorkspace({
                 setViewMode('enrollments');
                 setPage(1);
               }}
-              className={`flex-1 rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors sm:flex-initial ${
+              className={`flex-1 rounded-full px-4 py-1.5 text-sm font-semibold transition-colors sm:flex-initial ${
                 viewMode === 'enrollments'
-                  ? 'bg-white text-blue-700 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[var(--primary)] text-white shadow-[0_6px_14px_var(--primary-soft)]'
+                  : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
               }`}
             >
               Theo đăng ký
@@ -557,7 +565,7 @@ export function BalancesWorkspace({
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-[1fr_220px_190px_200px]">
           <div className="relative">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--muted-foreground)]" />
             <TextInput
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -569,7 +577,7 @@ export function BalancesWorkspace({
               }}
               placeholder="Tìm mã học viên, họ tên, SĐT, mã DK-..., lớp..."
               aria-label="Tìm kiếm công nợ"
-              className="pl-9"
+              className="pl-10"
             />
           </div>
 
@@ -652,15 +660,15 @@ export function BalancesWorkspace({
           />
         ) : (
           <div className="space-y-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
-              <p>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-[var(--muted-foreground)]">
+              <p className="tabular-nums">
                 Tổng còn nợ:{' '}
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-[var(--foreground)]">
                   {formatVnd(summary.total_balance)}
                 </span>{' '}
                 · {summary.student_count} học viên · Đơn vị VND
               </p>
-              <p className="inline-flex items-center gap-1 text-xs text-slate-500">
+              <p className="inline-flex items-center gap-1 text-xs text-[var(--muted-foreground)]">
                 {isAdvisor && <Eye className="h-3.5 w-3.5" />}
                 <span>
                   {isCashier
@@ -675,7 +683,7 @@ export function BalancesWorkspace({
                 <caption className="sr-only">
                   Danh sách công nợ tổng hợp theo học viên
                 </caption>
-                <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
+                <thead className="border-b border-[var(--border)] bg-white/55 text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
                   <tr>
                     <th scope="col" className="px-4 py-3 text-left">
                       Học viên
@@ -700,22 +708,22 @@ export function BalancesWorkspace({
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 text-slate-700">
+                <tbody className="divide-y divide-[var(--border)]/70 text-[var(--foreground)]">
                   {students.map((stu) => (
                     <tr
                       key={stu.student_id}
-                      className="transition-colors hover:bg-slate-50/70"
+                      className="transition-colors hover:bg-white/45"
                     >
                       <td className="px-4 py-3 align-middle">
                         <button
                           type="button"
                           onClick={() => openStudentView(stu.student_id)}
-                          className="text-left group"
+                          className="group text-left"
                         >
-                          <p className="font-semibold text-slate-900 group-hover:text-blue-700 group-hover:underline">
+                          <p className="font-semibold text-[var(--foreground)] group-hover:text-[var(--primary)] group-hover:underline">
                             {stu.student_name}
                           </p>
-                          <p className="text-xs text-slate-500">
+                          <p className="text-xs text-[var(--muted-foreground)]">
                             <span className="font-mono">
                               {stu.student_code}
                             </span>
@@ -723,27 +731,27 @@ export function BalancesWorkspace({
                           </p>
                         </button>
                       </td>
-                      <td className="px-4 py-3 text-center align-middle">
-                        <span className="font-medium text-slate-900">
+                      <td className="px-4 py-3 text-center align-middle tabular-nums">
+                        <span className="font-medium text-[var(--foreground)]">
                           {stu.enrollment_count}
                         </span>
                         {stu.open_enrollment_count > 0 && (
-                          <span className="block text-xs text-amber-700">
+                          <span className="block text-xs text-[var(--warning-text)]">
                             {stu.open_enrollment_count} còn nợ
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-right align-middle font-medium text-slate-900">
+                      <td className="whitespace-nowrap px-4 py-3 text-right align-middle font-medium tabular-nums text-[var(--foreground)]">
                         {formatVndDigits(stu.total_amount_due)}
                       </td>
-                      <td className="px-4 py-3 text-right align-middle font-medium text-emerald-700">
+                      <td className="whitespace-nowrap px-4 py-3 text-right align-middle font-medium tabular-nums text-[var(--success)]">
                         {formatVndDigits(stu.total_paid)}
                       </td>
                       <td
-                        className={`px-4 py-3 text-right align-middle font-bold ${
+                        className={`whitespace-nowrap px-4 py-3 text-right align-middle font-bold tabular-nums ${
                           stu.total_balance > 0
-                            ? 'text-amber-700'
-                            : 'text-emerald-700'
+                            ? 'text-[var(--warning-text)]'
+                            : 'text-[var(--success)]'
                         }`}
                       >
                         {formatVndDigits(stu.total_balance)}
@@ -761,7 +769,7 @@ export function BalancesWorkspace({
                         <button
                           type="button"
                           onClick={() => openStudentView(stu.student_id)}
-                          className="inline-flex items-center gap-0.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700"
+                          className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold text-[var(--primary)] transition-colors hover:bg-[#1f3a68]/10 hover:text-[var(--primary-hover)]"
                         >
                           <span>Xem</span>
                           <ChevronRight className="h-3.5 w-3.5" />
@@ -770,23 +778,23 @@ export function BalancesWorkspace({
                     </tr>
                   ))}
                 </tbody>
-                <tfoot className="border-t-2 border-slate-200 bg-slate-50 font-bold text-slate-900">
+                <tfoot className="border-t-2 border-[var(--border)] bg-white/60 font-bold text-[var(--foreground)]">
                   <tr>
                     <td className="px-4 py-3">Tổng (toàn bộ lọc)</td>
-                    <td className="px-4 py-3 text-center">
+                    <td className="px-4 py-3 text-center tabular-nums">
                       {summary.enrollment_count}
                     </td>
-                    <td className="px-4 py-3 text-right">
+                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">
                       {formatVndDigits(summary.total_amount_due)}
                     </td>
-                    <td className="px-4 py-3 text-right text-emerald-700">
+                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-[var(--success)]">
                       {formatVndDigits(summary.total_paid)}
                     </td>
                     <td
-                      className={`px-4 py-3 text-right ${
+                      className={`whitespace-nowrap px-4 py-3 text-right tabular-nums ${
                         summary.total_balance > 0
-                          ? 'text-amber-700'
-                          : 'text-emerald-700'
+                          ? 'text-[var(--warning-text)]'
+                          : 'text-[var(--success)]'
                       }`}
                     >
                       {formatVndDigits(summary.total_balance)}
@@ -820,9 +828,9 @@ export function BalancesWorkspace({
         />
       ) : (
         <div className="space-y-2.5">
-          <p className="text-sm text-slate-600">
+          <p className="text-sm tabular-nums text-[var(--muted-foreground)]">
             Tổng còn nợ:{' '}
-            <span className="font-bold text-slate-900">
+            <span className="font-bold text-[var(--foreground)]">
               {formatVnd(summary.total_balance)}
             </span>{' '}
             · {summary.enrollment_count} đăng ký · Đơn vị VND
@@ -833,7 +841,7 @@ export function BalancesWorkspace({
               <caption className="sr-only">
                 Danh sách công nợ theo từng lượt đăng ký
               </caption>
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
+              <thead className="border-b border-[var(--border)] bg-white/55 text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
                 <tr>
                   <th scope="col" className="px-4 py-3 text-left">
                     Đăng ký / Lớp
@@ -864,25 +872,25 @@ export function BalancesWorkspace({
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-slate-700">
+              <tbody className="divide-y divide-[var(--border)]/70 text-[var(--foreground)]">
                 {enrollmentRows.map((row) => (
                   <tr
                     key={row.enrollment_id}
-                    className="transition-colors hover:bg-slate-50/70"
+                    className="transition-colors hover:bg-white/45"
                   >
                     <td className="px-4 py-3 align-middle">
                       <button
                         type="button"
                         onClick={() => openDetailView(row.enrollment_id)}
-                        className="text-left group"
+                        className="group text-left"
                       >
-                        <span className="font-mono text-xs font-semibold text-blue-700 group-hover:underline">
+                        <span className="whitespace-nowrap font-mono text-xs font-semibold text-[var(--primary)] group-hover:underline">
                           {formatEnrollmentCode(row.enrollment_id)}
                         </span>
-                        <span className="mt-0.5 block font-semibold text-slate-900">
+                        <span className="mt-0.5 block font-semibold text-[var(--foreground)]">
                           {row.class_code}
                         </span>
-                        <span className="block text-xs text-slate-500">
+                        <span className="block text-xs text-[var(--muted-foreground)]">
                           {row.course_name} · {formatDateVi(row.created_at)}
                         </span>
                       </button>
@@ -891,25 +899,25 @@ export function BalancesWorkspace({
                       <button
                         type="button"
                         onClick={() => openStudentView(row.student_id)}
-                        className="text-left group"
+                        className="group text-left"
                       >
-                        <p className="font-medium text-slate-900 group-hover:text-blue-700 group-hover:underline">
+                        <p className="font-medium text-[var(--foreground)] group-hover:text-[var(--primary)] group-hover:underline">
                           {row.student_name}
                         </p>
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-[var(--muted-foreground)]">
                           <span className="font-mono">{row.student_code}</span>
                           {row.student_phone ? ` · ${row.student_phone}` : ''}
                         </p>
                       </button>
                     </td>
-                    <td className="px-4 py-3 text-right align-middle text-slate-700">
+                    <td className="whitespace-nowrap px-4 py-3 text-right align-middle tabular-nums text-[var(--muted-foreground)]">
                       {formatVndDigits(row.applied_fee)}
                     </td>
-                    <td className="px-4 py-3 text-right align-middle text-slate-700">
+                    <td className="whitespace-nowrap px-4 py-3 text-right align-middle tabular-nums text-[var(--muted-foreground)]">
                       {row.discount_amount > 0 ? (
                         <div>
                           <span>{formatVndDigits(row.discount_amount)}</span>
-                          <span className="block text-xs text-slate-500">
+                          <span className="block text-xs text-[var(--muted-foreground)]">
                             {row.discount_percent}%
                           </span>
                         </div>
@@ -917,15 +925,17 @@ export function BalancesWorkspace({
                         '0'
                       )}
                     </td>
-                    <td className="px-4 py-3 text-right align-middle font-medium text-slate-900">
+                    <td className="whitespace-nowrap px-4 py-3 text-right align-middle font-medium tabular-nums text-[var(--foreground)]">
                       {formatVndDigits(row.amount_due)}
                     </td>
-                    <td className="px-4 py-3 text-right align-middle font-medium text-emerald-700">
+                    <td className="whitespace-nowrap px-4 py-3 text-right align-middle font-medium tabular-nums text-[var(--success)]">
                       {formatVndDigits(row.total_paid)}
                     </td>
                     <td
-                      className={`px-4 py-3 text-right align-middle font-bold ${
-                        row.balance > 0 ? 'text-amber-700' : 'text-emerald-700'
+                      className={`whitespace-nowrap px-4 py-3 text-right align-middle font-bold tabular-nums ${
+                        row.balance > 0
+                          ? 'text-[var(--warning-text)]'
+                          : 'text-[var(--success)]'
                       }`}
                     >
                       {formatVndDigits(row.balance)}
@@ -943,7 +953,7 @@ export function BalancesWorkspace({
                       <button
                         type="button"
                         onClick={() => openDetailView(row.enrollment_id)}
-                        className="inline-flex items-center gap-0.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700"
+                        className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold text-[var(--primary)] transition-colors hover:bg-[#1f3a68]/10 hover:text-[var(--primary-hover)]"
                       >
                         <span>Xem</span>
                         <ChevronRight className="h-3.5 w-3.5" />
@@ -952,28 +962,28 @@ export function BalancesWorkspace({
                   </tr>
                 ))}
               </tbody>
-              <tfoot className="border-t-2 border-slate-200 bg-slate-50 font-bold text-slate-900">
+              <tfoot className="border-t-2 border-[var(--border)] bg-white/60 font-bold text-[var(--foreground)]">
                 <tr>
                   <td className="px-4 py-3" colSpan={2}>
                     Tổng (toàn bộ lọc)
                   </td>
-                  <td className="px-4 py-3 text-right">
+                  <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">
                     {formatVndDigits(summary.total_applied_fee)}
                   </td>
-                  <td className="px-4 py-3 text-right">
+                  <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">
                     {formatVndDigits(summary.total_discount_amount)}
                   </td>
-                  <td className="px-4 py-3 text-right">
+                  <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">
                     {formatVndDigits(summary.total_amount_due)}
                   </td>
-                  <td className="px-4 py-3 text-right text-emerald-700">
+                  <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-[var(--success)]">
                     {formatVndDigits(summary.total_paid)}
                   </td>
                   <td
-                    className={`px-4 py-3 text-right ${
+                    className={`whitespace-nowrap px-4 py-3 text-right tabular-nums ${
                       summary.total_balance > 0
-                        ? 'text-amber-700'
-                        : 'text-emerald-700'
+                        ? 'text-[var(--warning-text)]'
+                        : 'text-[var(--success)]'
                     }`}
                   >
                     {formatVndDigits(summary.total_balance)}
@@ -987,14 +997,14 @@ export function BalancesWorkspace({
       )}
 
       {!error && pagination && pagination.totalPages > 1 && (
-        <div className="flex flex-col items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600 sm:flex-row">
-          <p>
+        <div className="glass-decorative flex flex-col items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm text-[var(--muted-foreground)] sm:flex-row">
+          <p className="tabular-nums">
             Trang{' '}
-            <span className="font-semibold text-slate-900">
+            <span className="font-semibold text-[var(--foreground)]">
               {pagination.page}
             </span>{' '}
             /{' '}
-            <span className="font-semibold text-slate-900">
+            <span className="font-semibold text-[var(--foreground)]">
               {pagination.totalPages}
             </span>{' '}
             (tổng {pagination.total}{' '}

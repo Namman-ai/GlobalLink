@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useLayoutEffect, useState, type FormEvent } from 'react';
 import { AlertCircle, Eye, EyeOff, Loader2, Lock, Mail } from 'lucide-react';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 
 interface LoginFormProps {
   nextPath?: string;
@@ -126,21 +127,21 @@ export function LoginForm({ nextPath, initialError = null }: LoginFormProps) {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-8">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <div className="flex min-h-screen flex-col items-center justify-center px-4 py-8">
+      <div className="glass-content glass-lift w-full max-w-md rounded-3xl p-6 sm:p-8">
         <div className="mb-6 text-center">
           <Link
             href="/"
-            className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-base font-bold text-white transition-colors hover:bg-blue-700"
+            aria-label="Về trang chủ Global Link"
+            className="mx-auto mb-4 inline-flex items-center justify-center rounded-2xl p-1 transition-transform hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
           >
-            GL
+            <BrandLogo variant="mark" size="lg" alt="Global Link" />
           </Link>
-          <h1 className="text-xl font-bold text-slate-900">
+          <h1 className="text-2xl font-extrabold tracking-[-0.025em] text-[var(--foreground)]">
             Đăng nhập Global Link
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Dành cho quản trị viên, nhân viên học vụ, nhân viên tư vấn &amp; thu
-            ngân
+          <p className="mt-1.5 text-sm text-[var(--muted-foreground)]">
+            Dành cho quản trị viên, nhân viên học vụ, nhân viên tư vấn &amp; thu ngân
           </p>
         </div>
 
@@ -148,12 +149,12 @@ export function LoginForm({ nextPath, initialError = null }: LoginFormProps) {
           <div>
             <label
               htmlFor="email"
-              className="mb-1.5 block text-sm font-medium text-slate-700"
+              className="mb-1.5 block text-sm font-semibold text-[var(--foreground)]"
             >
               Email
             </label>
             <div className="relative">
-              <Mail className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--muted-foreground)]" />
               <input
                 id="email"
                 name="email"
@@ -174,15 +175,15 @@ export function LoginForm({ nextPath, initialError = null }: LoginFormProps) {
                 aria-invalid={Boolean(fieldErrors.email)}
                 aria-describedby={fieldErrors.email ? 'email-error' : undefined}
                 placeholder="name@globallink.edu.vn"
-                className={`w-full rounded-lg border py-2.5 pr-3 pl-9 text-sm text-slate-900 outline-none transition-colors disabled:bg-slate-50 disabled:text-slate-500 ${
+                className={`w-full rounded-xl border bg-white/80 py-2.5 pr-3.5 pl-10 text-sm text-[var(--foreground)] outline-none transition-all placeholder:text-[var(--foreground)]/45 focus:bg-white focus:ring-3 disabled:bg-white/45 disabled:text-[var(--muted-foreground)] ${
                   fieldErrors.email
-                    ? 'border-red-400 focus:border-red-500'
-                    : 'border-slate-300 focus:border-blue-500'
+                    ? 'border-[var(--danger)]/70 focus:border-[var(--danger)] focus:ring-[var(--danger)]/15'
+                    : 'border-[var(--input)] focus:border-[var(--primary)] focus:ring-[var(--primary)]/15'
                 }`}
               />
             </div>
             {fieldErrors.email && (
-              <p id="email-error" className="mt-1.5 text-xs text-red-600">
+              <p id="email-error" className="mt-1.5 text-xs font-medium text-[var(--danger)]">
                 {fieldErrors.email}
               </p>
             )}
@@ -191,12 +192,12 @@ export function LoginForm({ nextPath, initialError = null }: LoginFormProps) {
           <div>
             <label
               htmlFor="password"
-              className="mb-1.5 block text-sm font-medium text-slate-700"
+              className="mb-1.5 block text-sm font-semibold text-[var(--foreground)]"
             >
               Mật khẩu
             </label>
             <div className="relative">
-              <Lock className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--muted-foreground)]" />
               <input
                 id="password"
                 name="password"
@@ -219,10 +220,10 @@ export function LoginForm({ nextPath, initialError = null }: LoginFormProps) {
                   fieldErrors.password ? 'password-error' : undefined
                 }
                 placeholder="••••••••"
-                className={`w-full rounded-lg border py-2.5 pr-20 pl-9 text-sm text-slate-900 outline-none transition-colors disabled:bg-slate-50 disabled:text-slate-500 ${
+                className={`w-full rounded-xl border bg-white/80 py-2.5 pr-20 pl-10 text-sm text-[var(--foreground)] outline-none transition-all placeholder:text-[var(--foreground)]/45 focus:bg-white focus:ring-3 disabled:bg-white/45 disabled:text-[var(--muted-foreground)] ${
                   fieldErrors.password
-                    ? 'border-red-400 focus:border-red-500'
-                    : 'border-slate-300 focus:border-blue-500'
+                    ? 'border-[var(--danger)]/70 focus:border-[var(--danger)] focus:ring-[var(--danger)]/15'
+                    : 'border-[var(--input)] focus:border-[var(--primary)] focus:ring-[var(--primary)]/15'
                 }`}
               />
               <button
@@ -231,7 +232,7 @@ export function LoginForm({ nextPath, initialError = null }: LoginFormProps) {
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
                 aria-pressed={showPassword}
-                className="absolute top-1/2 right-2 inline-flex -translate-y-1/2 items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50"
+                className="absolute top-1/2 right-2 inline-flex -translate-y-1/2 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold text-[var(--muted-foreground)] transition-colors hover:bg-white/75 hover:text-[var(--foreground)] disabled:opacity-50"
               >
                 {showPassword ? (
                   <>
@@ -247,7 +248,7 @@ export function LoginForm({ nextPath, initialError = null }: LoginFormProps) {
               </button>
             </div>
             {fieldErrors.password && (
-              <p id="password-error" className="mt-1.5 text-xs text-red-600">
+              <p id="password-error" className="mt-1.5 text-xs font-medium text-[var(--danger)]">
                 {fieldErrors.password}
               </p>
             )}
@@ -256,9 +257,9 @@ export function LoginForm({ nextPath, initialError = null }: LoginFormProps) {
           {formError && (
             <div
               role="alert"
-              className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-xs text-red-700"
+              className="flex items-start gap-2 rounded-2xl border border-[#9d373d]/25 bg-[#9d373d]/10 px-3.5 py-2.5 text-xs text-[#6f2328]"
             >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--danger)]" />
               <span>{formError}</span>
             </div>
           )}
@@ -266,7 +267,7 @@ export function LoginForm({ nextPath, initialError = null }: LoginFormProps) {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-400"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--primary)] py-2.5 text-sm font-semibold text-white shadow-[0_8px_18px_var(--primary-soft)] transition-all hover:bg-[var(--primary-hover)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? (
               <>
@@ -279,8 +280,8 @@ export function LoginForm({ nextPath, initialError = null }: LoginFormProps) {
           </button>
         </form>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <Link href="/" className="hover:text-blue-600">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+          <Link href="/" className="font-semibold transition-colors hover:text-[var(--primary)]">
             ← Quay lại trang chủ
           </Link>
           <span>Tài khoản do quản trị viên cấp</span>

@@ -456,13 +456,13 @@ export function CatalogWorkspace() {
             <button
               type="button"
               onClick={() => openCourseDetail(row.id)}
-              className="text-left font-semibold text-slate-900 hover:text-blue-600"
+              className="text-left font-semibold text-[var(--foreground)] transition-colors hover:text-[var(--primary)]"
             >
               {row.name}
             </button>
             <Badge variant="info">{row.code}</Badge>
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--muted-foreground)]">
             {row.program_name}
             {!row.program_is_active ? ' (Chương trình ngừng hoạt động)' : ''}
           </p>
@@ -474,8 +474,8 @@ export function CatalogWorkspace() {
       header: 'Trình độ / Thời lượng',
       cell: (row) => (
         <div className="space-y-0.5">
-          <p className="font-medium text-slate-800">{row.level}</p>
-          <p className="text-xs text-slate-500">
+          <p className="font-medium text-[var(--foreground)]">{row.level}</p>
+          <p className="text-xs text-[var(--muted-foreground)]">
             {formatDurationWeeks(row.duration_weeks)}
           </p>
         </div>
@@ -486,7 +486,7 @@ export function CatalogWorkspace() {
       header: 'Học phí',
       align: 'right',
       cell: (row) => (
-        <span className="font-semibold text-slate-900">
+        <span className="whitespace-nowrap font-semibold tabular-nums text-[var(--foreground)]">
           {formatVnd(row.list_price)}
         </span>
       ),
@@ -528,12 +528,12 @@ export function CatalogWorkspace() {
           <button
             type="button"
             onClick={() => openProgramDetail(row.id)}
-            className="text-left font-semibold text-slate-900 hover:text-blue-600"
+            className="text-left font-semibold text-[var(--foreground)] transition-colors hover:text-[var(--primary)]"
           >
             {row.name}
           </button>
           {row.description && (
-            <p className="line-clamp-1 text-xs text-slate-500">
+            <p className="line-clamp-1 text-xs text-[var(--muted-foreground)]">
               {row.description}
             </p>
           )}
@@ -545,10 +545,10 @@ export function CatalogWorkspace() {
       header: 'Khóa học',
       cell: (row) => (
         <div className="space-y-0.5">
-          <p className="font-medium text-slate-800">
+          <p className="font-medium tabular-nums text-[var(--foreground)]">
             {row.course_count} khóa học
           </p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs tabular-nums text-[var(--muted-foreground)]">
             {row.active_course_count} đang hoạt động
           </p>
         </div>
@@ -630,17 +630,17 @@ export function CatalogWorkspace() {
       <div
         role="tablist"
         aria-label="Danh mục đào tạo"
-        className="flex gap-6 border-b border-slate-200"
+        className="glass-decorative inline-flex w-fit rounded-full p-1"
       >
         <button
           type="button"
           role="tab"
           aria-selected={activeTab === 'courses'}
           onClick={() => handleTabChange('courses')}
-          className={`border-b-2 pb-2.5 text-sm font-semibold transition-colors ${
+          className={`rounded-full px-5 py-1.5 text-sm font-semibold transition-all ${
             activeTab === 'courses'
-              ? 'border-blue-600 text-blue-600'
-              : 'border-transparent text-slate-500 hover:text-slate-800'
+              ? 'bg-white text-[var(--primary)] shadow-xs'
+              : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
           }`}
         >
           Khóa học
@@ -650,10 +650,10 @@ export function CatalogWorkspace() {
           role="tab"
           aria-selected={activeTab === 'programs'}
           onClick={() => handleTabChange('programs')}
-          className={`border-b-2 pb-2.5 text-sm font-semibold transition-colors ${
+          className={`rounded-full px-5 py-1.5 text-sm font-semibold transition-all ${
             activeTab === 'programs'
-              ? 'border-blue-600 text-blue-600'
-              : 'border-transparent text-slate-500 hover:text-slate-800'
+              ? 'bg-white text-[var(--primary)] shadow-xs'
+              : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
           }`}
         >
           Chương trình
@@ -662,55 +662,57 @@ export function CatalogWorkspace() {
 
       {activeTab === 'courses' ? (
         <div className="space-y-4">
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-            <div className="relative md:col-span-6">
-              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <TextInput
-                aria-label="Tìm theo tên hoặc mã khóa học"
-                value={courseSearch}
-                onChange={(event) => setCourseSearch(event.target.value)}
-                placeholder="Tìm theo mã, tên khóa học hoặc trình độ..."
-                className="pl-9"
-              />
-            </div>
+          <div className="glass-decorative rounded-2xl p-3.5">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
+              <div className="relative md:col-span-6">
+                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--muted-foreground)]" />
+                <TextInput
+                  aria-label="Tìm theo tên hoặc mã khóa học"
+                  value={courseSearch}
+                  onChange={(event) => setCourseSearch(event.target.value)}
+                  placeholder="Tìm theo mã, tên khóa học hoặc trình độ..."
+                  className="pl-10"
+                />
+              </div>
 
-            <div className="md:col-span-3">
-              <SelectInput
-                aria-label="Lọc theo chương trình"
-                value={courseProgramFilter}
-                onChange={(event) => {
-                  setCourseProgramFilter(event.target.value);
-                  setCoursePage(1);
-                }}
-              >
-                <option value="">Mọi chương trình</option>
-                {allPrograms.map((program) => (
-                  <option key={program.id} value={program.id}>
-                    {program.name}
-                    {program.is_active ? '' : ' (Ngừng hoạt động)'}
-                  </option>
-                ))}
-              </SelectInput>
-            </div>
+              <div className="md:col-span-3">
+                <SelectInput
+                  aria-label="Lọc theo chương trình"
+                  value={courseProgramFilter}
+                  onChange={(event) => {
+                    setCourseProgramFilter(event.target.value);
+                    setCoursePage(1);
+                  }}
+                >
+                  <option value="">Mọi chương trình</option>
+                  {allPrograms.map((program) => (
+                    <option key={program.id} value={program.id}>
+                      {program.name}
+                      {program.is_active ? '' : ' (Ngừng hoạt động)'}
+                    </option>
+                  ))}
+                </SelectInput>
+              </div>
 
-            <div className="md:col-span-3">
-              <SelectInput
-                aria-label="Lọc theo trạng thái"
-                value={courseStatusFilter}
-                onChange={(event) => {
-                  setCourseStatusFilter(event.target.value as StatusFilter);
-                  setCoursePage(1);
-                }}
-              >
-                <option value="all">Mọi trạng thái</option>
-                <option value="active">Đang hoạt động</option>
-                <option value="inactive">Ngừng hoạt động</option>
-              </SelectInput>
+              <div className="md:col-span-3">
+                <SelectInput
+                  aria-label="Lọc theo trạng thái"
+                  value={courseStatusFilter}
+                  onChange={(event) => {
+                    setCourseStatusFilter(event.target.value as StatusFilter);
+                    setCoursePage(1);
+                  }}
+                >
+                  <option value="all">Mọi trạng thái</option>
+                  <option value="active">Đang hoạt động</option>
+                  <option value="inactive">Ngừng hoạt động</option>
+                </SelectInput>
+              </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
-            <p className="font-medium">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-sm text-[var(--muted-foreground)]">
+            <p className="font-semibold tabular-nums">
               {coursesPagination ? `${coursesPagination.total} khóa học` : ''}
             </p>
             {hasCourseFilter && (
@@ -723,7 +725,7 @@ export function CatalogWorkspace() {
                   setCourseStatusFilter('all');
                   setCoursePage(1);
                 }}
-                className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:text-blue-700"
+                className="inline-flex items-center gap-1 rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-[var(--primary)] transition-colors hover:bg-white"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Xóa bộ lọc</span>
@@ -780,8 +782,8 @@ export function CatalogWorkspace() {
           />
 
           {coursesPagination && coursesPagination.totalPages > 1 && (
-            <div className="flex items-center justify-between border-t border-slate-200 pt-4 text-sm">
-              <span className="text-slate-600">
+            <div className="glass-decorative flex items-center justify-between rounded-2xl px-4 py-3 text-sm">
+              <span className="font-medium tabular-nums text-[var(--muted-foreground)]">
                 Trang {coursesPagination.page} / {coursesPagination.totalPages}
               </span>
               <div className="flex items-center gap-2">
@@ -812,36 +814,38 @@ export function CatalogWorkspace() {
         </div>
       ) : (
         <div className="space-y-4">
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-            <div className="relative md:col-span-9">
-              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <TextInput
-                aria-label="Tìm chương trình"
-                value={programSearch}
-                onChange={(event) => setProgramSearch(event.target.value)}
-                placeholder="Tìm theo tên hoặc mô tả chương trình..."
-                className="pl-9"
-              />
-            </div>
+          <div className="glass-decorative rounded-2xl p-3.5">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
+              <div className="relative md:col-span-9">
+                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--muted-foreground)]" />
+                <TextInput
+                  aria-label="Tìm chương trình"
+                  value={programSearch}
+                  onChange={(event) => setProgramSearch(event.target.value)}
+                  placeholder="Tìm theo tên hoặc mô tả chương trình..."
+                  className="pl-10"
+                />
+              </div>
 
-            <div className="md:col-span-3">
-              <SelectInput
-                aria-label="Lọc trạng thái chương trình"
-                value={programStatusFilter}
-                onChange={(event) => {
-                  setProgramStatusFilter(event.target.value as StatusFilter);
-                  setProgramPage(1);
-                }}
-              >
-                <option value="all">Mọi trạng thái</option>
-                <option value="active">Đang hoạt động</option>
-                <option value="inactive">Ngừng hoạt động</option>
-              </SelectInput>
+              <div className="md:col-span-3">
+                <SelectInput
+                  aria-label="Lọc trạng thái chương trình"
+                  value={programStatusFilter}
+                  onChange={(event) => {
+                    setProgramStatusFilter(event.target.value as StatusFilter);
+                    setProgramPage(1);
+                  }}
+                >
+                  <option value="all">Mọi trạng thái</option>
+                  <option value="active">Đang hoạt động</option>
+                  <option value="inactive">Ngừng hoạt động</option>
+                </SelectInput>
+              </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
-            <p className="font-medium">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-sm text-[var(--muted-foreground)]">
+            <p className="font-semibold tabular-nums">
               {programsPagination
                 ? `${programsPagination.total} chương trình`
                 : ''}
@@ -855,7 +859,7 @@ export function CatalogWorkspace() {
                   setProgramStatusFilter('all');
                   setProgramPage(1);
                 }}
-                className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:text-blue-700"
+                className="inline-flex items-center gap-1 rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-[var(--primary)] transition-colors hover:bg-white"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Xóa bộ lọc</span>
@@ -911,8 +915,8 @@ export function CatalogWorkspace() {
           />
 
           {programsPagination && programsPagination.totalPages > 1 && (
-            <div className="flex items-center justify-between border-t border-slate-200 pt-4 text-sm">
-              <span className="text-slate-600">
+            <div className="glass-decorative flex items-center justify-between rounded-2xl px-4 py-3 text-sm">
+              <span className="font-medium tabular-nums text-[var(--muted-foreground)]">
                 Trang {programsPagination.page} / {programsPagination.totalPages}
               </span>
               <div className="flex items-center gap-2">

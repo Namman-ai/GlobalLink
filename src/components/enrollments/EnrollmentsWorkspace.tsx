@@ -238,10 +238,10 @@ export function EnrollmentsWorkspace({
       header: 'Mã ĐK',
       cell: (row) => (
         <div>
-          <span className="font-mono text-xs font-semibold text-blue-700">
+          <span className="whitespace-nowrap font-mono text-xs font-semibold text-[var(--primary)]">
             {formatEnrollmentCode(row.id)}
           </span>
-          <span className="mt-0.5 block text-xs text-slate-500">
+          <span className="mt-0.5 block text-xs tabular-nums text-[var(--muted-foreground)]">
             {formatDateVi(row.created_at)}
           </span>
         </div>
@@ -252,10 +252,10 @@ export function EnrollmentsWorkspace({
       header: 'Học viên',
       cell: (row) => (
         <div>
-          <p className="font-semibold text-slate-900">
+          <p className="font-semibold text-[var(--foreground)]">
             {row.student_code} · {row.student_name}
           </p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--muted-foreground)]">
             {row.student_age !== null ? `${row.student_age} tuổi` : ''}
             {row.student_age !== null && row.student_phone ? ' · ' : ''}
             {row.student_phone ?? ''}
@@ -268,7 +268,7 @@ export function EnrollmentsWorkspace({
       header: 'Lớp học',
       cell: (row) => (
         <div>
-          <p className="font-semibold text-slate-900">
+          <p className="font-semibold text-[var(--foreground)]">
             {row.class_code} · {row.course_name}
           </p>
           <div className="mt-1 flex flex-wrap items-center gap-1.5">
@@ -278,7 +278,7 @@ export function EnrollmentsWorkspace({
               </Badge>
             )}
             {row.start_date && (
-              <span className="text-xs text-slate-500">
+              <span className="text-xs tabular-nums text-[var(--muted-foreground)]">
                 KG {formatDateVi(row.start_date)}
               </span>
             )}
@@ -292,11 +292,11 @@ export function EnrollmentsWorkspace({
       align: 'right',
       cell: (row) => (
         <div>
-          <p className="font-semibold text-slate-900">
+          <p className="whitespace-nowrap font-semibold tabular-nums text-[var(--foreground)]">
             {formatVnd(row.amount_due)}
           </p>
           {row.discount_percent > 0 && (
-            <p className="text-xs text-slate-500">
+            <p className="text-xs tabular-nums text-[var(--muted-foreground)]">
               Giảm {row.discount_percent}%
             </p>
           )}
@@ -340,10 +340,10 @@ export function EnrollmentsWorkspace({
       header: 'Mã ĐK',
       cell: (row) => (
         <div>
-          <span className="font-mono text-xs font-semibold text-blue-700">
+          <span className="whitespace-nowrap font-mono text-xs font-semibold text-[var(--primary)]">
             {formatEnrollmentCode(row.id)}
           </span>
-          <span className="mt-0.5 block text-xs text-slate-500">
+          <span className="mt-0.5 block text-xs tabular-nums text-[var(--muted-foreground)]">
             {formatDateVi(row.created_at)}
           </span>
         </div>
@@ -354,10 +354,10 @@ export function EnrollmentsWorkspace({
       header: 'Học viên',
       cell: (row) => (
         <div>
-          <p className="font-semibold text-slate-900">
+          <p className="font-semibold text-[var(--foreground)]">
             {row.student_code} · {row.student_name}
           </p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--muted-foreground)]">
             {row.student_date_of_birth
               ? `Sinh ${formatDateVi(row.student_date_of_birth)}`
               : ''}
@@ -371,10 +371,10 @@ export function EnrollmentsWorkspace({
       header: 'Lớp học',
       cell: (row) => (
         <div>
-          <p className="font-semibold text-slate-900">
+          <p className="font-semibold text-[var(--foreground)]">
             {row.class_code} · {row.course_name}
           </p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--muted-foreground)]">
             {row.start_date ? `Khai giảng ${formatDateVi(row.start_date)}` : ''}
             {row.schedule_text ? ` · ${row.schedule_text}` : ''}
           </p>
@@ -417,10 +417,10 @@ export function EnrollmentsWorkspace({
       header: 'Mã ĐK',
       cell: (row) => (
         <div>
-          <span className="font-mono text-xs font-semibold text-blue-700">
+          <span className="whitespace-nowrap font-mono text-xs font-semibold text-[var(--primary)]">
             {formatEnrollmentCode(row.id)}
           </span>
-          <span className="mt-0.5 block text-xs text-slate-500">
+          <span className="mt-0.5 block text-xs tabular-nums text-[var(--muted-foreground)]">
             {formatDateVi(row.created_at)}
           </span>
         </div>
@@ -431,10 +431,10 @@ export function EnrollmentsWorkspace({
       header: 'Học viên',
       cell: (row) => (
         <div>
-          <p className="font-semibold text-slate-900">
+          <p className="font-semibold text-[var(--foreground)]">
             {row.student_code} · {row.student_name}
           </p>
-          <p className="font-mono text-xs text-slate-500">
+          <p className="font-mono text-xs tabular-nums text-[var(--muted-foreground)]">
             {row.student_phone?.trim() || 'Chưa có SĐT'}
           </p>
         </div>
@@ -445,8 +445,8 @@ export function EnrollmentsWorkspace({
       header: 'Lớp / Khóa học',
       cell: (row) => (
         <div>
-          <p className="font-semibold text-slate-900">{row.class_code}</p>
-          <p className="text-xs text-slate-500">{row.course_name}</p>
+          <p className="whitespace-nowrap font-semibold text-[var(--foreground)]">{row.class_code}</p>
+          <p className="text-xs text-[var(--muted-foreground)]">{row.course_name}</p>
         </div>
       ),
     },
@@ -455,7 +455,7 @@ export function EnrollmentsWorkspace({
       header: 'Phải thu',
       align: 'right',
       cell: (row) => (
-        <span className="font-semibold text-slate-900">
+        <span className="whitespace-nowrap font-semibold tabular-nums text-[var(--foreground)]">
           {formatVnd(row.amount_due)}
         </span>
       ),
@@ -465,7 +465,7 @@ export function EnrollmentsWorkspace({
       header: 'Đã thu',
       align: 'right',
       cell: (row) => (
-        <span className="font-medium text-emerald-700">
+        <span className="whitespace-nowrap font-semibold tabular-nums text-[var(--success)]">
           {formatVnd(row.total_paid ?? 0)}
         </span>
       ),
@@ -527,7 +527,7 @@ export function EnrollmentsWorkspace({
           isAdvisor ? (
             <Link
               href="/enrollments/new"
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[var(--primary)] px-5 text-sm font-semibold text-white shadow-[0_8px_18px_var(--primary-soft)] transition-all hover:bg-[var(--primary-hover)]"
             >
               <Plus className="h-4 w-4" />
               <span>Đăng ký lớp mới</span>
@@ -552,14 +552,14 @@ export function EnrollmentsWorkspace({
         />
       )}
 
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs md:flex-row md:items-center">
+      <div className="glass-decorative flex flex-col gap-3 rounded-2xl p-3.5 md:flex-row md:items-center">
         <div className="relative min-w-0 flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--muted-foreground)]" />
           <TextInput
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Tìm theo mã/tên học viên, mã lớp hoặc tên khóa học..."
-            className="pl-9"
+            className="pl-10"
             aria-label="Tìm kiếm đăng ký lớp"
           />
         </div>
@@ -597,7 +597,7 @@ export function EnrollmentsWorkspace({
       </div>
 
       {studentFilter && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm text-blue-900">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#1f3a68]/20 bg-[#1f3a68]/10 px-4 py-2.5 text-sm text-[var(--primary)]">
           <span>
             Đang lọc danh sách đăng ký theo hồ sơ học viên đã chọn.
           </span>
@@ -607,7 +607,7 @@ export function EnrollmentsWorkspace({
               setStudentFilter('');
               setPage(1);
             }}
-            className="font-semibold text-blue-700 underline-offset-4 hover:underline"
+            className="font-semibold text-[var(--primary)] underline-offset-4 hover:underline"
           >
             Bỏ lọc học viên
           </button>
@@ -641,7 +641,7 @@ export function EnrollmentsWorkspace({
           ) : isAdvisor ? (
             <Link
               href="/enrollments/new"
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-3 text-sm font-semibold text-white hover:bg-blue-700"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-[var(--primary)] px-4 text-sm font-semibold text-white shadow-[0_8px_18px_var(--primary-soft)] hover:bg-[var(--primary-hover)]"
             >
               <Plus className="h-4 w-4" />
               <span>Đăng ký lớp mới</span>
@@ -651,11 +651,11 @@ export function EnrollmentsWorkspace({
       />
 
       {pagination && pagination.totalPages > 1 && (
-        <div className="flex flex-col items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm sm:flex-row">
-          <span className="text-slate-600">
-            Trang <strong>{pagination.page}</strong> /{' '}
-            <strong>{pagination.totalPages}</strong> · Tổng{' '}
-            <strong>{pagination.total}</strong> lượt đăng ký
+        <div className="glass-decorative flex flex-col items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm sm:flex-row">
+          <span className="tabular-nums text-[var(--muted-foreground)]">
+            <span className="font-semibold text-[var(--foreground)]">Trang {pagination.page}</span> /{' '}
+            <strong className="text-[var(--foreground)]">{pagination.totalPages}</strong> · Tổng{' '}
+            <strong className="text-[var(--foreground)]">{pagination.total}</strong> lượt đăng ký
           </span>
           <div className="flex items-center gap-2">
             <Button

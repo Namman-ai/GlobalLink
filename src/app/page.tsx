@@ -1,29 +1,28 @@
 import Link from 'next/link';
-import { ArrowRight, BookOpen, GraduationCap, MessageSquareMore } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  GraduationCap,
+  MessageSquareMore,
+} from 'lucide-react';
 import { ChatWidget } from '@/components/chat/ChatWidget';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 
 export default function HomePage() {
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2.5 sm:h-16 sm:flex-nowrap sm:px-6 sm:py-0">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-sm font-bold text-white">
-              GL
-            </span>
-            <span className="whitespace-nowrap text-base font-bold text-slate-900 sm:text-lg">Global Link</span>
-          </div>
+    <div className="flex min-h-screen flex-col">
+      <header className="sticky top-0 z-30 bg-[#e0e4ec]/75 backdrop-blur-md lg:static lg:bg-transparent lg:backdrop-blur-none">
+        <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2.5 sm:h-20 sm:flex-nowrap sm:px-6 sm:py-0">
+          <BrandLogo
+            variant="horizontal"
+            size="md"
+            titleClassName="whitespace-nowrap text-base font-extrabold tracking-[-0.03em] text-[var(--foreground)] sm:text-xl"
+          />
 
-          <nav className="flex items-center gap-1.5 sm:gap-3">
-            <Link
-              href="/tu-van"
-              className="whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 sm:px-3 sm:py-2 sm:text-sm"
-            >
-              Nhận tư vấn
-            </Link>
+          <nav className="flex items-center gap-1.5 sm:gap-2">
             <Link
               href="/login"
-              className="whitespace-nowrap rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-blue-700 sm:px-4 sm:py-2 sm:text-sm"
+              className="whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-[var(--primary)] transition-colors hover:bg-white/65 hover:text-[var(--primary-hover)] sm:px-4 sm:py-2 sm:text-sm"
             >
               Đăng nhập nội bộ
             </Link>
@@ -31,72 +30,93 @@ export default function HomePage() {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 pt-10 pb-24 sm:px-6 sm:py-16 sm:pb-24">
-        <div className="max-w-3xl space-y-6">
-          <span className="inline-flex items-center rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-            Trung tâm Anh ngữ Global Link
-          </span>
-          <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-            Hệ thống quản lý trung tâm tiếng Anh &amp; AI Chatbot tư vấn
-          </h1>
-          <p className="text-lg leading-relaxed text-slate-600">
-            Cổng thông tin tuyển sinh, tư vấn lộ trình học tập thông minh cùng
-            hệ thống quản trị hợp nhất dành cho quản trị viên, nhân viên học vụ,
-            nhân viên tư vấn và thu ngân.
-          </p>
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 pt-4 pb-12 sm:px-6 sm:pt-6 sm:pb-16">
+        <section className="glass-content glass-lift rounded-3xl p-6 sm:p-10 lg:p-12">
+          <div className="mx-auto max-w-3xl space-y-6 text-center">
+            <h1 className="text-3xl font-extrabold leading-[1.12] tracking-[-0.035em] text-[var(--foreground)] sm:text-5xl">
+              Chinh phục tiếng Anh cùng Trung tâm Anh ngữ Global Link
+            </h1>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2 sm:gap-4">
-            <Link
-              href="/tu-van"
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
-            >
-              <span>Gửi yêu cầu tư vấn</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/login"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
-            >
-              Đăng nhập tài khoản nội bộ
-            </Link>
+            <p className="mx-auto max-w-2xl text-base leading-relaxed text-[var(--muted-foreground)] sm:text-lg">
+              Khám phá các khóa học tiếng Anh giao tiếp, thiếu nhi, IELTS và
+              TOEIC với lộ trình rõ ràng. Đội ngũ nhân viên học vụ, tư vấn cùng
+              trợ lý AI 24/7 luôn sẵn sàng hỗ trợ chọn lớp, tra cứu học phí và
+              giải đáp mọi thắc mắc.
+            </p>
+
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+              <Link
+                href="/tu-van"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_22px_var(--primary-soft)] transition-all hover:-translate-y-px hover:bg-[var(--primary-hover)]"
+              >
+                <span>Gửi yêu cầu tư vấn</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <section className="mt-16 grid gap-6 sm:grid-cols-3">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-            <BookOpen className="h-7 w-7 text-blue-600" />
-            <h2 className="mt-4 text-base font-semibold text-slate-900">
+        <section className="mt-6 grid gap-5 sm:mt-8 sm:grid-cols-3 sm:gap-6">
+          <div className="glass-content rounded-3xl p-6 transition-transform duration-200 hover:-translate-y-0.5">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--primary-soft)] text-[var(--primary)]">
+              <BookOpen className="h-6 w-6" />
+            </div>
+            <h2 className="mt-5 text-base font-bold tracking-[-0.015em] text-[var(--foreground)]">
               Chương trình đào tạo chuẩn hóa
             </h2>
-            <p className="mt-2 text-sm text-slate-600">
-              Quản lý khóa học tiếng Anh giao tiếp, thiếu nhi, IELTS và TOEIC
-              cùng lịch khai giảng linh hoạt.
+            <p className="mt-2 text-sm leading-relaxed text-[var(--muted-foreground)]">
+              Đa dạng khóa học tiếng Anh giao tiếp, thiếu nhi, IELTS và TOEIC
+              với lộ trình học rõ ràng, lịch khai giảng linh hoạt.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-            <GraduationCap className="h-7 w-7 text-blue-600" />
-            <h2 className="mt-4 text-base font-semibold text-slate-900">
-              Vận hành học vụ đồng bộ
+          <div className="glass-content rounded-3xl p-6 transition-transform duration-200 hover:-translate-y-0.5">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--primary-soft)] text-[var(--primary)]">
+              <GraduationCap className="h-6 w-6" />
+            </div>
+            <h2 className="mt-5 text-base font-bold tracking-[-0.015em] text-[var(--foreground)]">
+              Tư vấn &amp; xếp lớp tận tâm
             </h2>
-            <p className="mt-2 text-sm text-slate-600">
-              Theo dõi lớp học, hồ sơ học viên, ghi danh và thu học phí minh
-              bạch theo phân quyền từng vai trò.
+            <p className="mt-2 text-sm leading-relaxed text-[var(--muted-foreground)]">
+              Hỗ trợ đánh giá nhu cầu, chọn lớp phù hợp trình độ với sĩ số
+              giới hạn và thông tin học phí minh bạch.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-            <MessageSquareMore className="h-7 w-7 text-blue-600" />
-            <h2 className="mt-4 text-base font-semibold text-slate-900">
+          <div className="glass-content rounded-3xl p-6 transition-transform duration-200 hover:-translate-y-0.5">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--primary-soft)] text-[var(--primary)]">
+              <MessageSquareMore className="h-6 w-6" />
+            </div>
+            <h2 className="mt-5 text-base font-bold tracking-[-0.015em] text-[var(--foreground)]">
               Trợ lý AI tư vấn 24/7
             </h2>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-sm leading-relaxed text-[var(--muted-foreground)]">
               Hỗ trợ phụ huynh và học viên tra cứu khóa học, học phí và đặt
               lịch tư vấn trực tiếp ngay trên trang chủ.
             </p>
           </div>
         </section>
       </main>
+
+      <footer className="border-t border-[var(--border)]/70 bg-transparent">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 pt-6 pb-20 text-xs text-[var(--muted-foreground)] sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:pb-6">
+          <p>© 2026 Global Link · Trung tâm Anh ngữ Global Link</p>
+          <div className="flex items-center gap-4 font-semibold text-[var(--foreground)]/80">
+            <Link
+              href="/tu-van"
+              className="hover:text-[var(--primary)] hover:underline"
+            >
+              Liên hệ tư vấn
+            </Link>
+            <Link
+              href="/login"
+              className="hover:text-[var(--primary)] hover:underline"
+            >
+              Đăng nhập nội bộ
+            </Link>
+          </div>
+        </div>
+      </footer>
 
       <ChatWidget />
     </div>
