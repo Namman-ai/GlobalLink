@@ -4,8 +4,6 @@ import {
   BookOpen,
   GraduationCap,
   MessageSquareMore,
-  ShieldCheck,
-  Users,
 } from 'lucide-react';
 import { ChatWidget } from '@/components/chat/ChatWidget';
 
@@ -36,71 +34,26 @@ export default function HomePage() {
 
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 pt-4 pb-24 sm:px-6 sm:pt-6 sm:pb-24">
         <section className="glass-content glass-lift rounded-3xl p-6 sm:p-10 lg:p-12">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
-            <div className="space-y-6 lg:col-span-7">
-              <h1 className="text-3xl font-extrabold leading-[1.12] tracking-[-0.035em] text-[var(--foreground)] sm:text-5xl">
-                Hệ thống quản lý trung tâm tiếng Anh &amp; AI Chatbot tư vấn
-              </h1>
+          <div className="mx-auto max-w-3xl space-y-6 text-center">
+            <h1 className="text-3xl font-extrabold leading-[1.12] tracking-[-0.035em] text-[var(--foreground)] sm:text-5xl">
+              Chinh phục tiếng Anh cùng Trung tâm Anh ngữ Global Link
+            </h1>
 
-              <p className="max-w-2xl text-base leading-relaxed text-[var(--muted-foreground)] sm:text-lg">
-                Cổng thông tin tuyển sinh, tư vấn lộ trình học tập thông minh
-                cùng hệ thống quản trị hợp nhất dành cho quản trị viên,
-                nhân viên học vụ, nhân viên tư vấn và thu ngân.
-              </p>
+            <p className="mx-auto max-w-2xl text-base leading-relaxed text-[var(--muted-foreground)] sm:text-lg">
+              Khám phá các khóa học tiếng Anh giao tiếp, thiếu nhi, IELTS và
+              TOEIC với lộ trình rõ ràng. Đội ngũ nhân viên học vụ, tư vấn cùng
+              trợ lý AI 24/7 luôn sẵn sàng hỗ trợ chọn lớp, tra cứu học phí và
+              giải đáp mọi thắc mắc.
+            </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1 sm:gap-3.5">
-                <Link
-                  href="/tu-van"
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_22px_var(--primary-soft)] transition-all hover:-translate-y-px hover:bg-[var(--primary-hover)]"
-                >
-                  <span>Gửi yêu cầu tư vấn</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="grid gap-3 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-1">
-              <div className="glass-decorative flex items-center gap-4 rounded-2xl p-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--primary-soft)] text-[var(--primary)]">
-                  <Users className="h-5 w-5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-sm font-bold text-[var(--foreground)]">
-                    4 vai trò vận hành
-                  </p>
-                  <p className="text-xs text-[var(--muted-foreground)]">
-                    Quản trị, học vụ, tư vấn &amp; thu ngân phân quyền rõ ràng
-                  </p>
-                </div>
-              </div>
-
-              <div className="glass-decorative flex items-center gap-4 rounded-2xl p-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#1f6e59]/12 text-[var(--success)]">
-                  <ShieldCheck className="h-5 w-5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-sm font-bold text-[var(--foreground)]">
-                    Dữ liệu minh bạch &amp; bảo mật
-                  </p>
-                  <p className="text-xs text-[var(--muted-foreground)]">
-                    Kiểm soát truy cập theo RLS và bảo vệ thông tin học viên
-                  </p>
-                </div>
-              </div>
-
-              <div className="glass-decorative flex items-center gap-4 rounded-2xl p-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--primary-soft)] text-[var(--primary)]">
-                  <MessageSquareMore className="h-5 w-5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-sm font-bold text-[var(--foreground)]">
-                    Hỏi đáp AI tức thì
-                  </p>
-                  <p className="text-xs text-[var(--muted-foreground)]">
-                    Tra cứu khóa học, học phí và lịch khai giảng mở 24/7
-                  </p>
-                </div>
-              </div>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+              <Link
+                href="/tu-van"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_22px_var(--primary-soft)] transition-all hover:-translate-y-px hover:bg-[var(--primary-hover)]"
+              >
+                <span>Gửi yêu cầu tư vấn</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
         </section>
