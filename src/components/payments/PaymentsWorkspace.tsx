@@ -227,11 +227,11 @@ export function PaymentsWorkspace({
           <button
             type="button"
             onClick={() => openDetail(row.id)}
-            className="font-mono text-xs font-semibold text-blue-700 hover:underline"
+            className="whitespace-nowrap font-mono text-xs font-semibold text-[var(--primary)] hover:underline"
           >
             {formatPaymentCode(row.id)}
           </button>
-          <span className="mt-0.5 block text-xs text-slate-500">
+          <span className="mt-0.5 block text-xs tabular-nums text-[var(--muted-foreground)]">
             {formatDateVi(row.paid_at)} · {formatTimeVi(row.paid_at)}
           </span>
         </div>
@@ -242,10 +242,10 @@ export function PaymentsWorkspace({
       header: 'Học viên',
       cell: (row) => (
         <div>
-          <p className="font-semibold text-slate-900">
+          <p className="font-semibold text-[var(--foreground)]">
             {row.student_name || '—'}
           </p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--muted-foreground)]">
             <span className="font-mono">{row.student_code}</span>
             {row.student_phone ? ` · ${row.student_phone}` : ''}
           </p>
@@ -257,13 +257,13 @@ export function PaymentsWorkspace({
       header: 'Đăng ký / Lớp',
       cell: (row) => (
         <div>
-          <p className="font-medium text-slate-900">
-            <span className="font-mono text-xs text-slate-600">
+          <p className="font-medium text-[var(--foreground)]">
+            <span className="whitespace-nowrap font-mono text-xs text-[var(--muted-foreground)]">
               {formatEnrollmentCode(row.enrollment_id)}
             </span>{' '}
             · {row.class_code || '—'}
           </p>
-          <p className="text-xs text-slate-500">{row.course_name || '—'}</p>
+          <p className="text-xs text-[var(--muted-foreground)]">{row.course_name || '—'}</p>
         </div>
       ),
     },
@@ -282,10 +282,10 @@ export function PaymentsWorkspace({
       align: 'right',
       cell: (row) => (
         <div className="text-right">
-          <span className="font-semibold text-slate-900">
+          <span className="whitespace-nowrap font-semibold tabular-nums text-[var(--foreground)]">
             {formatVnd(row.amount)}
           </span>
-          <span className="mt-0.5 block text-xs text-slate-500">
+          <span className="mt-0.5 block whitespace-nowrap text-xs tabular-nums text-[var(--muted-foreground)]">
             {row.enrollment_balance > 0
               ? `Còn nợ ${formatVnd(row.enrollment_balance)}`
               : 'Đã thu đủ'}
@@ -297,7 +297,7 @@ export function PaymentsWorkspace({
       key: 'note',
       header: 'Ghi chú',
       cell: (row) => (
-        <span className="line-clamp-2 max-w-[200px] text-xs text-slate-600">
+        <span className="line-clamp-2 max-w-[200px] text-xs text-[var(--muted-foreground)]">
           {row.note ?? '—'}
         </span>
       ),
@@ -310,7 +310,7 @@ export function PaymentsWorkspace({
         <button
           type="button"
           onClick={() => openDetail(row.id)}
-          className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700"
+          className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold text-[var(--primary)] transition-colors hover:bg-white/70 hover:text-[var(--primary-hover)]"
         >
           <span>Xem</span>
           <ChevronRight className="h-3.5 w-3.5" />
@@ -327,7 +327,7 @@ export function PaymentsWorkspace({
         actions={
           <Link
             href="/payments/new"
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--primary)] px-5 py-2 text-sm font-semibold text-white shadow-[0_8px_18px_var(--primary-soft)] transition-all hover:bg-[var(--primary-hover)]"
           >
             <Plus className="h-4 w-4" />
             <span>Lập phiếu thu mới</span>
@@ -336,27 +336,27 @@ export function PaymentsWorkspace({
       />
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3.5 shadow-xs">
-          <p className="text-xs font-medium text-slate-500">Số phiếu thu</p>
-          <p className="mt-1 text-xl font-bold text-slate-900">
+        <div className="glass-content rounded-2xl px-4 py-3.5">
+          <p className="text-xs font-semibold text-[var(--muted-foreground)]">Số phiếu thu</p>
+          <p className="mt-1 text-xl font-extrabold tabular-nums text-[var(--foreground)]">
             {summary.receipt_count} phiếu
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3.5 shadow-xs">
-          <p className="text-xs font-medium text-slate-500">Tổng đã thu</p>
-          <p className="mt-1 text-xl font-bold text-blue-700">
+        <div className="glass-content rounded-2xl px-4 py-3.5">
+          <p className="text-xs font-semibold text-[var(--muted-foreground)]">Tổng đã thu</p>
+          <p className="mt-1 whitespace-nowrap text-xl font-extrabold tabular-nums text-[var(--primary)]">
             {formatVnd(summary.total_amount)}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3.5 shadow-xs">
-          <p className="text-xs font-medium text-slate-500">Tiền mặt</p>
-          <p className="mt-1 text-xl font-bold text-slate-900">
+        <div className="glass-content rounded-2xl px-4 py-3.5">
+          <p className="text-xs font-semibold text-[var(--muted-foreground)]">Tiền mặt</p>
+          <p className="mt-1 whitespace-nowrap text-xl font-extrabold tabular-nums text-[var(--foreground)]">
             {formatVnd(summary.cash_amount)}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3.5 shadow-xs">
-          <p className="text-xs font-medium text-slate-500">Chuyển khoản</p>
-          <p className="mt-1 text-xl font-bold text-emerald-700">
+        <div className="glass-content rounded-2xl px-4 py-3.5">
+          <p className="text-xs font-semibold text-[var(--muted-foreground)]">Chuyển khoản</p>
+          <p className="mt-1 whitespace-nowrap text-xl font-extrabold tabular-nums text-[var(--success)]">
             {formatVnd(summary.bank_transfer_amount)}
           </p>
         </div>
@@ -379,15 +379,15 @@ export function PaymentsWorkspace({
         />
       )}
 
-      <div className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs lg:grid-cols-[1fr_200px_180px_auto]">
+      <div className="glass-decorative grid grid-cols-1 gap-3 rounded-2xl p-3.5 lg:grid-cols-[1fr_200px_180px_auto]">
         <div className="relative">
-          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--muted-foreground)]" />
           <TextInput
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Tìm mã phiếu PT-..., mã/tên học viên, lớp, ghi chú..."
             aria-label="Tìm kiếm phiếu thu"
-            className="pl-9"
+            className="pl-10"
           />
         </div>
 
@@ -449,7 +449,7 @@ export function PaymentsWorkspace({
           ) : (
             <Link
               href="/payments/new"
-              className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-white shadow-[0_8px_18px_var(--primary-soft)] hover:bg-[var(--primary-hover)]"
             >
               <Plus className="h-4 w-4" />
               <span>Lập phiếu thu mới</span>
@@ -461,14 +461,14 @@ export function PaymentsWorkspace({
       />
 
       {pagination && pagination.totalPages > 1 && (
-        <div className="flex flex-col items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600 sm:flex-row">
+        <div className="glass-decorative flex flex-col items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm tabular-nums text-[var(--muted-foreground)] sm:flex-row">
           <p>
             Trang{' '}
-            <span className="font-semibold text-slate-900">
+            <span className="font-semibold text-[var(--foreground)]">
               {pagination.page}
             </span>{' '}
             /{' '}
-            <span className="font-semibold text-slate-900">
+            <span className="font-semibold text-[var(--foreground)]">
               {pagination.totalPages}
             </span>{' '}
             (tổng {pagination.total} phiếu thu)

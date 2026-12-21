@@ -70,12 +70,12 @@ export function BalanceDetailView({
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <div className="flex flex-wrap items-center gap-4 print:hidden">
+      <div className="flex flex-wrap items-center gap-3 print:hidden">
         {onBackToStudent ? (
           <button
             type="button"
             onClick={onBackToStudent}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[var(--muted-foreground)] transition-colors hover:bg-white/60 hover:text-[var(--foreground)]"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Về công nợ học viên</span>
@@ -84,7 +84,7 @@ export function BalanceDetailView({
           <button
             type="button"
             onClick={onBackToList}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[var(--muted-foreground)] transition-colors hover:bg-white/60 hover:text-[var(--foreground)]"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Về danh sách công nợ</span>
@@ -95,7 +95,7 @@ export function BalanceDetailView({
           <button
             type="button"
             onClick={onBackToList}
-            className="text-sm text-slate-500 underline-offset-4 transition-colors hover:text-slate-800 hover:underline"
+            className="text-sm font-medium text-[var(--muted-foreground)] underline-offset-4 transition-colors hover:text-[var(--foreground)] hover:underline"
           >
             Danh sách công nợ
           </button>
@@ -114,7 +114,7 @@ export function BalanceDetailView({
       )}
 
       {!loading && !error && detail && (
-        <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs print:border-slate-300 print:shadow-none">
+        <div className="glass-content space-y-6 rounded-3xl p-6 sm:p-7 print:border-slate-300 print:shadow-none">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
@@ -136,27 +136,27 @@ export function BalanceDetailView({
                 )}
               </div>
 
-              <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+              <h2 className="text-xl font-extrabold tracking-[-0.025em] text-[var(--foreground)] sm:text-2xl">
                 Chi tiết công nợ
               </h2>
 
-              <p className="text-base font-semibold text-slate-900">
+              <p className="text-base font-semibold text-[var(--foreground)]">
                 {detail.student_name} ·{' '}
-                <span className="font-mono text-sm font-semibold text-slate-700">
+                <span className="font-mono text-sm font-semibold text-[var(--muted-foreground)]">
                   {detail.student_code}
                 </span>
                 {detail.student_phone && (
-                  <span className="font-mono text-sm font-normal text-slate-500">
+                  <span className="font-mono text-sm font-normal text-[var(--muted-foreground)]">
                     {' '}
                     · {detail.student_phone}
                   </span>
                 )}
               </p>
 
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-[var(--muted-foreground)]">
                 <Link
                   href={`/enrollments?id=${detail.enrollment_id}`}
-                  className="inline-flex items-center gap-0.5 font-mono font-semibold text-blue-600 underline underline-offset-4 hover:text-blue-700"
+                  className="inline-flex items-center gap-0.5 font-mono font-semibold text-[var(--primary)] underline underline-offset-4 hover:text-[var(--primary-hover)]"
                 >
                   <span>{formatEnrollmentCode(detail.enrollment_id)}</span>
                   <ChevronRight className="h-3.5 w-3.5" />
@@ -168,12 +168,12 @@ export function BalanceDetailView({
               <button
                 type="button"
                 onClick={() => void handleCopyId()}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 underline-offset-4 hover:text-blue-700 hover:underline print:hidden"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--primary)] underline-offset-4 hover:text-[var(--primary-hover)] hover:underline print:hidden"
               >
                 {copied ? (
                   <>
-                    <Check className="h-4 w-4 text-emerald-600" />
-                    <span className="text-emerald-700">
+                    <Check className="h-4 w-4 text-[var(--success)]" />
+                    <span className="text-[var(--success)]">
                       Đã sao chép mã đăng ký (UUID)
                     </span>
                   </>
@@ -190,7 +190,7 @@ export function BalanceDetailView({
               <div className="shrink-0 print:hidden">
                 <Link
                   href={`/payments/new?enrollment_id=${detail.enrollment_id}&student_id=${detail.student_id}`}
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[var(--primary)] px-5 text-sm font-semibold text-white shadow-[0_8px_18px_var(--primary-soft)] transition-colors hover:bg-[var(--primary-hover)]"
                 >
                   <Receipt className="h-4 w-4" />
                   <span>Lập phiếu thu</span>
@@ -199,33 +199,33 @@ export function BalanceDetailView({
             )}
           </div>
 
-          <div className="border-t border-slate-200 pt-5">
-            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <div className="border-t border-[var(--border)] pt-5">
+            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
               Đối chiếu học phí và công nợ
             </h3>
-            <dl className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-slate-50/70 px-4">
+            <dl className="glass-decorative divide-y divide-[var(--border)]/70 rounded-2xl px-4">
               <div className="flex items-center justify-between gap-3 py-3 text-sm">
-                <dt className="text-slate-600">
+                <dt className="text-[var(--muted-foreground)]">
                   Học phí áp dụng{' '}
-                  <span className="text-xs text-slate-400">
+                  <span className="text-xs text-[var(--muted-foreground)]/80">
                     (lưu cố định BR09)
                   </span>
                 </dt>
-                <dd className="shrink-0 whitespace-nowrap font-semibold text-slate-900">
+                <dd className="shrink-0 whitespace-nowrap font-semibold tabular-nums text-[var(--foreground)]">
                   {formatVnd(detail.applied_fee)}
                 </dd>
               </div>
 
               <div className="flex items-center justify-between gap-3 py-3 text-sm">
-                <dt className="text-slate-600">Mức giảm</dt>
-                <dd className="shrink-0 whitespace-nowrap font-semibold text-slate-900">
+                <dt className="text-[var(--muted-foreground)]">Mức giảm</dt>
+                <dd className="shrink-0 whitespace-nowrap font-semibold tabular-nums text-[var(--foreground)]">
                   {detail.discount_percent}%
                 </dd>
               </div>
 
               <div className="flex items-center justify-between gap-3 py-3 text-sm">
-                <dt className="text-slate-600">Tiền giảm</dt>
-                <dd className="shrink-0 whitespace-nowrap font-semibold text-slate-900">
+                <dt className="text-[var(--muted-foreground)]">Tiền giảm</dt>
+                <dd className="shrink-0 whitespace-nowrap font-semibold tabular-nums text-[var(--foreground)]">
                   {detail.discount_amount > 0
                     ? `− ${formatVnd(detail.discount_amount)}`
                     : '0 đ'}
@@ -233,26 +233,28 @@ export function BalanceDetailView({
               </div>
 
               <div className="flex items-center justify-between gap-3 py-3 text-sm">
-                <dt className="text-slate-700">Phải thu</dt>
-                <dd className="shrink-0 whitespace-nowrap font-semibold text-slate-900">
+                <dt className="text-[var(--foreground)]">Phải thu</dt>
+                <dd className="shrink-0 whitespace-nowrap font-semibold tabular-nums text-[var(--foreground)]">
                   {formatVnd(detail.amount_due)}
                 </dd>
               </div>
 
               <div className="flex items-center justify-between gap-3 py-3 text-sm">
-                <dt className="text-slate-700">Đã thu</dt>
-                <dd className="shrink-0 whitespace-nowrap font-semibold text-emerald-700">
+                <dt className="text-[var(--foreground)]">Đã thu</dt>
+                <dd className="shrink-0 whitespace-nowrap font-semibold tabular-nums text-[var(--success)]">
                   {formatVnd(detail.total_paid)}
                 </dd>
               </div>
 
-              <div className="flex items-center justify-between gap-3 border-t-2 border-slate-300 py-3.5">
-                <dt className="text-base font-bold text-slate-900">
+              <div className="flex items-center justify-between gap-3 border-t-2 border-[var(--border)] py-3.5">
+                <dt className="text-base font-bold text-[var(--foreground)]">
                   Còn nợ lớp này
                 </dt>
                 <dd
-                  className={`shrink-0 whitespace-nowrap text-xl font-bold ${
-                    detail.balance > 0 ? 'text-amber-700' : 'text-emerald-700'
+                  className={`shrink-0 whitespace-nowrap text-xl font-extrabold tabular-nums ${
+                    detail.balance > 0
+                      ? 'text-[var(--warning-text)]'
+                      : 'text-[var(--success)]'
                   }`}
                 >
                   {formatVnd(detail.balance)}
@@ -270,14 +272,14 @@ export function BalanceDetailView({
           )}
 
           {isCashier && (
-            <div className="space-y-3 border-t border-slate-200 pt-5">
+            <div className="space-y-3 border-t border-[var(--border)] pt-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-base font-bold text-slate-900">
+                <h3 className="text-base font-bold text-[var(--foreground)]">
                   Phiếu đã lập ({detail.payments?.length ?? 0})
                 </h3>
                 <Link
                   href={`/payments?enrollment_id=${detail.enrollment_id}`}
-                  className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline print:hidden"
+                  className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--primary)] hover:text-[var(--primary-hover)] hover:underline print:hidden"
                 >
                   <span>Xem sổ phiếu thu</span>
                   <ArrowRight className="h-4 w-4" />
@@ -285,20 +287,20 @@ export function BalanceDetailView({
               </div>
 
               {!detail.payments || detail.payments.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-5 text-sm text-slate-600">
+                <div className="rounded-2xl border border-dashed border-[var(--border)] bg-white/40 px-4 py-5 text-sm text-[var(--muted-foreground)]">
                   Chưa có phiếu thu nào được lập cho lượt đăng ký này.
                 </div>
               ) : (
-                <ul className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
+                <ul className="glass-decorative divide-y divide-[var(--border)]/70 overflow-hidden rounded-2xl">
                   {detail.payments.map((payment) => (
                     <li key={payment.id}>
                       <Link
                         href={`/payments?id=${payment.id}`}
-                        className="flex flex-col gap-2 px-4 py-3.5 transition-colors hover:bg-slate-50 sm:flex-row sm:items-center sm:justify-between"
+                        className="flex flex-col gap-2 px-4 py-3.5 transition-colors hover:bg-white/45 sm:flex-row sm:items-center sm:justify-between"
                       >
                         <div className="min-w-0 space-y-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-mono text-sm font-semibold text-blue-700">
+                            <span className="font-mono text-sm font-semibold text-[var(--primary)]">
                               {formatPaymentCode(payment.id)}
                             </span>
                             <Badge
@@ -309,15 +311,15 @@ export function BalanceDetailView({
                               {PAYMENT_METHOD_LABELS[payment.method]}
                             </Badge>
                           </div>
-                          <p className="break-words text-xs text-slate-500">
+                          <p className="break-words text-xs text-[var(--muted-foreground)]">
                             {formatDateTimeVi(payment.paid_at)}
                             {payment.note ? ` · ${payment.note}` : ''}
                           </p>
                         </div>
 
-                        <div className="flex shrink-0 items-center gap-1.5 text-sm font-bold text-slate-900">
+                        <div className="flex shrink-0 items-center gap-1.5 text-sm font-bold tabular-nums text-[var(--foreground)]">
                           <span>{formatVnd(payment.amount)}</span>
-                          <ChevronRight className="h-4 w-4 text-slate-400" />
+                          <ChevronRight className="h-4 w-4 text-[var(--muted-foreground)]" />
                         </div>
                       </Link>
                     </li>
@@ -335,7 +337,7 @@ export function BalanceDetailView({
             />
           )}
 
-          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 pt-4 print:hidden">
+          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[var(--border)] pt-4 print:hidden">
             {onBackToStudent && (
               <Button variant="secondary" onClick={onBackToStudent}>
                 Về công nợ học viên

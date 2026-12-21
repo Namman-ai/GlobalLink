@@ -616,7 +616,7 @@ export function NewEnrollmentFlow({
         />
         <Link
           href="/enrollments"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-white/75 px-4 py-2 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-white"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Về danh sách đăng ký</span>
@@ -644,7 +644,7 @@ export function NewEnrollmentFlow({
         />
         <Link
           href={backHref}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
+          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[var(--muted-foreground)] transition-colors hover:bg-white/60 hover:text-[var(--foreground)]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Quay lại</span>
@@ -690,7 +690,7 @@ export function NewEnrollmentFlow({
       <div className="mx-auto max-w-3xl space-y-5">
         <Link
           href={backHref}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
+          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[var(--muted-foreground)] transition-colors hover:bg-white/60 hover:text-[var(--foreground)]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>
@@ -702,29 +702,31 @@ export function NewEnrollmentFlow({
           </span>
         </Link>
 
-        <div className="space-y-6 rounded-2xl border border-emerald-200 bg-white p-6 shadow-xs">
+        <div className="glass-content glass-lift space-y-6 rounded-3xl p-6 sm:p-7">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#1f6e59]/12 px-3 py-1 text-xs font-semibold text-[var(--success)]">
                 <CheckCircle2 className="h-4 w-4" />
                 <span>Đã ghi nhận vào hệ thống</span>
               </div>
-              <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+              <h2 className="text-xl font-extrabold tracking-[-0.025em] text-[var(--foreground)] sm:text-2xl">
                 Đăng ký thành công
               </h2>
-              <p className="text-sm text-slate-600">
-                {formatEnrollmentCode(enr.id)} · Ngày đăng ký{' '}
-                {formatDateVi(enr.created_at)}
+              <p className="text-sm text-[var(--muted-foreground)]">
+                <span className="font-mono font-semibold text-[var(--foreground)]">
+                  {formatEnrollmentCode(enr.id)}
+                </span>{' '}
+                · Ngày đăng ký {formatDateVi(enr.created_at)}
               </p>
               <button
                 type="button"
                 onClick={() => void handleCopyId(enr.id)}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 underline-offset-4 hover:text-blue-700 hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--primary)] underline-offset-4 hover:text-[var(--primary-hover)] hover:underline"
               >
                 {copiedSuccessId ? (
                   <>
-                    <Check className="h-4 w-4 text-emerald-600" />
-                    <span className="text-emerald-700">
+                    <Check className="h-4 w-4 text-[var(--success)]" />
+                    <span className="text-[var(--success)]">
                       Đã sao chép mã đăng ký
                     </span>
                   </>
@@ -739,14 +741,14 @@ export function NewEnrollmentFlow({
           </div>
 
           {selectedStudent && (
-            <div className="border-t border-slate-100 pt-4">
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <div className="border-t border-[var(--border)] pt-4">
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
                 Học viên
               </h3>
-              <p className="mt-1 text-base font-bold text-slate-900">
+              <p className="mt-1 text-base font-bold text-[var(--foreground)]">
                 {selectedStudent.student_code} · {selectedStudent.full_name}
               </p>
-              <p className="mt-0.5 text-sm text-slate-600">
+              <p className="mt-0.5 text-sm text-[var(--muted-foreground)]">
                 Sinh {formatDateVi(selectedStudent.date_of_birth)} ·{' '}
                 {selectedStudent.age} tuổi
                 {selectedStudent.guardians.some((g) => g.is_active)
@@ -760,14 +762,14 @@ export function NewEnrollmentFlow({
           )}
 
           {selectedClass && (
-            <div className="border-t border-slate-100 pt-4">
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <div className="border-t border-[var(--border)] pt-4">
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
                 Lớp học
               </h3>
-              <p className="mt-1 text-base font-bold text-slate-900">
+              <p className="mt-1 text-base font-bold text-[var(--foreground)]">
                 {selectedClass.code} · {selectedClass.course_name}
               </p>
-              <p className="mt-0.5 text-sm text-slate-600">
+              <p className="mt-0.5 text-sm text-[var(--muted-foreground)]">
                 Khai giảng {formatDateVi(selectedClass.start_date)}
                 {selectedClass.schedule_text
                   ? ` · ${selectedClass.schedule_text}`
@@ -777,47 +779,47 @@ export function NewEnrollmentFlow({
             </div>
           )}
 
-          <dl className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-slate-50/70 px-4">
+          <dl className="glass-decorative divide-y divide-[var(--border)]/70 rounded-2xl px-4">
             <div className="flex items-center justify-between gap-3 py-3 text-sm">
-              <dt className="text-slate-600">Học phí áp dụng</dt>
-              <dd className="font-semibold text-slate-900">
+              <dt className="text-[var(--muted-foreground)]">Học phí áp dụng</dt>
+              <dd className="whitespace-nowrap font-semibold tabular-nums text-[var(--foreground)]">
                 {formatVnd(enr.applied_fee)}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-3 py-3 text-sm">
-              <dt className="text-slate-600">Mức giảm</dt>
-              <dd className="font-semibold text-slate-900">
+              <dt className="text-[var(--muted-foreground)]">Mức giảm</dt>
+              <dd className="whitespace-nowrap font-semibold tabular-nums text-[var(--foreground)]">
                 {enr.discount_percent}%
               </dd>
             </div>
             <div className="flex items-center justify-between gap-3 py-3 text-sm">
-              <dt className="text-slate-600">Tiền giảm</dt>
-              <dd className="font-semibold text-slate-900">
+              <dt className="text-[var(--muted-foreground)]">Tiền giảm</dt>
+              <dd className="whitespace-nowrap font-semibold tabular-nums text-[var(--foreground)]">
                 {discountAmount > 0 ? `− ${formatVnd(discountAmount)}` : '0 đ'}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-3 py-3 text-sm">
-              <dt className="font-semibold text-slate-900">Số phải thu</dt>
-              <dd className="text-base font-bold text-slate-900">
+              <dt className="font-semibold text-[var(--foreground)]">Số phải thu</dt>
+              <dd className="whitespace-nowrap text-base font-extrabold tabular-nums text-[var(--foreground)]">
                 {formatVnd(enr.amount_due)}
               </dd>
             </div>
           </dl>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
             <Button variant="secondary" onClick={handleResetForAnother}>
               Đăng ký thêm lượt khác
             </Button>
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 href={`/enrollments?id=${enr.id}`}
-                className="inline-flex h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="inline-flex h-10 items-center justify-center rounded-full border border-[var(--border)] bg-white/75 px-4 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-white"
               >
                 Xem chi tiết đăng ký
               </Link>
               <Link
                 href={`/balances?enrollment_id=${enr.id}&student_id=${enr.student_id}`}
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white hover:bg-blue-700"
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[var(--primary)] px-4 text-sm font-semibold text-white shadow-[0_8px_18px_var(--primary-soft)] transition-colors hover:bg-[var(--primary-hover)]"
               >
                 <span>Xem công nợ</span>
                 <ArrowRight className="h-4 w-4" />
@@ -835,13 +837,13 @@ export function NewEnrollmentFlow({
       <div className="mx-auto max-w-3xl space-y-5">
         <Link
           href={backHref}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
+          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[var(--muted-foreground)] transition-colors hover:bg-white/60 hover:text-[var(--foreground)]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Quay lại</span>
         </Link>
 
-        <div className="space-y-5 rounded-2xl border border-emerald-200 bg-white p-6 shadow-xs">
+        <div className="glass-content glass-lift space-y-5 rounded-3xl p-6 sm:p-7">
           <AlertBanner
             variant="success"
             title={`Đã tìm thấy ${formatEnrollmentCode(found.id)}`}
@@ -850,7 +852,7 @@ export function NewEnrollmentFlow({
           <div className="flex flex-wrap gap-2">
             <Link
               href={`/enrollments?id=${found.id}`}
-              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white hover:bg-blue-700"
+              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[var(--primary)] px-4 text-sm font-semibold text-white shadow-[0_8px_18px_var(--primary-soft)] transition-colors hover:bg-[var(--primary-hover)]"
             >
               <span>Xem đăng ký {formatEnrollmentCode(found.id)}</span>
               <ArrowRight className="h-4 w-4" />
@@ -876,9 +878,9 @@ export function NewEnrollmentFlow({
         : 'Về danh sách đăng ký';
 
   const studentCard = selectedStudent && (
-    <div className="space-y-1.5 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+    <div className="glass-decorative space-y-1.5 rounded-2xl p-4">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <span className="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
           Học viên
         </span>
         {!isBusySubmitting && (
@@ -888,16 +890,16 @@ export function NewEnrollmentFlow({
               setSelectedStudent(null);
               setSubmitPhase({ kind: 'idle' });
             }}
-            className="text-xs font-semibold text-blue-600 hover:text-blue-700 hover:underline"
+            className="text-xs font-semibold text-[var(--primary)] hover:text-[var(--primary-hover)] hover:underline"
           >
             Đổi học viên
           </button>
         )}
       </div>
-      <p className="text-base font-bold text-slate-900">
+      <p className="text-base font-bold text-[var(--foreground)]">
         {selectedStudent.student_code} · {selectedStudent.full_name}
       </p>
-      <p className="text-sm text-slate-600">
+      <p className="text-sm text-[var(--muted-foreground)]">
         Sinh {formatDateVi(selectedStudent.date_of_birth)} ·{' '}
         {selectedStudent.age} tuổi
         {selectedStudent.guardians.some((g) => g.is_active)
@@ -911,9 +913,9 @@ export function NewEnrollmentFlow({
   );
 
   const classCard = selectedClass && (
-    <div className="space-y-1.5 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+    <div className="glass-decorative space-y-1.5 rounded-2xl p-4">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <span className="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
           Lớp học
         </span>
         {!isBusySubmitting && (
@@ -924,32 +926,32 @@ export function NewEnrollmentFlow({
               setPreviousKnownFee(null);
               setSubmitPhase({ kind: 'idle' });
             }}
-            className="text-xs font-semibold text-blue-600 hover:text-blue-700 hover:underline"
+            className="text-xs font-semibold text-[var(--primary)] hover:text-[var(--primary-hover)] hover:underline"
           >
             Đổi lớp
           </button>
         )}
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <p className="text-base font-bold text-slate-900">
+        <p className="text-base font-bold text-[var(--foreground)]">
           {selectedClass.code} · {selectedClass.course_name}
         </p>
         <Badge variant={CLASS_STATUS_BADGE_VARIANTS[selectedClass.status]}>
           {CLASS_STATUS_LABELS[selectedClass.status]}
         </Badge>
       </div>
-      <p className="text-sm text-slate-600">
+      <p className="text-sm text-[var(--muted-foreground)]">
         Khai giảng {formatDateVi(selectedClass.start_date)}
         {selectedClass.schedule_text ? ` · ${selectedClass.schedule_text}` : ''}
       </p>
-      <p className="text-sm text-slate-600">
+      <p className="text-sm text-[var(--muted-foreground)] tabular-nums">
         Sĩ số {selectedClass.enrolled_count}/{selectedClass.max_students} ·{' '}
         {selectedClass.remaining_seats > 0 ? (
-          <span className="font-medium text-emerald-700">
+          <span className="font-semibold text-[var(--success)]">
             Còn {selectedClass.remaining_seats} chỗ
           </span>
         ) : (
-          <span className="font-medium text-amber-700">Hết chỗ</span>
+          <span className="font-semibold text-[var(--warning-text)]">Hết chỗ</span>
         )}
       </p>
     </div>
@@ -961,24 +963,24 @@ export function NewEnrollmentFlow({
         type="button"
         onClick={() => requestLeaveTo(backHref)}
         disabled={isBusySubmitting}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 disabled:opacity-50"
+        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[var(--muted-foreground)] transition-colors hover:bg-white/60 hover:text-[var(--foreground)] disabled:opacity-50"
       >
         <ArrowLeft className="h-4 w-4" />
         <span>{backLabel}</span>
       </button>
 
-      <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <div className="glass-content space-y-6 rounded-3xl p-6 sm:p-7">
         <div className="space-y-1">
-          <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+          <h2 className="text-xl font-extrabold tracking-[-0.025em] text-[var(--foreground)] sm:text-2xl">
             Đăng ký lớp học
           </h2>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-[var(--muted-foreground)]">
             Ngày đăng ký {todayLabel}
           </p>
         </div>
 
         {/* Thanh tiến trình 3 bước */}
-        <ol className="grid grid-cols-1 gap-2 border-y border-slate-100 py-3 text-xs font-medium sm:grid-cols-3">
+        <ol className="grid grid-cols-1 gap-2 border-y border-[var(--border)] py-3 text-xs font-medium sm:grid-cols-3">
           {[
             { step: 1, label: '1. Chọn học viên', done: Boolean(selectedStudent) },
             { step: 2, label: '2. Chọn lớp học', done: Boolean(selectedClass) },
@@ -988,12 +990,12 @@ export function NewEnrollmentFlow({
             return (
               <li
                 key={item.step}
-                className={`flex items-center justify-center rounded-lg px-2 py-2 text-center ${
+                className={`flex items-center justify-center rounded-xl px-2 py-2 text-center ${
                   isActive
-                    ? 'bg-blue-50 font-semibold text-blue-700'
+                    ? 'border border-[#1f3a68]/20 bg-[#1f3a68]/10 font-semibold text-[var(--primary)]'
                     : item.done
-                      ? 'bg-emerald-50 text-emerald-700'
-                      : 'bg-slate-50 text-slate-500'
+                      ? 'bg-[#1f6e59]/12 font-semibold text-[var(--success)]'
+                      : 'bg-white/45 text-[var(--muted-foreground)]'
                 }`}
               >
                 {item.label}
@@ -1026,9 +1028,9 @@ export function NewEnrollmentFlow({
 
         {/* BƯỚC 1: TÌM VÀ CHỌN HỌC VIÊN */}
         {!selectedStudent && (
-          <div className="space-y-4 border-t border-slate-100 pt-4">
+          <div className="space-y-4 border-t border-[var(--border)] pt-4">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <h3 className="text-base font-bold text-slate-900">
+              <h3 className="text-base font-bold text-[var(--foreground)]">
                 Chọn học viên
               </h3>
               <Button
@@ -1042,12 +1044,12 @@ export function NewEnrollmentFlow({
             </div>
 
             <div className="relative">
-              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--muted-foreground)]" />
               <TextInput
                 value={studentSearch}
                 onChange={(event) => setStudentSearch(event.target.value)}
                 placeholder="Tìm theo mã, tên hoặc điện thoại..."
-                className="pl-9"
+                className="pl-10"
                 aria-label="Tìm học viên theo mã, tên hoặc điện thoại"
               />
             </div>
@@ -1087,7 +1089,7 @@ export function NewEnrollmentFlow({
             )}
 
             {!studentsLoading && !studentsError && studentResults.length > 0 && (
-              <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
+              <ul className="glass-decorative divide-y divide-[var(--border)]/70 overflow-hidden rounded-2xl">
                 {studentResults.map((student) => {
                   const duplicateId =
                     selectedClass &&
@@ -1097,12 +1099,15 @@ export function NewEnrollmentFlow({
                   return (
                     <li
                       key={student.id}
-                      className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+                      className="flex flex-col gap-3 px-4 py-3 transition-colors hover:bg-white/45 sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="min-w-0 space-y-0.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-semibold text-slate-900">
-                            {student.full_name} · {student.student_code}
+                          <span className="font-semibold text-[var(--foreground)]">
+                            {student.full_name} ·{' '}
+                            <span className="font-mono text-sm">
+                              {student.student_code}
+                            </span>
                           </span>
                           {student.needs_guardian && (
                             <Badge variant="warning">Thiếu người giám hộ</Badge>
@@ -1111,7 +1116,7 @@ export function NewEnrollmentFlow({
                             <Badge variant="info">Đã đăng ký lớp này</Badge>
                           )}
                         </div>
-                        <p className="text-xs text-slate-600">
+                        <p className="text-xs text-[var(--muted-foreground)]">
                           {formatDateVi(student.date_of_birth)} ({student.age}{' '}
                           tuổi)
                           {student.phone ? ` · ${student.phone}` : ''}
@@ -1122,7 +1127,7 @@ export function NewEnrollmentFlow({
                         {duplicateId ? (
                           <Link
                             href={`/enrollments?id=${duplicateId}`}
-                            className="inline-flex h-9 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                            className="inline-flex h-9 items-center justify-center rounded-full border border-[var(--border)] bg-white/75 px-3.5 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-white"
                           >
                             Xem đăng ký
                           </Link>
@@ -1147,29 +1152,29 @@ export function NewEnrollmentFlow({
 
         {/* BƯỚC 2: TÌM VÀ CHỌN LỚP HỌC */}
         {selectedStudent && !selectedClass && (
-          <div className="space-y-4 border-t border-slate-100 pt-4">
+          <div className="space-y-4 border-t border-[var(--border)] pt-4">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <h3 className="text-base font-bold text-slate-900">
+              <h3 className="text-base font-bold text-[var(--foreground)]">
                 Chọn lớp học
               </h3>
-              <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-700">
+              <label className="inline-flex items-center gap-2 text-xs font-medium text-[var(--foreground)]">
                 <input
                   type="checkbox"
                   checked={onlyEnrolling}
                   onChange={(event) => setOnlyEnrolling(event.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                  className="h-4 w-4 rounded border-[var(--input)] text-[var(--primary)] focus:ring-[var(--primary)]"
                 />
                 <span>Chỉ hiển thị lớp đang tuyển sinh</span>
               </label>
             </div>
 
             <div className="relative">
-              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--muted-foreground)]" />
               <TextInput
                 value={classSearch}
                 onChange={(event) => setClassSearch(event.target.value)}
                 placeholder="Tìm theo mã lớp hoặc khóa học..."
-                className="pl-9"
+                className="pl-10"
                 aria-label="Tìm lớp theo mã lớp hoặc khóa học"
               />
             </div>
@@ -1195,7 +1200,7 @@ export function NewEnrollmentFlow({
             )}
 
             {!classesLoading && !classesError && classResults.length > 0 && (
-              <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
+              <ul className="glass-decorative divide-y divide-[var(--border)]/70 overflow-hidden rounded-2xl">
                 {classResults.map((cls) => {
                   const dupId = studentExistingEnrollmentByClassId.get(cls.id);
                   const isEnrolling = cls.status === 'enrolling';
@@ -1204,11 +1209,11 @@ export function NewEnrollmentFlow({
                   return (
                     <li
                       key={cls.id}
-                      className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+                      className="flex flex-col gap-3 px-4 py-3 transition-colors hover:bg-white/45 sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="min-w-0 space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-semibold text-slate-900">
+                          <span className="font-semibold text-[var(--foreground)]">
                             {cls.code} · {cls.course_name}
                           </span>
                           <Badge
@@ -1221,7 +1226,7 @@ export function NewEnrollmentFlow({
                           )}
                           {dupId && <Badge variant="info">Đã đăng ký</Badge>}
                         </div>
-                        <p className="text-xs text-slate-600">
+                        <p className="text-xs text-[var(--muted-foreground)] tabular-nums">
                           {formatDateVi(cls.start_date)}
                           {cls.schedule_text ? ` · ${cls.schedule_text}` : ''}
                           {` · `}
@@ -1234,7 +1239,7 @@ export function NewEnrollmentFlow({
                         {dupId ? (
                           <Link
                             href={`/enrollments?id=${dupId}`}
-                            className="inline-flex h-9 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                            className="inline-flex h-9 items-center justify-center rounded-full border border-[var(--border)] bg-white/75 px-3.5 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-white"
                           >
                             Xem đăng ký
                           </Link>
@@ -1259,7 +1264,7 @@ export function NewEnrollmentFlow({
 
         {/* BƯỚC 3: KIỂM TRA ĐIỀU KIỆN, GIẢM GIÁ & XÁC NHẬN */}
         {selectedStudent && selectedClass && eligibility && (
-          <div className="space-y-5 border-t border-slate-100 pt-4">
+          <div className="space-y-5 border-t border-[var(--border)] pt-4">
             {!eligibility.eligible && (
               <AlertBanner
                 variant="warning"
@@ -1271,7 +1276,7 @@ export function NewEnrollmentFlow({
                     eligibility.existingEnrollmentId && (
                       <Link
                         href={`/enrollments?id=${eligibility.existingEnrollmentId}`}
-                        className="inline-flex h-9 items-center justify-center rounded-lg bg-blue-600 px-3 text-sm font-semibold text-white hover:bg-blue-700"
+                        className="inline-flex h-9 items-center justify-center rounded-full bg-[var(--primary)] px-4 text-sm font-semibold text-white shadow-[0_8px_18px_var(--primary-soft)] transition-colors hover:bg-[var(--primary-hover)]"
                       >
                         Xem đăng ký hiện có
                       </Link>
@@ -1394,15 +1399,15 @@ export function NewEnrollmentFlow({
                   />
                 )}
 
-                <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+                <div className="glass-decorative space-y-4 rounded-2xl p-4 sm:p-5">
                   <div className="flex items-center justify-between gap-3 text-sm">
-                    <span className="text-slate-600">
+                    <span className="text-[var(--muted-foreground)]">
                       Học phí áp dụng{' '}
-                      <span className="text-xs text-slate-400">
+                      <span className="text-xs text-[var(--muted-foreground)]/80">
                         (lưu cố định BR09)
                       </span>
                     </span>
-                    <span className="shrink-0 whitespace-nowrap text-base font-bold text-slate-900">
+                    <span className="shrink-0 whitespace-nowrap text-base font-bold tabular-nums text-[var(--foreground)]">
                       {formatVnd(selectedClass.course_list_price)}
                     </span>
                   </div>
@@ -1436,7 +1441,7 @@ export function NewEnrollmentFlow({
                           hasError={Boolean(feePreview.error)}
                           className="max-w-40"
                         />
-                        <span className="text-sm font-semibold text-slate-600">
+                        <span className="text-sm font-semibold text-[var(--muted-foreground)]">
                           %
                         </span>
                       </div>
@@ -1451,10 +1456,10 @@ export function NewEnrollmentFlow({
                               submitPhase.kind === 'uncertain'
                             }
                             onClick={() => setDiscountInput(preset)}
-                            className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+                            className={`rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
                               discountInput.trim() === preset
-                                ? 'border-blue-600 bg-blue-50 text-blue-700'
-                                : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                                ? 'border-[var(--primary)] bg-[#1f3a68]/12 text-[var(--primary)]'
+                                : 'border-[var(--border)] bg-white/75 text-[var(--muted-foreground)] hover:bg-white hover:text-[var(--foreground)]'
                             }`}
                           >
                             {preset}%
@@ -1464,10 +1469,10 @@ export function NewEnrollmentFlow({
                     </div>
                   </FormField>
 
-                  <div className="space-y-2 border-t border-slate-200 pt-3">
+                  <div className="space-y-2 border-t border-[var(--border)] pt-3">
                     <div className="flex items-center justify-between gap-3 text-sm">
-                      <span className="text-slate-600">Tiền giảm</span>
-                      <span className="shrink-0 whitespace-nowrap font-semibold text-slate-900">
+                      <span className="text-[var(--muted-foreground)]">Tiền giảm</span>
+                      <span className="shrink-0 whitespace-nowrap font-semibold tabular-nums text-[var(--foreground)]">
                         {feePreview.valid && feePreview.discountAmount !== null
                           ? feePreview.discountAmount > 0
                             ? `− ${formatVnd(feePreview.discountAmount)}`
@@ -1476,10 +1481,10 @@ export function NewEnrollmentFlow({
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-3 text-base">
-                      <span className="font-bold text-slate-900">
+                      <span className="font-bold text-[var(--foreground)]">
                         Số phải thu
                       </span>
-                      <span className="shrink-0 whitespace-nowrap text-lg font-bold text-blue-700">
+                      <span className="shrink-0 whitespace-nowrap text-lg font-extrabold tabular-nums text-[var(--primary)]">
                         {feePreview.valid && feePreview.amountDue !== null
                           ? formatVnd(feePreview.amountDue)
                           : '—'}
@@ -1491,7 +1496,7 @@ export function NewEnrollmentFlow({
                 {submitPhase.kind !== 'uncertain' &&
                   submitPhase.kind !== 'reconciling' &&
                   submitPhase.kind !== 'class_full_race' && (
-                    <div className="flex flex-col-reverse gap-2 border-t border-slate-100 pt-4 sm:flex-row sm:justify-end">
+                    <div className="flex flex-col-reverse gap-2 border-t border-[var(--border)] pt-4 sm:flex-row sm:justify-end">
                       <Button
                         variant="secondary"
                         disabled={isBusySubmitting}
