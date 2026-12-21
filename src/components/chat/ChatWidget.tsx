@@ -11,7 +11,9 @@ import {
   AlertTriangle,
   ArrowRight,
   Loader2,
+  Maximize2,
   MessageCircle,
+  Minimize2,
   RotateCcw,
   Send,
   X,
@@ -61,6 +63,7 @@ function createMessageId(prefix: 'user' | 'bot'): string {
 
 export function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
   const [session, setSession] = useState<ChatSessionStorageRecord | null>(null);
   const [pendingUserMessage, setPendingUserMessage] =
     useState<ChatUiMessage | null>(null);
@@ -122,6 +125,7 @@ export function ChatWidget() {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
         setIsOpen(false);
+        setIsExpanded(false);
       }
     }
 
@@ -139,6 +143,7 @@ export function ChatWidget() {
 
   function handleClose() {
     setIsOpen(false);
+    setIsExpanded(false);
   }
 
   function handleResetConversation() {
@@ -287,7 +292,11 @@ export function ChatWidget() {
           id="global-link-chat-panel"
           role="dialog"
           aria-label="Tư vấn AI Global Link"
-          className="glass-panel glass-lift fixed inset-x-3 bottom-3 z-50 flex h-[min(calc(100dvh-1.5rem),560px)] flex-col overflow-hidden rounded-3xl sm:static sm:h-[min(calc(100dvh-2.5rem),540px)] sm:w-[388px]"
+          className={`glass-panel glass-lift fixed inset-x-3 bottom-3 z-50 flex h-[min(calc(100dvh-1.5rem),560px)] flex-col overflow-hidden rounded-3xl transition-[width,height] duration-200 sm:static ${
+            isExpanded
+              ? 'sm:h-[min(calc(100dvh-2.5rem),760px)] sm:w-[min(calc(100vw-2.5rem),640px)]'
+              : 'sm:h-[min(calc(100dvh-2.5rem),540px)] sm:w-[388px]'
+          }`}
         >
           <div className="flex items-center justify-between gap-2 bg-gradient-to-r from-[#1f3a68] to-[#294a82] px-4 py-3.5 text-white">
             <div className="min-w-0">
@@ -313,9 +322,23 @@ export function ChatWidget() {
               )}
               <button
                 type="button"
+                onClick={() => setIsExpanded((prev) => !prev)}
+                aria-label={isExpanded ? 'Thu nhỏ khung chat' : 'Mở rộng khung chat'}
+                aria-pressed={isExpanded}
+                title={isExpanded ? 'Thu nhỏ' : 'Mở rộng'}
+                className="hidden h-9 w-9 items-center justify-center rounded-full text-white/85 transition-colors hover:bg-white/15 hover:text-white sm:inline-flex"
+              >
+                {isExpanded ? (
+                  <Minimize2 className="h-4 w-4" />
+                ) : (
+                  <Maximize2 className="h-4 w-4" />
+                )}
+              </button>
+              <button
+                type="button"
                 onClick={handleClose}
                 aria-label="Đóng khung chat"
-                title="Thu gọn"
+                title="Đóng"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white/85 transition-colors hover:bg-white/15 hover:text-white"
               >
                 <X className="h-4 w-4" />
