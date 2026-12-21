@@ -26,12 +26,6 @@ export default function HomePage() {
 
           <nav className="flex items-center gap-1.5 sm:gap-2">
             <Link
-              href="/tu-van"
-              className="whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold text-[var(--foreground)]/80 transition-colors hover:bg-white/65 hover:text-[var(--foreground)] sm:px-4 sm:py-2 sm:text-sm"
-            >
-              Nhận tư vấn
-            </Link>
-            <Link
               href="/login"
               className="whitespace-nowrap rounded-full bg-[var(--primary)] px-3.5 py-1.5 text-xs font-semibold text-white shadow-[0_8px_18px_var(--primary-soft)] transition-all hover:bg-[var(--primary-hover)] sm:px-5 sm:py-2 sm:text-sm"
             >
