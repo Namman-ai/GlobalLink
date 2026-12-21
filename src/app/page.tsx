@@ -32,7 +32,7 @@ export default function HomePage() {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 pt-4 pb-24 sm:px-6 sm:pt-6 sm:pb-24">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 pt-4 pb-12 sm:px-6 sm:pt-6 sm:pb-16">
         <section className="glass-content glass-lift rounded-3xl p-6 sm:p-10 lg:p-12">
           <div className="mx-auto max-w-3xl space-y-6 text-center">
             <h1 className="text-3xl font-extrabold leading-[1.12] tracking-[-0.035em] text-[var(--foreground)] sm:text-5xl">
@@ -67,8 +67,8 @@ export default function HomePage() {
               Chương trình đào tạo chuẩn hóa
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[var(--muted-foreground)]">
-              Quản lý khóa học tiếng Anh giao tiếp, thiếu nhi, IELTS và TOEIC
-              cùng lịch khai giảng linh hoạt.
+              Đa dạng khóa học tiếng Anh giao tiếp, thiếu nhi, IELTS và TOEIC
+              với lộ trình học rõ ràng, lịch khai giảng linh hoạt.
             </p>
           </div>
 
@@ -77,11 +77,11 @@ export default function HomePage() {
               <GraduationCap className="h-6 w-6" />
             </div>
             <h2 className="mt-5 text-base font-bold tracking-[-0.015em] text-[var(--foreground)]">
-              Vận hành học vụ đồng bộ
+              Tư vấn &amp; xếp lớp tận tâm
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[var(--muted-foreground)]">
-              Theo dõi lớp học, hồ sơ học viên, ghi danh và thu học phí minh
-              bạch theo phân quyền từng vai trò.
+              Hỗ trợ đánh giá nhu cầu, chọn lớp phù hợp trình độ với sĩ số
+              giới hạn và thông tin học phí minh bạch.
             </p>
           </div>
 
@@ -99,6 +99,26 @@ export default function HomePage() {
           </div>
         </section>
       </main>
+
+      <footer className="border-t border-[var(--border)]/70 bg-transparent">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 pt-6 pb-20 text-xs text-[var(--muted-foreground)] sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:pb-6">
+          <p>© 2026 Global Link · Trung tâm Anh ngữ Global Link</p>
+          <div className="flex items-center gap-4 font-semibold text-[var(--foreground)]/80">
+            <Link
+              href="/tu-van"
+              className="hover:text-[var(--primary)] hover:underline"
+            >
+              Liên hệ tư vấn
+            </Link>
+            <Link
+              href="/login"
+              className="hover:text-[var(--primary)] hover:underline"
+            >
+              Đăng nhập nội bộ
+            </Link>
+          </div>
+        </div>
+      </footer>
 
       <ChatWidget />
     </div>
