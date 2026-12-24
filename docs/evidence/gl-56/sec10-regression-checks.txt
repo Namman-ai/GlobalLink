@@ -1,0 +1,98 @@
+=== 1. npm run lint ===
+
+> global-link@0.1.0 lint
+> eslint
+
+OK (0 errors)
+=== 2. npx tsc --noEmit ===
+OK (0 errors)
+=== 3. npm test (summary) ===
+[32m✔ teachers service: createTeacher & updateTeacher hoạt động đúng và xử lý FORBIDDEN / NOT_FOUND [90m(0.315667ms)[39m[39m
+[32m✔ GL-35 hợp đồng tĩnh: 2 API routes hoàn thiện không có DELETE, service sạch, page /teachers nối UI [90m(0.369125ms)[39m[39m
+[34mℹ tests 177[39m
+[34mℹ suites 0[39m
+[34mℹ pass 177[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 854.68725[39m
+=== 4. npm run build ===
+
+> global-link@0.1.0 build
+> next build
+
+▲ Next.js 16.5.1 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 63ms
+- Cache Components enabled
+- Partial Prefetching enabled
+- Experiments (use with caution):
+  · turbopackPluginRuntimeStrategy: "forceWorkerThreads"
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 566ms
+  Running TypeScript ...
+  Finished TypeScript in 1130ms ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/35) ...
+  Generating static pages using 7 workers (8/35) 
+  Generating static pages using 7 workers (17/35) 
+  Generating static pages using 7 workers (26/35) 
+✓ Generating static pages using 7 workers (35/35) in 238ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /admin/accounts
+├ ƒ /api/admin/accounts
+├ ƒ /api/admin/accounts/[id]
+├ ƒ /api/auth/login
+├ ƒ /api/auth/logout
+├ ƒ /api/balances
+├ ƒ /api/balances/[id]
+├ ƒ /api/chat
+├ ƒ /api/classes
+├ ƒ /api/classes/[id]
+├ ƒ /api/classes/[id]/status
+├ ƒ /api/consultations
+├ ƒ /api/consultations/[id]
+├ ƒ /api/courses
+├ ƒ /api/courses/[id]
+├ ƒ /api/cron/chat-cleanup
+├ ƒ /api/enrollments
+├ ƒ /api/enrollments/[id]
+├ ƒ /api/guardians/[id]
+├ ƒ /api/me
+├ ƒ /api/payments
+├ ƒ /api/payments/[id]
+├ ƒ /api/programs
+├ ƒ /api/programs/[id]
+├ ƒ /api/students
+├ ƒ /api/students/[id]
+├ ƒ /api/students/[id]/guardians
+├ ƒ /api/teachers
+├ ƒ /api/teachers/[id]
+├ ○ /apple-icon.png
+├ ƒ /balances
+├ ƒ /classes
+├ ƒ /consultations
+├ ƒ /courses
+├ ƒ /enrollments
+├ ƒ /enrollments/new
+├ ƒ /forbidden
+├ ○ /icon.png
+├ ƒ /login
+├ ƒ /payments
+├ ƒ /payments/new
+├ ƒ /students
+├ ƒ /teachers
+└ ○ /tu-van
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
